@@ -22,7 +22,7 @@
 <section class="intro">
  <div class="eyebrow rv">보조배터리 PCB</div>
  <h1 class="rv">설계 3일 만에 시제품 주문</h1>
- <p class="rv">지금까지 보조배터리는 시판 충방전 모듈을 사서 만들었습니다. 이번에는 기판부터 직접 설계했습니다.<span class="gap"></span>21700 셀 1개로 USB-C PD 20W를 내는 보조배터리 기판입니다. 반복 작업은 Claude Code로 자동화했고, 부품 선정과 배치 기준, 검증은 직접 했습니다.</p>
+ <p class="rv">지금까지 보조배터리는 시판 충방전 모듈을 사서 만들었습니다. 이번에는 기판부터 직접 설계했습니다.<span class="gap"></span>21700 셀 1개로 USB-C PD 20W를 내는 보조배터리 기판입니다.<span class="gap"></span>공군 특기학교에 있을 때 만들었습니다. 폰은 평일 저녁에 가끔, 주말에만 하루 종일 받을 수 있었습니다. 그래서 집 컴퓨터를 켜 두고, 폰을 받는 날마다 Claude Code에 지시를 내렸습니다.<span class="gap"></span>계산과 배치, 배선은 AI가 했고, 저는 원하는 모양을 정하고 결과를 따져 물었습니다.</p>
  <span class="badge rv">Claude Code 활용</span>
  <div class="shot dk rv zoom"><img src="a/pcb_layers.webp" srcset="a/pcb_layers-800.webp 800w, a/pcb_layers.webp 1800w" sizes="(max-width: 820px) 100vw, 1100px" alt="2층 최종 기판 배선. 빨강: 윗면, 파랑: 아랫면" width="1800" height="727"></div>
  <p class="cap rv">2층 최종 기판 배선. 빨강: 윗면, 파랑: 아랫면</p>
@@ -39,18 +39,18 @@
  <div class="no rv">01 · 설계 방향</div>
  <h2 class="rv">AI가 틀리기 쉬운 곳은 맡기지 않았습니다</h2>
  <div class="body rv">
-  <p>전압을 바꾸는 스위칭 전원 회로는 AI가 가장 자주 틀리는 부분입니다. 리튬 배터리를 다루는 기판은 실수 하나가 화재로 이어질 수 있습니다.</p><p>그래서 회로를 새로 그리지 않고, 보조배터리 전용 칩(IP5365)의 제조사 레퍼런스 회로를 그대로 따랐습니다. AI에게는 반복 작업만 맡겼습니다.</p><p>AI가 만든 결과는 그대로 믿지 않고, 확인하는 방법을 먼저 정해 두었습니다.</p>
+  <p>전압을 바꾸는 스위칭 전원 회로는 AI가 가장 자주 틀리는 부분입니다. 리튬 배터리를 다루는 기판은 실수 하나가 화재로 이어질 수 있습니다.</p><p>그래서 회로를 새로 그리지 않고, 보조배터리 전용 칩(IP5365)의 제조사 레퍼런스 회로를 그대로 따랐습니다. AI에게는 그 회로를 기판으로 옮기는 일을 맡겼습니다.</p><p>AI가 만든 결과는 그대로 믿지 않고, 확인하는 방법을 먼저 정해 두었습니다.</p>
  </div>
 </section>
 
 <section class="ch">
  <div class="no rv">02 · 3일</div>
- <h2 class="rv">3일 동안 한 일</h2>
+ <h2 class="rv">폰을 받은 3일 동안 한 일</h2>
  <div class="tl">
-  <div class="ver rv"><div class="tag"><b>1일차</b></div><h3>설계 자동화 환경</h3><p>회로도부터 제작 파일까지 한 번에 만드는 스크립트를 짰습니다. 첫 기판(4층)은 설계 규칙 검사(DRC) 오류 0으로 완성했습니다.</p></div>
-  <div class="ver rv"><div class="tag"><b>2일차</b></div><h3>소형화</h3><p>기판을 58.4×13mm로 줄였습니다. 폭 13mm는 USB-C 단자가 들어가는 최소 폭입니다.</p></div>
-  <div class="ver rv"><div class="tag"><b>3일차</b></div><h3>원가형 2층 재설계</h3><p>단가를 낮추려고 4층 대신 2층으로 처음부터 다시 그렸고, 회로를 검토한 뒤 JLCPCB에 주문했습니다.</p></div>
-  <div class="ver now rv"><div class="tag"><b>이후</b></div><h3>생산 완료</h3><p>시제품 생산이 끝났고, 실물 시험을 앞두고 있습니다.</p><div class="x">시험 예정</div></div>
+  <div class="ver rv"><div class="tag"><b>1일차</b><span>금 저녁 · 30분</span></div><h3>칩과 셀, 목표 정하기</h3><p>칩은 재고가 많고 저항만으로 설정되는 IP5365, 셀은 삼성 50S로 정했습니다. 목표는 두께를 줄이는 것이었습니다. "이제 물어보지 말고 진행해"라고 맡기고 폰을 반납했고, 그사이 회로도부터 4층 기판까지 나왔습니다.</p></div>
+  <div class="ver rv"><div class="tag"><b>2일차</b><span>토 · 하루 종일</span></div><h3>69mm를 58.4mm로</h3><p>폭은 USB-C 고정 다리 때문에 13mm가 한계라 길이를 줄였습니다. 렌더를 보며 돌아가는 배선과 커패시터 위치를 짚어 고쳤습니다. 4mm로 솟은 인덕터는 높이 3mm인 MS1030으로 바꿨고, 90도로 꺾인 배선 20군데를 45도로 고쳤습니다.</p></div>
+  <div class="ver rv"><div class="tag"><b>3일차</b><span>일 · 하루 종일</span></div><h3>2층으로 다시 설계</h3><p>4층 기판은 100개를 만들어도 개당 약 5,200원이었습니다. 그 자리에서 2층으로 처음부터 다시 설계했고, 검토를 거쳐 JLCPCB에 시제품을 주문했습니다.</p></div>
+  <div class="ver now rv"><div class="tag"><b>이후</b><span>11.30 도착</span></div><h3>시제품 5장 도착</h3><p>조립된 기판 5장 모두 빠진 부품 없이 왔습니다. 휴가 때 셀을 붙여 시험합니다.</p><div class="x">시험 예정</div></div>
  </div>
  <div class="shot lav rv zoom"><img src="a/pcb_4l.webp" srcset="a/pcb_4l-800.webp 800w, a/pcb_4l.webp 1600w" sizes="(max-width: 820px) 100vw, 1100px" alt="1~2일차 4층 기판 렌더" loading="lazy" width="1600" height="996"></div>
  <p class="cap rv">1~2일차 4층 기판</p>
@@ -61,20 +61,20 @@
   <div class="no rv">03 · 검증</div>
   <h2 class="rv">DRC 오류가 없다고 끝난 게 아니었습니다</h2>
   <div class="body rv">
-   <p>2층 1차안은 자동 배선으로 만들었고, 검사 결과는 DRC 오류 0, 미연결 0이었습니다.</p><p>그런데 전류가 흐르는 길을 직접 따라가 보니, 커패시터의 GND 전류가 IC까지 약 40mm를 돌아가고 있었습니다. 전류가 돌아오는 길이 길수록 노이즈가 커집니다.</p><p>검사는 통과했지만 1차안을 버리고, 부품 배치부터 손으로 다시 했습니다.</p>
+   <p>2층 1차안은 AI가 4층 배치를 거의 그대로 가져와 층만 바꾼 것이었습니다. 검사 결과는 DRC 오류 0, 미연결 0이었습니다.</p><p>그런데 전류가 흐르는 길을 직접 따라가 보니, 커패시터의 GND 전류가 IC까지 약 40mm를 돌아가고 있었습니다. 전류가 돌아오는 길이 길수록 노이즈가 커집니다.</p><p>검사는 통과했지만 1차안을 버렸습니다. "배치부터 새로, 재활용 금지"를 조건으로 걸고, 큰 전류가 도는 길부터 정한 뒤 부품을 놓게 했습니다.</p>
   </div>
   <div class="bars rv num">
-   <div class="bar"><div class="lbl"><span>1차안 (자동 배선)</span><span>약 40mm</span></div><div class="trk"><div class="fill" style="--w:100%"></div></div></div>
-   <div class="bar me"><div class="lbl"><span>최종 (손 배선)</span><b>최대 4.9mm</b></div><div class="trk"><div class="fill" style="--w:12.25%"></div></div></div>
+   <div class="bar"><div class="lbl"><span>1차안 (4층 배치 재활용)</span><span>약 40mm</span></div><div class="trk"><div class="fill" style="--w:100%"></div></div></div>
+   <div class="bar me"><div class="lbl"><span>최종 (배치부터 새로)</span><b>최대 4.9mm</b></div><div class="trk"><div class="fill" style="--w:12.25%"></div></div></div>
   </div>
   <div class="shot wh rv"><img src="a/pcb_layout.webp" srcset="a/pcb_layout-800.webp 800w, a/pcb_layout.webp 1600w" sizes="(max-width: 820px) 100vw, 1100px" alt="2층 최종 배치도, 윗면과 아랫면" loading="lazy" width="1600" height="821"></div>
   <p class="cap rv">2층 최종 배치. 위: 윗면, 아래: 아랫면</p>
 
   <div class="rules">
    <div class="rule rv"><i>1</i><h3>핀 하나하나 대조</h3><p>연결되어야 할 목록을 먼저 적어 두고, 완성된 기판과 핀 단위로 비교했습니다. 26개 연결(넷)이 모두 일치했습니다.</p></div>
-   <div class="rule rv"><i>2</i><h3>데이터시트와 대조</h3><p>IP5365의 48핀을 데이터시트와 하나씩 대조했습니다. 그러다 충전 전압과 보호 IC의 차단 전압이 겹친다는 것을 찾았습니다. 그대로 두면 정상 충전 중에도 보호가 걸릴 수 있어 보호 IC를 바꿨습니다.</p></div>
+   <div class="rule rv"><i>2</i><h3>데이터시트와 대조</h3><p>IP5365의 48핀을 데이터시트와 하나씩 대조했습니다. 그러다 충전 전압과 보호 IC의 차단 전압이 겹친다는 것을 찾았습니다. 그대로 두면 정상 충전 중에도 보호가 걸릴 수 있습니다.</p><p>AI는 시제품에서 확인하면 된다고 했지만, 이건 부품마다 다른 편차 문제라 시제품이 멀쩡해도 양산품 일부는 오작동할 수 있습니다. 그래서 핀 배치가 같고 차단 전압이 한 단계 높은 XB8089AF로 바꾼 개선판을 따로 만들었습니다. 이미 주문한 시제품은 시험에 지장이 없어 그대로 받았습니다.</p></div>
    <div class="rule rv"><i>3</i><h3>커넥터 위치부터 고정</h3><p>USB-C 단자, 버튼, 셀 연결 패드는 하우징과 맞아야 해서 위치를 먼저 고정했습니다. 나머지 부품은 남은 공간에 배치했습니다.</p></div>
-   <div class="rule rv"><i>4</i><h3>자동 배선 대신 손 배선</h3><p>자동 배선 프로그램(Freerouting)은 GND 면을 끊어 놓고 USB 신호선도 잇지 못했습니다. 그래서 전부 손으로 배선했습니다.</p></div>
+   <div class="rule rv"><i>4</i><h3>자동 배선 프로그램은 쓰지 않음</h3><p>자동 배선 프로그램(Freerouting)은 GND 면을 끊어 놓고 USB 신호선도 잇지 못했습니다. 그래서 배선 경로를 하나씩 정해 다시 그었습니다.</p></div>
   </div>
  </section>
 </div>
@@ -83,7 +83,7 @@
  <div class="no rv">04 · 양산</div>
  <h2 class="rv">4,800개 양산 시 개당 약 $1.95 (추정)</h2>
  <div class="body rv">
-  <p>100개와 500개는 JLCPCB에서 실제로 받은 견적입니다.</p><p>4,800개는 기판 16개를 한 판에 묶은 2×8 패널을 직접 만들어 견적을 냈습니다.</p><p>처음 견적 화면에는 $44,999가 나왔습니다. 확인해 보니 패널 한 장에 든 16개가 한 번 더 곱해진 값이었고, 바로잡으니 개당 약 $1.95였습니다.</p>
+  <p>2층으로 바꾼 첫 견적은 $76.72로, 오히려 4층보다 비쌌습니다. 원인을 캐물어 보니 기본 표면처리(OSP)가 저렴한 조립 방식을 막고 있었습니다. HASL로 바꾸자 $38.58, 딱 절반이 됐습니다.</p><p>100개와 500개는 JLCPCB에서 실제로 받은 견적입니다.</p><p>4,800개는 기판 16개를 한 판에 묶은 2×8 패널을 직접 만들어 견적을 냈습니다.</p><p>처음 견적 화면에는 $44,999가 나왔습니다. 확인해 보니 패널 한 장에 든 16개가 한 번 더 곱해진 값이었고, 바로잡으니 개당 약 $1.95였습니다.</p>
  </div>
  <table class="tbl num rv">
   <thead><tr><th scope="col">수량</th><th scope="col">방식</th><th scope="col">개당</th></tr></thead><tbody><tr><td>100개</td><td>단품, 실견적</td><td><b>$3.52</b></td></tr><tr><td>500개</td><td>단품, 실견적</td><td><b>$2.84</b></td></tr><tr><td>4,800개</td><td>2×8 패널, 실견적 + 보정</td><td><b>약 $1.95</b></td></tr></tbody></table>
@@ -94,7 +94,7 @@
 <section class="next">
  <div class="eyebrow rv">05 · 다음</div>
  <h2 class="rv">다음은 실물 시험</h2>
- <p class="rv">시제품으로 충전과 방전, 발열, 끝까지 충전되는지를 확인할 예정입니다.<span class="gap"></span>다음 기판은 3S 45W 보조배터리입니다.</p>
+ <p class="rv">휴가 때 셀을 붙여 20W에서의 온도, 출력이 떨어지는지, 끝까지 충전되는지를 확인합니다. 셀 용량별 잔량 표시 저항도 미리 주문해 뒀습니다.<span class="gap"></span>다음 판에는 USB-C를 꽂는 순간 튀는 전압에 대한 보호를 넣을 계획입니다. 그다음 기판은 3S 45W 보조배터리입니다.</p>
  <div class="duo bare">
   <figure class="rv"><img src="a/pcb_photo1.webp" alt="도착한 보조배터리 PCB 시제품 5장의 윗면. IP5365 칩과 2R2 인덕터, USB-C 단자" loading="lazy" width="710" height="760"><figcaption>도착한 시제품 5장, 윗면</figcaption></figure>
   <figure class="rv"><img src="a/pcb_photo2.webp" alt="같은 시제품 5장의 아랫면. BT+, BT- 셀 연결 패드" loading="lazy" width="850" height="910"><figcaption>아랫면. BT+와 BT-가 셀 연결 패드</figcaption></figure>
