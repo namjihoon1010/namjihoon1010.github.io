@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>KSP 헬기 로터 조종 모드 — 남지훈</title>
-<meta name="description" content="게임 Kerbal Space Program의 회전 로터에 실제 헬기식 조종(콜렉티브, 사이클릭, RPM 거버너)을 붙인 모드입니다. 블랙호크 정비 경험으로 방향을 잡고, 코드는 Claude Code로 개발했습니다.">
+<meta name="description" content="게임 Kerbal Space Program의 직접 조립한 헬기를 실제 헬기처럼 조종할 수 있게 만든 모드입니다. 블랙호크 정비 경험으로 방향을 잡고, 코드는 Claude Code로 개발했습니다.">
 <meta name="theme-color" content="#0a0a0b">
 <meta property="og:title" content="KSP 헬기 로터 조종 모드 — 남지훈">
-<meta property="og:description" content="게임 속 로터를 실제 헬기처럼 조종하게 만들었습니다. 열흘 동안 20번 넘게 고쳤습니다.">
+<meta property="og:description" content="게임 속 헬기를 실제 헬기처럼 조종하게 만들었습니다. 헬기 정비 경험으로 기준을 잡았습니다.">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css"></noscript>
 <link rel="icon" href="favicon.svg?v=2" type="image/svg+xml">
@@ -20,58 +20,62 @@
 
 <section class="intro">
  <div class="eyebrow rv">게임 모드</div>
- <h1 class="rv">게임 속 로터를<br>실제 헬기처럼</h1>
- <p class="rv">우주 비행 게임 Kerbal Space Program(KSP)에는 회전 로터 부품이 있지만, 블레이드 각도를 손으로 맞춰야 해서 헬기처럼 날기 어렵습니다.<span class="gap"></span>그래서 실제 헬기의 조종 방식을 그대로 붙이는 모드를 만들었습니다. 스로틀은 콜렉티브, 조종간은 사이클릭이 되고, 로터 회전수(RPM)는 거버너가 알아서 지킵니다.<span class="gap"></span>저는 UH-60 블랙호크를 정비하고 있습니다. 동작 기준은 제가 정하고 게임에서 시험했고, 코드는 Claude Code가 썼습니다.</p>
+ <h1 class="rv">게임 속 헬기를<br>진짜 헬기처럼</h1>
+ <p class="rv">우주 비행 게임 Kerbal Space Program(KSP)에는 직접 조립하는 회전 날개 부품이 있습니다. 하지만 날개 각도를 손으로 하나하나 맞춰야 해서, 헬기를 만들어도 제대로 날리기가 어렵습니다.<span class="gap"></span>그래서 실제 헬기의 조종 장치를 게임 안에 그대로 옮기는 모드를 만들었습니다.<span class="gap"></span>저는 공군에서 UH-60 블랙호크 헬기를 정비하고 있습니다. 실제 헬기라면 어떻게 움직여야 하는지는 제가 정하고 게임에서 직접 날려 봤고, 코드는 Claude Code가 썼습니다.</p>
  <span class="badge rv">Claude Code로 개발 · 진행 중</span>
 </section>
 
 <div class="keys rv num">
- <div><b>4<small>가지</small></b><span>용도 · 헬기 메인·꼬리·프롭기·틸트로터</span></div>
+ <div><b>4<small>종</small></b><span>헬기·꼬리 날개·프로펠러기·틸트로터</span></div>
+ <div><b>20<small>번+</small></b><span>게임에서 날려 보며 고친 횟수</span></div>
+ <div><b>1399</b><span>날개 각도 계산 자동 점검</span></div>
  <div><b>825<small>줄</small></b><span>C# 코드</span></div>
- <div><b>1399</b><span>블레이드 각도 계산 점검 케이스</span></div>
- <div><b>-1°→10°</b><span>틸트로터 전환 구간 받음각 (계산)</span></div>
 </div>
 
 <section class="ch">
  <div class="no rv">01 · 하는 일</div>
- <h2 class="rv">용도를 고르면<br>그 기체처럼 조종됩니다</h2>
+ <h2 class="rv">기체 종류만 고르면<br>조종은 모드가</h2>
+ <div class="body rv">
+  <p>헬기는 날개가 도는 속도(회전수)는 거의 그대로 두고, 날개의 기울기를 바꿔서 납니다. 날개를 다 같이 더 세우면 떠오르고, 한 바퀴 도는 동안 한쪽에서만 더 세우면 그쪽으로 기울며 나아갑니다.</p>
+  <p>게임에는 이 장치가 없어서, 모드가 매 순간 날개 각도를 계산해 줍니다. 플레이어는 기체 종류만 고르고 평소처럼 조종하면 됩니다.</p>
+ </div>
  <div class="rules dk">
-  <div class="rule rv"><i>1</i><h3>헬기 메인 로터</h3><p>스로틀이 콜렉티브, 조종간이 사이클릭입니다. 블레이드가 한 바퀴 도는 동안 각도가 바뀝니다. 시동을 걸면 정한 시간(1~60초)에 걸쳐 RPM이 천천히 오르고, 그 뒤로는 거버너가 목표 RPM을 지킵니다.</p></div>
-  <div class="rule rv"><i>2</i><h3>헬기 꼬리 로터</h3><p>트림과 요(좌우 방향) 조종을 맡습니다.</p></div>
-  <div class="rule rv"><i>3</i><h3>프롭기</h3><p>실제 정속 프로펠러처럼, 스로틀은 엔진 힘이고 블레이드 각도는 RPM을 지키도록 알아서 움직입니다. 쌍발이나 복엽기는 모든 프로펠러가 함께 맞춰집니다.</p></div>
-  <div class="rule rv"><i>4</i><h3>틸트로터</h3><p>V-22처럼 엔진을 세우면 헬기, 눕히면 비행기입니다. 엔진 각도와 속도를 함께 보고 두 방식을 자연스럽게 섞습니다.</p></div>
+  <div class="rule rv"><i>1</i><h3>헬기</h3><p>스로틀을 올리면 날개가 다 같이 세워져 떠오르고, 조종간을 밀면 그 방향으로 기웁니다. 날개 회전수는 정한 값으로 유지됩니다.</p></div>
+  <div class="rule rv"><i>2</i><h3>꼬리 날개</h3><p>헬기가 제자리에서 빙글빙글 돌지 않게 잡아 주고, 좌우 방향을 바꿉니다.</p></div>
+  <div class="rule rv"><i>3</i><h3>프로펠러기</h3><p>속도가 바뀌어도 프로펠러가 늘 알맞은 각도로 바람을 받게 해 줍니다. 엔진이 두 개 이상이면 모두 똑같이 맞춥니다.</p></div>
+  <div class="rule rv"><i>4</i><h3>틸트로터</h3><p>V-22 오스프리처럼 엔진을 세우면 헬기, 눕히면 비행기가 되는 기체입니다. 엔진 각도와 속도를 보고 두 방식을 자연스럽게 섞습니다.</p></div>
  </div>
 </section>
 
 <div class="light">
  <section class="ch">
   <div class="no rv">02 · 정비사의 기준</div>
-  <h2 class="rv">수식이 맞아도<br>헬기답지 않으면 고쳤습니다</h2>
+  <h2 class="rv">계산은 맞아도<br>헬기답지 않으면 고쳤습니다</h2>
   <div class="body rv">
-   <p>휴가 중 게임에서 직접 날려 보고, 실제 기체와 다르게 움직이는 곳을 짚었습니다. 핵심 설계 방향은 대부분 여기서 나왔습니다.</p>
+   <p>휴가 때 게임에서 직접 날려 보고, 실제 기체와 다르게 움직이는 곳을 짚었습니다. 큰 방향은 대부분 여기서 정해졌습니다.</p>
   </div>
   <div class="rules">
-   <div class="rule rv"><i>1</i><h3>한계는 모터 최대, 목표는 거버너가</h3><p>AI가 RPM 한계를 목표 RPM과 같게 걸어 버린 일이 두 번 있었습니다. 실제 헬기처럼 한계는 모터 최대값(460)으로 두고, 거버너가 엔진 힘을 조절해 목표(440)를 지키게 바꾸라고 했습니다.</p></div>
-   <div class="rule rv"><i>2</i><h3>"블레이드가 늦게 움직이는 게 아닐까"</h3><p>조종간을 앞으로 밀면 오른쪽으로 심하게 기울었습니다. 회전하는 로터는 입력보다 늦게 반응한다는 점을 짚었고, 그 지연(자이로 세차)을 미리 보정하게 했습니다.</p></div>
-   <div class="rule rv"><i>3</i><h3>RPM은 고정, 각도가 움직이게</h3><p>프롭기 RPM이 최대까지 오르지 않았습니다. 실제 정속 프로펠러처럼 RPM을 고정하고 블레이드 각도가 따라 움직이는 방식이어야 한다고 결론 냈습니다.</p></div>
-   <div class="rule rv"><i>4</i><h3>자동 판별을 없애고 직접 선택</h3><p>로터 방향으로 용도를 자동으로 정하던 방식은 설정이 자꾸 꼬였습니다. 자동을 없애고 용도를 직접 고르게 했고, 고른 용도의 설정만 보이게 했습니다.</p></div>
+   <div class="rule rv"><i>1</i><h3>회전수는 힘으로 지킨다</h3><p>헬기 날개는 항상 같은 빠르기로 돌아야 합니다. AI는 처음에 회전수 상한을 목표값에 딱 걸어 두는 방식으로 만들었습니다. 이러면 모터는 늘 최대 힘으로 밀다가 상한에 부딪히기만 해서, 날개에 걸리는 부담이 바뀔 때 힘을 조절하지 못합니다. 실제 헬기처럼 상한은 모터 최대치로 넉넉히 두고, 거버너(회전수 조절 장치)가 힘을 더하고 빼서 목표 회전수를 지키게 바꾸라고 했습니다. 같은 실수가 두 번 나와서 두 번 짚었습니다.</p></div>
+   <div class="rule rv"><i>2</i><h3>도는 날개는 늦게 반응한다</h3><p>조종간을 앞으로 밀었는데 기체가 오른쪽으로 심하게 기울었습니다. 빠르게 도는 날개는 힘을 준 곳보다 늦게, 돌아간 자리에서 반응합니다(팽이가 넘어지지 않는 것과 같은 원리). 이 지연을 의심했고, 그만큼 미리 앞당겨 조종하도록 고쳤습니다.</p></div>
+   <div class="rule rv"><i>3</i><h3>프로펠러는 회전수 고정</h3><p>프로펠러기의 회전수가 끝까지 오르지 않았습니다. 실제 비행기의 프로펠러는 회전수를 고정해 두고 날개 각도가 알아서 바뀝니다. 그 방식으로 바꾸자 해결됐습니다.</p></div>
+   <div class="rule rv"><i>4</i><h3>자동보다 직접 선택</h3><p>처음에는 모드가 기체 종류를 알아서 판단했는데, 설정이 자꾸 꼬였습니다. 자동 판단을 없애고 플레이어가 직접 고르게 했고, 고른 종류의 설정만 보이게 했습니다.</p></div>
   </div>
  </section>
 </div>
 
 <section class="ch after">
  <div class="no rv">03 · 고친 것들</div>
- <h2 class="rv">열흘 동안<br>20번 넘게 고쳤습니다</h2>
+ <h2 class="rv">날려 보고, 이상하면<br>원인을 찾았습니다</h2>
  <div class="body rv">
-  <p>게임에서 이상한 점을 찾으면 원인을 찾고, 고치고, 다시 날렸습니다. 대표적인 것만 모았습니다.</p>
+  <p>열흘 동안 20번 넘게 고쳤습니다. 대표적인 것만 모았습니다.</p>
  </div>
  <div class="rules three dk">
-  <div class="rule rv"><i>1</i><h3>SAS가 있지도 않은 롤을 잡음</h3><p>게임이 기체 회전 속도를 잴 때 빠르게 도는 로터까지 섞어 계산했습니다. 로터를 뺀 부품으로 계산하게 고쳤습니다.</p></div>
-  <div class="rule rv"><i>2</i><h3>헬기가 떨림</h3><p>메인 로터를 바람 기준 각도로 제어해서 로터의 자연스러운 안정성이 사라졌습니다. 실제 헬기처럼 회전면 기준 블레이드 각도로 바꿨습니다.</p></div>
-  <div class="rule rv"><i>3</i><h3>프롭기 출력이 들쭉날쭉</h3><p>게임 화면용 RPM 값이 몇 초씩 늦게 바뀌는 걸 그대로 쓰고 있었습니다. 매 순간 실제 RPM을 읽게 바꿨습니다.</p></div>
-  <div class="rule rv"><i>4</i><h3>쌍발에서 한쪽만 튐</h3><p>프로펠러마다 따로 계산해 한쪽만 각도가 갑자기 바뀌었습니다. 모든 프로펠러가 평균 RPM 하나를 공유하게 했습니다.</p></div>
-  <div class="rule rv"><i>5</i><h3>틸트로터가 가속을 못 함</h3><p>엔진 각도만 보고 섞어서, 전환 구간의 실제 받음각이 약 -1°였습니다. 속도도 함께 보게 바꿔 10°가 됐습니다(나셀 30°, 45m/s, 계산값).</p></div>
-  <div class="rule rv"><i>6</i><h3>비행기 모드 RPM이 처짐</h3><p>162.7m/s 순항에서 토크 100%, RPM 171/420인 화면으로 원인을 확인했습니다. 토크가 모자라면 블레이드 각도를 줄이는 보호를 넣었고, 게임 시험은 아직입니다.</p></div>
+  <div class="rule rv"><i>1</i><h3>자동 수평 장치가 기체를 굴림</h3><p>게임의 자동 수평 장치가 빠르게 도는 날개까지 기체가 도는 것으로 착각해, 있지도 않은 기울어짐을 잡으려고 기체를 굴렸습니다. 날개를 빼고 기체만 보게 고쳤습니다.</p></div>
+  <div class="rule rv"><i>2</i><h3>헬기가 떨림</h3><p>헬기 날개를 비행기 방식으로 계산해서, 헬기가 원래 가진 안정감이 사라졌습니다. 실제 헬기와 같은 기준으로 계산을 바꿨습니다.</p></div>
+  <div class="rule rv"><i>3</i><h3>프로펠러 힘이 들쭉날쭉</h3><p>게임 화면에 표시되는 회전수가 몇 초씩 늦게 바뀌는데, 그 값을 그대로 쓰고 있었습니다. 실제 회전수를 바로 읽게 바꿨습니다.</p></div>
+  <div class="rule rv"><i>4</i><h3>쌍발기에서 한쪽만 튐</h3><p>프로펠러를 하나씩 따로 계산해서 한쪽만 갑자기 각도가 바뀌었습니다. 모든 프로펠러가 같은 값으로 움직이게 묶었습니다.</p></div>
+  <div class="rule rv"><i>5</i><h3>틸트로터가 속도를 못 냄</h3><p>엔진을 반쯤 눕힌 구간에서 날개가 바람을 거꾸로 받아 오히려 브레이크가 걸렸습니다. 엔진 각도에 비행 속도도 함께 보게 바꿨습니다.</p></div>
+  <div class="rule rv"><i>6</i><h3>빠르게 날면 날개가 처짐</h3><p>비행기 모드로 빠르게 날 때 모터가 힘을 다 써도 날개 회전수가 목표의 절반 아래로 떨어졌습니다. 힘이 모자라면 날개 각도를 줄여 회전수를 지키게 했고, 게임 시험은 아직입니다.</p></div>
  </div>
 </section>
 
@@ -80,25 +84,25 @@
   <div class="no rv">04 · AI와 일하는 방식</div>
   <h2 class="rv">"왜 매번 실수를 해?"<br>그 뒤로 규칙을 바꿨습니다</h2>
   <div class="body rv">
-   <p>AI는 수식이 맞는지만 확인하고, 실제 비행 범위 전체에서 값이 어떻게 나오는지는 계산해 보지 않았습니다. 같은 실수가 반복돼서 규칙을 정했습니다.</p>
-   <p>이제 로터 계산을 바꾸기 전에 속도와 각도별 받음각·토크를 표로 먼저 계산해 보여 줘야 합니다. 블레이드 각도 계산은 무작위 1399 케이스, 거버너와 틸트로터 등 11개 항목을 자동 점검한 뒤에만 게임에 넣습니다.</p>
+   <p>AI는 계산식이 맞는지만 확인하고, 실제로 느리게 날 때와 빠르게 날 때 값이 어떻게 나오는지는 따져 보지 않았습니다. 그래서 같은 종류의 실수가 반복됐습니다.</p>
+   <p>이제는 날개 계산을 바꾸기 전에, 속도와 각도별로 결과를 표로 먼저 계산해 보여 줘야 합니다. 날개 각도 계산 1399가지 경우를 포함한 자동 점검 11개를 모두 통과해야 게임에 넣습니다.</p>
   </div>
  </section>
 </div>
 
 <section class="ch after">
  <div class="no rv">05 · 같이 만든 모드</div>
- <h2 class="rv">조종 안정장치와<br>조명도 손봤습니다</h2>
+ <h2 class="rv">자동 수평 장치와<br>조명도 손봤습니다</h2>
  <div class="rules dk">
-  <div class="rule rv"><i>1</i><h3>SasTune</h3><p>게임 기본 자세 안정장치(SAS)가 느리고, 못 잡고, 떨렸습니다. 처음엔 설정값만 바꿨다가 해결이 안 돼서, 기체의 최대 회전력을 보고 미리 감속하는 방식으로 새로 만들었습니다. 떨림은 반응 시간을 0.25초에서 0.4초로 늘려 잡았습니다.</p></div>
-  <div class="rule rv"><i>2</i><h3>LightGlow</h3><p>날개 조명이 멀리서 보이지 않아, 먼 거리에서도 빛점이 보이게 하고 부품별 밝기 슬라이더를 달았습니다. 너무 밝다는 의견에 거리, 대기, 낮 시간에 따라 밝기가 줄게 바꿨습니다.</p></div>
+  <div class="rule rv"><i>1</i><h3>SasTune</h3><p>게임의 자동 수평 장치(SAS)는 느리고, 잘 못 잡고, 떨렸습니다. 처음엔 설정값만 바꿨다가 해결되지 않아, 기체가 낼 수 있는 힘을 보고 미리 속도를 줄이는 방식으로 새로 만들었습니다.</p></div>
+  <div class="rule rv"><i>2</i><h3>LightGlow</h3><p>날개 끝 조명이 조금만 멀어져도 보이지 않았습니다. 먼 곳에서도 불빛이 보이게 하고, 거리와 날씨, 낮밤에 따라 밝기가 자연스럽게 바뀌게 했습니다.</p></div>
  </div>
 </section>
 
 <section class="next">
  <div class="eyebrow rv">06 · 다음</div>
  <h2 class="rv">틸트로터 시험 남음</h2>
- <p class="rv">틸트로터 비행기 모드의 RPM 보호는 계산으로만 확인했고, 게임 시험이 남았습니다. 속도와 RPM 같은 성능 수치는 최종 버전으로 다시 잴 예정입니다.</p>
+ <p class="rv">틸트로터가 빠르게 날 때 날개 회전수를 지키는 기능은 아직 게임에서 시험하지 않았습니다. 속도 같은 성능 수치는 마지막 버전으로 다시 잴 예정입니다.</p>
  <dl class="cred rv"><div><dt>역할</dt><dd>남지훈 (기능 기획, 실제 헬기 기준 제시, 게임 비행 시험)</dd></div><div><dt>도구</dt><dd>Claude Code, C#, Harmony</dd></div><div><dt>시기</dt><dd>2026년 12월~, 진행 중</dd></div></dl>
  <div class="links rv"><a class="btn p" href="./#work">다른 작업 보기</a><a class="btn o" href="./" data-back>← 돌아가기</a></div>
 </section>
