@@ -25,67 +25,69 @@
  <p class="rv">21700 셀 3개를 직렬로 묶어, USB-C 하나로 최대 45W(20V 2.25A)를 충전하고 출력하는 보조배터리 기판입니다.<span class="gap"></span>1셀 20W 기판에 이어 두 번째로 직접 설계한 보조배터리 기판입니다. 폭 21mm 4층 기판에 충방전 칩과 3셀 보호 칩을 함께 넣었습니다.</p>
  <span class="badge rv">Claude Code 활용</span>
  <div class="shot dk rv zoom"><img src="a/p45_iso.webp" srcset="a/p45_iso-800.webp 800w, a/p45_iso.webp 1600w" sizes="(max-width: 820px) 100vw, 1100px" alt="3S 45W 보조배터리 기판 3D 렌더. 왼쪽 아래 USB-C, 가운데 IP2369와 인덕터" width="1600" height="960"></div>
- <p class="cap rv">v1 기판 3D 렌더(KiCad, 정사영). 부품은 모두 윗면에 있습니다</p>
+ <p class="cap rv">기판 3D 렌더. 왼쪽 아래가 USB-C 단자, 가운데 큰 회색 부품이 코일입니다</p>
 </section>
 
 <div class="keys rv num">
- <div><b>21<small>mm</small></b><span>기판 폭 · 4층</span></div>
- <div><b>3<small>S</small></b><span>21700 셀 3개 직렬</span></div>
  <div><b>45<small>W</small></b><span>충전·출력 최대 (설계값)</span></div>
- <div><b>0</b><span>DRC 오류 · 미연결 · 불일치</span></div>
+ <div><b>3<small>개</small></b><span>21700 배터리 셀, 직렬</span></div>
+ <div><b>21<small>mm</small></b><span>기판 폭 · 4층</span></div>
+ <div><b>0</b><span>설계 검사 오류</span></div>
 </div>
 
 <section class="ch">
  <div class="no rv">01 · 구성</div>
- <h2 class="rv">충방전 칩과 보호 칩,<br>4층으로 나눴습니다</h2>
+ <h2 class="rv">충전, 출력, 배터리 보호를<br>칩 두 개로</h2>
  <div class="body rv">
-  <p>충전과 출력은 양방향 PD 칩 IP2369 하나가 맡고, 셀 3개의 과충전·과방전 보호와 밸런싱은 BQ77915가 맡습니다.</p>
-  <p>층은 역할별로 나눴습니다. 맨 윗면에 부품, 그 아래에 GND 통판, 그 아래에 전원, 맨 아랫면에 GND와 신호선입니다. 부품을 윗면에만 실장해서 아랫면은 셀 쪽으로 평평하게 붙일 수 있습니다.</p>
+  <p>칩 하나(IP2369)가 충전과 출력을 모두 맡습니다. 충전기를 꽂으면 충전, 휴대폰이나 노트북을 꽂으면 출력으로 알아서 바뀝니다.</p>
+  <p>다른 칩 하나(BQ77915)는 배터리 셀 3개가 너무 많이 충전되거나 너무 많이 쓰이지 않게 지키고, 세 셀의 전압을 고르게 맞춥니다.</p>
+  <p>기판은 4층입니다. 맨 위에 부품을 모두 올리고, 안쪽 두 층은 전기가 넓게 흐르는 판으로, 맨 아래는 배선으로 썼습니다. 아랫면에 부품이 없어서 셀 위에 평평하게 얹을 수 있습니다.</p>
  </div>
- <div class="shot wh rv zoom"><img src="a/p45_cu.webp" srcset="a/p45_cu-800.webp 800w, a/p45_cu.webp 1600w" sizes="(max-width: 820px) 100vw, 1100px" alt="4개 층 구리 배치. 윗면(부품), GND, 전원, 아랫면(GND와 신호)" loading="lazy" width="1600" height="698"></div>
- <p class="cap rv">4개 층의 구리. 빨강: 부품면, 초록: GND, 주황: 전원, 파랑: GND와 신호</p>
+ <div class="shot wh rv zoom"><img src="a/p45_cu.webp" srcset="a/p45_cu-800.webp 800w, a/p45_cu.webp 1600w" sizes="(max-width: 820px) 100vw, 1100px" alt="기판 4개 층을 펼친 그림" loading="lazy" width="1600" height="698"></div>
+ <p class="cap rv">기판 4개 층을 펼친 모습. 빨강이 부품을 올리는 맨 윗면, 파랑이 맨 아랫면입니다</p>
 </section>
 
 <div class="light">
  <section class="ch">
-  <div class="no rv">02 · 방열</div>
-  <h2 class="rv">작은 케이스에서 45W,<br>열을 먼저 계산했습니다</h2>
+  <div class="no rv">02 · 열</div>
+  <h2 class="rv">작은 통 안에서 45W,<br>얼마나 뜨거워질까</h2>
   <div class="body rv">
-   <p>가장 높고 겉이 절연된 부품인 인덕터를 서멀패드로 케이스 벽에 붙이자는 아이디어를 냈습니다. 계산해 보니 45W에서 칩 온도가 약 130℃에서 약 102℃로 내려갔습니다(벽 40℃ 기준).</p>
-   <p>기판 아랫면의 절연층과 셀, 케이스까지 열이 빠지는 길을 전부 넣어 다시 계산하라고 했고, 그러자 칩 약 90℃, 셀 52℃가 나왔습니다(주변 25℃).</p>
-   <p>플라스틱 케이스 안쪽에 0.2mm 구리 테이프를 두르는 방법도 같은 평균 20W 조건에서 비교했습니다.</p>
+   <p>보조배터리는 닫힌 플라스틱 통이라 열이 빠질 곳이 없습니다. 45W로 충전하거나 출력하면 칩과 부품이 뜨거워지고, 바로 옆의 배터리 셀도 데워집니다.</p>
+   <p>그래서 만들기 전에 열이 어디로 퍼지는지 컴퓨터로 계산해 보고, 두 가지를 바꿨습니다.</p>
+  </div>
+  <div class="rules">
+   <div class="rule rv"><i>1</i><h3>가장 뜨거운 부품을 벽에 붙이기</h3><p>전력을 바꾸는 코일(가운데 큰 회색 부품)이 가장 높고 겉이 절연돼 있어서, 열을 잘 전하는 패드로 케이스 벽에 바로 붙이자고 했습니다. 45W에서 칩 온도가 약 130℃에서 약 102℃로 내려가는 것으로 계산됐습니다.</p></div>
+   <div class="rule rv"><i>2</i><h3>케이스 안쪽에 구리 테이프</h3><p>플라스틱은 열을 잘 전하지 못해 한 곳만 뜨거워집니다. 안쪽에 얇은 구리 테이프(0.2mm)를 두르면 열이 케이스 전체로 퍼집니다.</p></div>
   </div>
   <div class="bars rv num">
-   <div class="bar"><div class="lbl"><span>기판 <small>구리 테이프 없음</small></span><span>54℃</span></div><div class="trk"><div class="fill" style="--w:100%"></div></div></div>
-   <div class="bar me"><div class="lbl"><span>기판 <small>구리 테이프 0.2mm</small></span><b>46℃</b></div><div class="trk"><div class="fill" style="--w:85%"></div></div></div>
-   <div class="bar"><div class="lbl"><span>케이스 최고 <small>구리 테이프 없음</small></span><span>49℃</span></div><div class="trk"><div class="fill" style="--w:91%"></div></div></div>
-   <div class="bar me"><div class="lbl"><span>케이스 최고 <small>구리 테이프 0.2mm</small></span><b>36℃</b></div><div class="trk"><div class="fill" style="--w:67%"></div></div></div>
+   <div class="bar"><div class="lbl"><span>케이스 가장 뜨거운 곳 <small>구리 테이프 없음</small></span><span>49℃</span></div><div class="trk"><div class="fill" style="--w:100%"></div></div></div>
+   <div class="bar me"><div class="lbl"><span>케이스 가장 뜨거운 곳 <small>구리 테이프 있음</small></span><b>36℃</b></div><div class="trk"><div class="fill" style="--w:73%"></div></div></div>
+   <div class="bar"><div class="lbl"><span>평균 충전 속도 <small>구리 테이프 없음</small></span><span>15.7W</span></div><div class="trk"><div class="fill" style="--w:71%"></div></div></div>
+   <div class="bar me"><div class="lbl"><span>평균 충전 속도 <small>구리 테이프 있음</small></span><b>22.0W</b></div><div class="trk"><div class="fill" style="--w:100%"></div></div></div>
   </div>
-  <p class="cap rv">모두 정상상태 시뮬레이션(주변 25℃)이고 실측이 아닙니다. 셀은 46℃에서 40℃로 내려갔습니다.</p>
+  <p class="cap rv">모두 컴퓨터 계산값이고 실제로 잰 값이 아닙니다(주변 25℃). 충전 속도는 셀이 45℃가 되면 충전을 멈췄다가 식으면 다시 하는 조건으로 계산했습니다. 열이 잘 빠질수록 덜 멈춰서 더 빨리 충전됩니다.</p>
  </section>
 </div>
 
 <section class="ch after">
  <div class="no rv">03 · 배치</div>
- <h2 class="rv">전력이 흐르는 순서대로<br>다시 배치했습니다</h2>
- <div class="tl">
-  <div class="ver rv"><div class="tag"><b>v0</b><span>68mm</span></div><h3>첫 배치</h3><p>회로는 맞았지만 부품이 흩어져 있었습니다. 배치와 배선을 처음부터 다시 하라고 했습니다.</p><div class="x">폐기</div></div>
-  <div class="ver rv"><div class="tag"><b>v1</b><span>55mm</span></div><h3>전력 흐름 순서로 다시 배치</h3><p>USB-C에서 들어온 전력이 칩, 인덕터, 셀 보호 회로를 거쳐 배터리로 가는 순서대로 부품을 왼쪽에서 오른쪽으로 놓았습니다.</p><div class="x">수정</div></div>
-  <div class="ver now rv"><div class="tag"><b>v1</b><span>52.3mm</span></div><h3>USB-C를 밖으로</h3><p>USB-C가 안쪽에 들어가 있어 케이블과 부딪힐 것 같았습니다. 데이터시트가 허용하는 한 바깥으로 빼고, 케이스와 맞닿는 곳은 치수가 딱 떨어지게 하라고 했습니다. USB-C를 2.7mm 밖으로 당겼습니다. 길이는 케이스에 맞춰 다시 늘릴 예정입니다.</p><div class="x">현재</div></div>
+ <h2 class="rv">전기가 흐르는 순서대로<br>놓았습니다</h2>
+ <div class="body rv">
+  <p>첫 배치는 회로는 맞았지만 부품이 흩어져 있었습니다. 처음부터 다시 배치하라고 했습니다.</p>
+  <p>USB-C로 들어온 전기가 칩, 코일, 보호 회로를 거쳐 배터리로 가는 순서대로 왼쪽에서 오른쪽으로 놓았습니다. 기판 길이는 케이스 설계에 맞춰 다시 조정할 예정입니다.</p>
  </div>
  <div class="duo bare">
-  <figure class="rv"><img src="a/p45_top.webp" srcset="a/p45_top-800.webp 800w, a/p45_top.webp 1400w" sizes="(max-width: 820px) 50vw, 550px" alt="기판 윗면 정면 렌더" loading="lazy" width="1400" height="578" style="background:#000"><figcaption>윗면</figcaption></figure>
-  <figure class="rv"><img src="a/p45_bot.webp" srcset="a/p45_bot-800.webp 800w, a/p45_bot.webp 1400w" sizes="(max-width: 820px) 50vw, 550px" alt="기판 아랫면 정면 렌더" loading="lazy" width="1400" height="577" style="background:#000"><figcaption>아랫면. 부품 없이 셀 쪽으로 붙습니다</figcaption></figure>
+  <figure class="rv"><img src="a/p45_top.webp" srcset="a/p45_top-800.webp 800w, a/p45_top.webp 1400w" sizes="(max-width: 820px) 50vw, 550px" alt="기판 윗면 렌더" loading="lazy" width="1400" height="578" style="background:#000"><figcaption>윗면. 왼쪽 USB-C에서 오른쪽 배터리 쪽으로</figcaption></figure>
+  <figure class="rv"><img src="a/p45_bot.webp" srcset="a/p45_bot-800.webp 800w, a/p45_bot.webp 1400w" sizes="(max-width: 820px) 50vw, 550px" alt="기판 아랫면 렌더" loading="lazy" width="1400" height="577" style="background:#000"><figcaption>아랫면. 부품이 없어 셀 위에 평평하게 얹힙니다</figcaption></figure>
  </div>
 </section>
-
 
 <section class="ch">
  <div class="no rv">04 · 만든 방식</div>
  <h2 class="rv">위치와 기준은 제가,<br>배치와 계산은 AI가</h2>
  <div class="body rv">
-  <p>층 구성, 기판 폭, USB-C와 버튼과 LED 위치, 배치 기준, 방열 아이디어는 제가 정했습니다. 3D 모델도 데이터시트 평면도 치수대로 만들라고 했습니다.</p>
-  <p>회로도와 기판을 만드는 스크립트, 배치와 배선, 오류 검사, 열 해석 스크립트 두 개는 Claude Code가 작성하고 돌렸습니다.</p>
+  <p>층 구성, 기판 폭, USB-C와 버튼과 LED 위치, 배치 기준, 방열 아이디어는 제가 정했습니다. 부품 3D 모델도 제조사 도면 치수 그대로 만들라고 했습니다.</p>
+  <p>회로도와 기판을 그리는 프로그램, 배치와 배선, 오류 검사, 열 계산 프로그램은 Claude Code가 만들고 돌렸습니다.</p>
  </div>
 </section>
 
