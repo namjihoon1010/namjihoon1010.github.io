@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>험지를 걷는 로봇 강화학습 — 남지훈</title>
+<meta name="description" content="오픈소스 이족 로봇 Microduck이 울퉁불퉁한 지형에서 넘어지지 않고 걷도록 집 컴퓨터 CPU로 강화학습시키고 있습니다. Claude Code로 개발했습니다.">
+<meta name="theme-color" content="#0a0a0b">
+<meta property="og:title" content="험지를 걷는 로봇 강화학습 — 남지훈">
+<meta property="og:description" content="평지 걸음을 험지 11종에서도 버티게 다시 학습시켰습니다.">
+<meta property="og:image" content="a/rl_walk_poster.webp">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css"></noscript>
+<link rel="icon" href="favicon.svg?v=2" type="image/svg+xml">
+<link rel="stylesheet" href="case.css?v=96135f29">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+
+<header class="nav" id="nav"><a href="./"><b>NJH</b></a><nav><a href="./#work">작업</a><a href="portfolio.html">포트폴리오</a><a href="./#contact">연락</a></nav></header>
+
+<section class="intro">
+ <div class="eyebrow rv">로봇 강화학습</div>
+ <h1 class="rv">울퉁불퉁한 땅에서도<br>넘어지지 않게</h1>
+ <p class="rv">오픈소스 이족 로봇 Microduck(Open Duck Mini 계열)을 시뮬레이션 안에서 다시 학습시키고 있습니다.<span class="gap"></span>개발사(Pollen Robotics)가 공개한 걷기 모델은 평지에서는 잘 걷지만 언덕과 계단에서는 자주 넘어졌습니다. 이 모델을 출발점으로, 험한 지형에서도 명령한 방향으로 걷도록 강화학습(PPO)으로 다시 가르쳤습니다.<span class="gap"></span>그래픽카드 없이 집 컴퓨터 CPU만으로 돌립니다.</p>
+ <span class="badge rv">Claude Code로 개발</span>
+ <div class="shot dk rv"><video src="a/rl_walk.mp4" poster="a/rl_walk_poster.webp" muted loop playsinline autoplay preload="metadata" style="width:100%;display:block"></video></div>
+ <p class="cap rv">약 1억 7천만 스텝 학습 뒤, 언덕 지형에서 앞으로 걷는 모습(시뮬레이션). 왼쪽 아래는 조종 키</p>
+</section>
+
+<div class="keys rv num">
+ <div><b>약 1.7<small>억</small></b><span>학습 스텝, 진행 중</span></div>
+ <div><b>11<small>종</small></b><span>험지 맵</span></div>
+ <div><b>0.27→0.38</b><span>m/s · 평균 걷기 속도</span></div>
+ <div><b>7→2</b><span>회 · 넘어짐 (평가 20~22번 중)</span></div>
+</div>
+
+<section class="ch">
+ <div class="no rv">01 · 지형</div>
+ <h2 class="rv">외우지 못하게<br>맵을 계속 바꿨습니다</h2>
+ <div class="body rv">
+  <p>언덕, 계단, 블록, 돌밭, 빨래판, 옆으로 기운 둑, 경사 피라미드 등 11종의 험지를 만들었습니다.</p>
+  <p>같은 지형만 보면 길을 외워 버리기 때문에, 일정 스텝마다 맵 전체를 새 배치로 다시 만들고 이어서 학습했습니다.</p>
+  <p>실제 로봇 서보(XL330)의 반응 지연을 흉내 내는 모델을 넣어, 시뮬레이션에서만 통하는 걸음이 나오지 않게 했습니다.</p>
+ </div>
+ <div class="duo bare">
+  <figure class="rv"><video src="a/rl_early.mp4" poster="a/rl_early_poster.webp" muted loop playsinline preload="none" style="width:100%;display:block"></video><figcaption>학습 초반(약 720만 스텝). 자주 휘청이고 넘어집니다</figcaption></figure>
+  <figure class="rv"><video src="a/rl_walk.mp4" poster="a/rl_walk_poster.webp" muted loop playsinline preload="none" style="width:100%;display:block"></video><figcaption>약 1억 7천만 스텝. 같은 종류의 언덕을 넘어지지 않고 걷습니다</figcaption></figure>
+ </div>
+</section>
+
+<div class="light">
+ <section class="ch">
+  <div class="no rv">02 · 평가</div>
+  <h2 class="rv">점수 대신 속도와<br>넘어진 횟수로 봤습니다</h2>
+  <div class="body rv">
+   <p>학습 점수는 내부 기준이라 그대로 비교하기 어렵습니다. 그래서 1000만 스텝마다 모든 맵에서 앞으로 0.4m/s로 걸으라고 명령하고, 실제 속도와 넘어진 횟수를 쟀습니다. 맵마다 8초씩 두 번입니다.</p>
+  </div>
+  <div class="bars rv num">
+   <div class="bar"><div class="lbl"><span>공개 걷기 모델 <small>맵 10종, 20번 중 7번 넘어짐</small></span><span>0.27 m/s</span></div><div class="trk"><div class="fill" style="--w:67.5%"></div></div></div>
+   <div class="bar me"><div class="lbl"><span>최고 기록 <small>약 1억 3천만 스텝, 맵 11종, 22번 중 2번 넘어짐</small></span><b>0.38 m/s</b></div><div class="trk"><div class="fill" style="--w:95%"></div></div></div>
+  </div>
+  <p class="cap rv">막대 끝은 명령 속도 0.4m/s. 공개 모델은 맵을 하나 더하기 전(10종)에 잰 값이라 조건이 완전히 같지는 않습니다. 이후 발 접촉 센서를 넣고 지형을 20% 더 험하게 바꿔 다시 학습 중이며, 그 조건의 최고 기록은 0.35m/s, 22번 중 3번 넘어짐입니다.</p>
+ </section>
+</div>
+
+<section class="ch after">
+ <div class="no rv">03 · 만든 방식</div>
+ <h2 class="rv">방향은 제가 정하고,<br>코드는 AI가 썼습니다</h2>
+ <div class="body rv">
+  <p>험지 생성, 학습 환경과 보상, 플레이 화면, 영상 도구까지 코드는 Claude Code가 작성했습니다. 1000만 스텝마다 평가와 영상 촬영, 조정도 자동으로 하게 했습니다.</p>
+  <p>저는 결과 영상과 수치를 보고 방향을 정했습니다. 넘어짐 감점을 두 배로 올리고, 맵을 5종에서 11종으로 늘리고, 발 접촉 센서를 넣게 한 것이 그 예입니다.</p>
+  <p>게임과 같이 쓰는 컴퓨터라, 다른 프로그램이 CPU를 80% 넘게 쓰면 학습이 알아서 잠시 멈추게 했습니다. 키보드(WASD)로 로봇을 직접 조종해 보는 화면과, 학습 중에 실시간으로 지켜보는 화면도 만들었습니다.</p>
+ </div>
+</section>
+
+<section class="next">
+ <div class="eyebrow rv">04 · 다음</div>
+ <h2 class="rv">지금도 학습 중</h2>
+ <p class="rv">발 접촉 센서를 넣은 조건에서 학습을 이어 가고 있습니다. 걷기 출발점 모델과 로봇 설계는 Pollen Robotics의 공개 자료이고, 험지 학습과 도구는 이 프로젝트에서 만들었습니다.</p>
+ <dl class="cred rv"><div><dt>역할</dt><dd>남지훈 (목표·보상 방향 결정, 결과 검토)</dd></div><div><dt>도구</dt><dd>Claude Code, MuJoCo, Stable-Baselines3(PPO), PyTorch</dd></div><div><dt>환경</dt><dd>CPU만 사용, Ryzen 5 5600XT, RAM 24GB</dd></div><div><dt>시기</dt><dd>2026년 12월~, 진행 중</dd></div></dl>
+ <div class="links rv"><a class="btn p" href="./#work">다른 작업 보기</a><a class="btn o" href="./" data-back>← 돌아가기</a></div>
+</section>
+<footer>© 2026 남지훈 · 인스타그램 <a href="https://instagram.com/ji_h0on">@ji_h0on</a></footer>
+
+<script src="case.js?v=02d4d2e6"></script>
+</body>
+</html>
