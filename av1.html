@@ -7,7 +7,7 @@
 <meta name="description" content="메신저 용량 제한에 맞춰 영상을 원하는 크기로 줄여 주는 Windows 앱입니다. Claude Code로 개발했습니다.">
 <meta name="theme-color" content="#141311">
 <meta property="og:title" content="AV1 Drop Encoder — 남지훈">
-<meta property="og:description" content="원하는 용량을 적고 영상을 끌어다 놓으면 끝나는 압축 앱입니다. 실행 파일 하나가 10MB 이하입니다.">
+<meta property="og:description" content="원하는 용량을 적고 영상을 끌어다 놓으면 그 용량에 가깝게 줄여 주는 압축 앱입니다. 실행 파일 하나가 10MB 이하입니다.">
 <meta property="og:image" content="a/av1.png">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css"></noscript>
@@ -96,7 +96,7 @@
  <section class="intro">
   <div class="eyebrow rv">AV1 Drop Encoder</div>
   <h1 class="rv">보내기 전에 원하는 용량으로</h1>
-  <p class="rv">메신저로 보내기 전에, 용량 제한에 맞게 영상을 줄여 주는 Windows 앱입니다.<span class="gap"></span>원하는 용량을 적고 영상을 창에 끌어다 놓으면 끝납니다.</p>
+  <p class="rv">메신저로 보내기 전에, 용량 제한에 맞게 영상을 줄여 주는 Windows 앱입니다.<span class="gap"></span>용량(MB) 모드에서 원하는 용량을 적고 영상을 창에 끌어다 놓으면 끝납니다. 영상 길이로 화질을 계산하는 방식이라 결과는 목표 용량과 조금 다를 수 있습니다.</p>
   <div class="steps rv"><span>용량 입력</span><i>→</i><span>영상 드롭</span><i>→</i><span>완성</span></div>
   <span class="badge rv">Claude Code로 개발</span>
  </section>
@@ -110,7 +110,7 @@
     <div class="row"><span>모드</span><div class="grp" data-g="mode"><button type="button" class="pill on" data-v="auto">Auto</button><button type="button" class="pill" data-v="size">용량(MB)</button><button type="button" class="pill" data-v="br">비트레이트</button><button type="button" class="pill" data-v="crf">품질(CRF)</button></div></div>
     <div class="row"><span>값</span><div class="grp"><input type="text" class="val" id="val" disabled inputmode="decimal" aria-label="값"><span class="hint" id="hint">(불필요 — 자동 산정)</span></div></div>
     <div class="row"><span>인코더</span><div class="grp"><div class="grp" data-g="enc"><button type="button" class="pill on" data-v="cpu">CPU</button><button type="button" class="pill" data-v="gpu">GPU</button></div><div class="sub" id="gsub" data-g="gpu"><button type="button" class="pill on" data-v="nv">NVIDIA</button><button type="button" class="pill" data-v="amd">AMD</button></div></div></div>
-    <div class="row"><span>오디오</span><div class="grp" data-g="aud"><button type="button" class="pill" data-v="copy">원본 복사</button><button type="button" class="pill on" data-v="opus">Opus 128k</button></div></div>
+    <div class="row"><span>오디오</span><div class="grp" data-g="aud"><button type="button" class="pill" data-v="copy">원본 복사</button><button type="button" class="pill on" data-v="opus">Opus 재인코딩</button></div></div>
     <div class="row"><span>컨테이너</span><div class="grp" data-g="ct"><button type="button" class="pill on" data-v="mp4">mp4</button><button type="button" class="pill" data-v="mkv">mkv</button><button type="button" class="pill" data-v="webm">webm</button></div></div>
    </div>
    <div class="lbl">진행 상황</div>
@@ -151,9 +151,10 @@
   <div class="rule rv"><i>2</i><h3>ffmpeg 자동 설치</h3><p>영상을 변환하는 엔진(ffmpeg)이 없으면 설치할지 물어본 뒤 알아서 내려받습니다. 관리자 권한은 필요 없습니다.</p></div>
  </div>
  <div class="bars rv num">
-  <div class="bar"><div class="lbl"><span>UI 개선 후 (Pillow 추가)</span><span>13.9MB</span></div><div class="trk"><div class="fill" style="--w:100%"></div></div></div>
+  <div class="bar"><div class="lbl"><span>화면 개선 후 (이미지 처리 라이브러리 추가)</span><span>13.9MB</span></div><div class="trk"><div class="fill" style="--w:100%"></div></div></div>
   <div class="bar"><div class="lbl"><span>안 쓰는 이미지 모듈 제외</span><span>10.61MB</span></div><div class="trk"><div class="fill" style="--w:76.3%"></div></div></div>
-  <div class="bar me"><div class="lbl"><span>일본어·중국어 인코딩 표 제외</span><b>9.9MB</b></div><div class="trk"><div class="fill" style="--w:71.2%"></div></div></div>
+  <div class="bar"><div class="lbl"><span>일본어·중국어 인코딩 표 제외</span><span>9.9MB</span></div><div class="trk"><div class="fill" style="--w:71.2%"></div></div></div>
+  <div class="bar me"><div class="lbl"><span>안 쓰는 기본 모듈 제외</span><b>9.6MB</b></div><div class="trk"><div class="fill" style="--w:69.1%"></div></div></div>
  </div>
  <div class="body rv mt"><p>폴더 형태로 배포하면 실행 시간이 1.7초에서 0.76초로 줄었습니다.</p><p>하지만 그러면 받는 사람이 압축을 풀어야 합니다. 그래서 실행 속도보다 파일 하나로 끝나는 쪽을 골랐습니다.</p></div>
 </section>
@@ -164,9 +165,9 @@
   <h2 class="rv">작은 부분까지 손봤습니다</h2>
   <div class="rules">
    <div class="rule rv"><i>1</i><h3>부드러운 곡선</h3><p>앱 화면을 그리는 Tkinter는 둥근 모서리를 계단처럼 거칠게 그립니다. 4배 크기로 그린 뒤 줄여서 붙이는 방식으로 바꿔 부드럽게 만들었습니다.</p></div>
-   <div class="rule rv"><i>2</i><h3>AMD 그래픽카드 지원</h3><p>그래픽카드로 인코딩하는 GPU 모드에 AMD를 추가하고, RX 9060 XT로 동작을 확인했습니다.</p></div>
+   <div class="rule rv"><i>2</i><h3>AMD 그래픽카드 지원</h3><p>그래픽카드로 인코딩하는 GPU 모드에 AMD를 추가하고, RX 9060 XT로 동작을 확인했습니다. GPU 인코딩은 AV1을 지원하는 RTX 40번대·RX 7000번대 이상에서만 쓸 수 있고, 그 외에는 CPU로 인코딩합니다.</p></div>
    <div class="rule rv"><i>3</i><h3>원인을 찾아 고친 버그</h3><p>작업 표시줄 아이콘이 바뀌지 않던 문제는 아이콘을 엉뚱한 창에 지정해서 생긴 것이었습니다. 최상위 창을 찾아 지정하도록 고쳤습니다.</p></div>
-   <div class="rule rv"><i>4</i><h3>여러 파일 한 번에</h3><p>영상 여러 개를 한 번에 끌어다 놓으면 순서대로 처리합니다. 처리 중에는 언제든 중단할 수 있습니다.</p></div>
+   <div class="rule rv"><i>4</i><h3>여러 파일 한 번에</h3><p>영상 여러 개를 한 번에 끌어다 놓으면 순서대로 처리합니다. 중단을 누르면 진행 중인 작업과 남은 대기열을 한 번에 멈춥니다.</p></div>
   </div>
  </section>
 </div>
