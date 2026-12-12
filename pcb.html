@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>1셀 보조배터리 PCB — 남지훈</title>
-<meta name="description" content="21700 셀 1개로 USB-C PD 20W를 내는 보조배터리 기판입니다. 공군 특기학교에서 폰을 받는 날마다 Claude Code에 지시해 설계했고, 검증은 직접 했습니다.">
+<meta name="description" content="21700 셀 1개로 USB-C PD 20W를 내는 보조배터리 기판입니다. 공군 특기학교에서 폰을 받는 날마다 Claude Code에 지시해 설계했고, 검증은 직접 했습니다. 하우징도 직접 설계했습니다.">
 <meta name="theme-color" content="#141311">
 <meta property="og:title" content="1셀 보조배터리 PCB — 남지훈">
 <meta property="og:description" content="AI가 틀리기 쉬운 곳은 피하고, 결과는 직접 검증했습니다.">
@@ -91,15 +91,32 @@
  <div class="shot lav rv zoom"><img src="a/pcb_close.webp" srcset="a/pcb_close-800.webp 800w, a/pcb_close.webp 1600w" sizes="(max-width: 820px) 100vw, 1100px" alt="2층 기판 인덕터 주변 확대" loading="lazy" width="1600" height="700"></div>
 </section>
 
+<section class="ch">
+ <div class="no rv">05 · 하우징</div>
+ <h2 class="rv">한 덩어리로 출력해 접어서 셀을 감쌉니다</h2>
+ <div class="body rv">
+  <p>하우징은 직접 설계했습니다. 펼친 상태로 한 번에 출력한 뒤, 아래쪽의 0.4mm 얇은 힌지를 45° 접어 셀을 감싸는 구조입니다. 열풍기로 살짝 데우거나 그대로 휘어서 접습니다.</p><p>바깥 크기는 약 74.2×24.3×28.4mm, 벽 두께는 1.2mm이고 셀과의 틈은 0.2mm로 잡았습니다. 덮개는 윗모서리의 스냅으로 고정합니다.</p><p>인덕터는 윗면 구멍으로 밖에 드러나게 해 열이 빠지도록 했습니다. 하우징 겉에는 구리 테이프를 한 바퀴 감을 계획입니다. 버튼은 별도의 누름 막대가 기판 끝의 스위치를 누르고, 잔량 표시용 LED 창 4개를 냈습니다.</p>
+ </div>
+ <span class="badge rv">지금 출력 중 · 아래는 모두 렌더</span>
+ <div class="shot rv zoom" style="background:#d7d8dc"><img src="a/pbl_iso.webp" srcset="a/pbl_iso-800.webp 800w, a/pbl_iso.webp 1600w" sizes="(max-width: 820px) 100vw, 1100px" alt="하우징 조립 렌더. USB-C 쪽에서 본 모습" loading="lazy" width="1600" height="1000"></div>
+ <p class="cap rv">조립을 마친 모습 (렌더)</p>
+ <div class="duo bare">
+  <figure class="rv"><img src="a/pbl_print.webp" alt="출력할 때의 하우징 단면. 덮개가 펼쳐져 있다" loading="lazy" width="1000" height="1000"><figcaption><b>출력할 때</b>덮개를 펼친 상태로 한 번에 출력합니다</figcaption></figure>
+  <figure class="rv"><img src="a/pbl_end.webp" alt="덮개를 접은 하우징의 USB-C 쪽 끝면" loading="lazy" width="1000" height="1000"><figcaption><b>접은 뒤</b>아래쪽 힌지를 45° 접어 닫습니다</figcaption></figure>
+  <figure class="rv"><img src="a/pbl_in.webp" alt="하우징을 숨긴 내부. 21700 셀 위에 기판이 얹혀 있다" loading="lazy" width="1000" height="1000"><figcaption><b>안쪽</b>21700 셀 위에 58.4mm 기판이 얹힙니다</figcaption></figure>
+  <figure class="rv"><img src="a/pbl_cut.webp" alt="인덕터 위치의 단면. 셀을 감싼 벽과 윗면으로 드러난 인덕터" loading="lazy" width="1000" height="1000"><figcaption><b>단면</b>인덕터는 윗면 구멍으로 드러납니다</figcaption></figure>
+ </div>
+</section>
+
 <section class="next">
- <div class="eyebrow rv">05 · 다음</div>
+ <div class="eyebrow rv">06 · 다음</div>
  <h2 class="rv">다음은 실물 시험</h2>
  <p class="rv">휴가 때 셀을 붙여 20W에서의 온도, 출력이 떨어지는지, 끝까지 충전되는지를 확인합니다. 셀 용량별 잔량 표시 저항도 미리 주문해 뒀습니다.<span class="gap"></span>다음 판에는 USB-C를 꽂는 순간 튀는 전압에 대한 보호를 넣을 계획입니다. 그다음 기판은 3S 45W 보조배터리입니다.</p>
  <div class="duo bare">
   <figure class="rv"><img src="a/pcb_photo1.webp" alt="도착한 보조배터리 PCB 시제품 5장의 윗면. IP5365 칩과 2R2 인덕터, USB-C 단자" loading="lazy" width="710" height="760"><figcaption>도착한 시제품 5장, 윗면</figcaption></figure>
   <figure class="rv"><img src="a/pcb_photo2.webp" alt="같은 시제품 5장의 아랫면. BT+, BT- 셀 연결 패드" loading="lazy" width="850" height="910"><figcaption>아랫면. BT+와 BT-가 셀 연결 패드</figcaption></figure>
  </div>
- <dl class="cred rv"><div><dt>역할</dt><dd>남지훈 (설계·검증)</dd></div><div><dt>도구</dt><dd>Claude Code (설계 자동화), KiCad 10</dd></div><div><dt>제작</dt><dd>JLCPCB (PCB·조립·양산 견적)</dd></div><div><dt>시기</dt><dd>2026년 11월</dd></div></dl>
+ <dl class="cred rv"><div><dt>역할</dt><dd>남지훈 (기판 설계·검증, 하우징 설계)</dd></div><div><dt>도구</dt><dd>Claude Code (설계 자동화), KiCad 10, Fusion (하우징)</dd></div><div><dt>제작</dt><dd>JLCPCB (PCB·조립·양산 견적)</dd></div><div><dt>시기</dt><dd>2026년 11~12월</dd></div></dl>
  <div class="links rv"><a class="btn p" href="./#work">다른 작업 보기</a><a class="btn o" href="./" data-back>← 돌아가기</a></div>
 </section>
 <footer>© 2026 남지훈 · 인스타그램 <a href="https://instagram.com/ji_h0on">@ji_h0on</a></footer>
