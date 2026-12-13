@@ -55,17 +55,14 @@
   <div class="body rv">
    <p>모든 지형에서 "초속 0.4m로 앞으로 걸어"라고 시켰습니다. 그리고 실제 속도와 넘어진 횟수를 쟀습니다. 지형마다 8초씩 두 번입니다.</p>
    <p>처음 프로그램은 이 가상 세계에서 시킨 속도의 절반밖에 걷지 않았습니다. 그래서 공정하게 비교하려고 명령을 두 배로 넣어 줬습니다.</p>
-   <p>중간에 발바닥 감지를 넣고 지형을 20% 더 험하게 바꿨습니다. 시험이 어려워졌는데도 넘어지는 횟수는 계속 줄었습니다.</p>
   </div>
   <div class="bars rv num">
    <div class="bar"><div class="lbl"><span>처음 프로그램 <small>20번 중 7번 넘어짐</small></span><span>0.27 m/s</span></div><div class="trk"><div class="fill" style="--w:67.5%"></div></div></div>
-   <div class="bar"><div class="lbl"><span>다시 가르친 뒤 <small>22번 중 2번 넘어짐</small></span><span>0.38 m/s</span></div><div class="trk"><div class="fill" style="--w:95%"></div></div></div>
-   <div class="bar me"><div class="lbl"><span>더 험한 지형, 발바닥 감지 <small>22번 중 1번 넘어짐</small></span><b>0.35 m/s</b></div><div class="trk"><div class="fill" style="--w:87.5%"></div></div></div>
+   <div class="bar me"><div class="lbl"><span>다시 가르친 뒤 <small>22번 중 1번 넘어짐</small></span><b>0.35 m/s</b></div><div class="trk"><div class="fill" style="--w:87.5%"></div></div></div>
   </div>
-  <p class="cap rv">막대 끝이 목표 속도 0.4m/s입니다. 세 막대는 시험 조건이 조금씩 다릅니다. 처음 프로그램은 지형이 10종일 때, 마지막 막대는 지형을 더 험하게 바꾼 뒤 잰 값입니다. 8초는 짧은 시험이라, 더 오래 걸리면 어려운 지형에서는 지금도 넘어질 수 있습니다.</p>
+  <p class="cap rv">막대 끝이 목표 속도 0.4m/s입니다. 처음 프로그램은 지형이 10종일 때 잰 값이라 조건이 조금 다릅니다. 다시 가르친 뒤의 값은 지형을 20% 더 험하게 바꾸고 발바닥 감지를 넣은 상태에서 쟀습니다. 8초는 짧은 시험이라, 더 오래 걸리면 어려운 지형에서는 지금도 넘어질 수 있습니다.</p>
   <div class="body rv mt">
-   <p>마지막 기록을 내기 전에 두 가지를 바꿨습니다. 가장 약했던 울퉁불퉁한 언덕과 옆으로 기운 둑을 더 자주 연습시켰습니다. 그리고 목표보다 빨리 걸으면 주던 가점에 상한을 뒀습니다. 상한이 없을 때는 로봇이 초속 1.2m로 내달리다 넘어졌습니다.</p>
-   <p>같은 지형에서 바로 앞 기록과 비교하면, 넘어진 횟수는 22번 중 4번에서 1번으로 줄었고 가장 어려운 언덕에서 걷는 속도는 0.19m/s에서 0.26m/s로 올랐습니다.</p>
+   <p>점수를 너무 후하게 주면 로봇은 엉뚱한 쪽으로 배웁니다. 목표보다 빨리 걸을 때 가점을 줬더니, 로봇이 초속 1.2m로 내달리다 넘어졌습니다. 가점에 상한을 두고 나서야 빠르면서도 넘어지지 않는 걸음이 나왔습니다.</p>
   </div>
   <div class="shot dk rv"><video src="a/rl_worst.mp4" poster="a/rl_worst_poster.webp" muted loop playsinline preload="none" controls style="width:100%;display:block"></video></div>
   <p class="cap rv">지금 기록에서 가장 약한 지형 두 곳을 34초씩 걸린 모습. 옆으로 기운 둑에서는 한 번도 넘어지지 않았고, 울퉁불퉁한 언덕에서는 한 번 넘어졌습니다.</p>

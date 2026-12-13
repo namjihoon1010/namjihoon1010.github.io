@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Power Bank — 남지훈</title>
-<meta name="description" content="셀 4개를 직렬로 묶은 4S 1P 보조배터리를 직접 설계하고 만들었습니다. 네 번의 버전을 거치며 발열과 내구성 문제를 고쳤고, 부피를 약 59% 줄였습니다.">
+<meta name="description" content="셀 4개를 직렬로 묶은 4S 1P 보조배터리를 직접 설계하고 만들었습니다. 열이 하우징 벽으로 빠지도록 설계했고, 지금도 쓰고 있습니다.">
 <meta name="theme-color" content="#0a0a0a">
 <meta property="og:title" content="Power Bank — 남지훈">
 <meta property="og:description" content="셀 4개를 직렬로 묶은 4S 1P 보조배터리를 직접 설계하고 만들었습니다. 네 번의 버전을 거치며 발열과 내구성 문제를 고쳤고, 부피를 약 59% 줄였습니다.">
@@ -22,113 +22,45 @@
 <section class="intro">
  <div class="eyebrow rv">4S 보조배터리</div>
  <h1 class="rv">4S 1P POWER BANK</h1>
- <p class="rv">리튬 셀과 셀 보호 회로(BMS), 충전 기판을 손에 쥘 만한 크기의 통에 넣는 작업입니다.<span class="gap"></span>열, 튼튼함, 배선을 한꺼번에 풀어야 해서 시제품을 수십 개 만들었습니다.<span class="gap"></span>마지막 45W 버전은 <data data-since="2026-02">9</data>개월째 쓰고 있습니다.</p>
+ <p class="rv">리튬 셀 4개와 45W 충방전 모듈을 손에 쥘 만한 크기의 3D 프린팅 하우징에 넣은 보조배터리입니다.<span class="gap"></span>열, 튼튼함, 배선을 한꺼번에 풀어야 해서 시제품을 수십 개 만들었습니다.<span class="gap"></span>지금 모습으로 <data data-since="2026-02">9</data>개월째 쓰고 있습니다.</p>
  <div class="shot rv" style="background:#e6e6e9"><img src="a/pb_45w.webp" srcset="a/pb_45w-800.webp 800w, a/pb_45w.webp 1400w" sizes="(max-width: 820px) 100vw, 1100px" alt="45W 보조배터리 렌더" width="1400" height="1050"></div>
- <p class="cap rv">Power Bank V4 45W</p>
 </section>
 
 <div class="keys rv num">
  <div><b>4S 1P</b><span>셀 4개 직렬</span></div>
  <div><b>45<small>W</small></b><span>충방전 모듈</span></div>
- <div><b>약 59<small>%</small></b><span>줄인 부피</span></div>
- <div><b><data data-since="2026-02">9</data><small>개월</small></b><span>45W 실제 사용</span></div>
+ <div><b>59×72×38</b><span>mm · 약 160cm³</span></div>
+ <div><b><data data-since="2026-02">9</data><small>개월</small></b><span>실제 사용</span></div>
 </div>
 
 <section class="ch">
- <div class="no rv">크기</div>
- <h2 class="rv">버전마다 작아졌습니다</h2>
- <div class="body rv"><p>설계 모델 기준 부피입니다.</p></div>
- <div class="bars rv num">
-  <div class="bar"><div class="lbl"><span>V1 · 2023.08 <small>139×79×35mm</small></span><b>약 386cm³</b></div><div class="trk"><div class="fill" style="--w:100%"></div></div></div>
-  <div class="bar"><div class="lbl"><span>V2 · 2023.10 <small>76×72×44mm</small></span><span>약 241cm³</span></div><div class="trk"><div class="fill" style="--w:62%"></div></div></div>
-  <div class="bar"><div class="lbl"><span>V3 · 2025.10 <small>75×67×38mm</small></span><span>약 191cm³</span></div><div class="trk"><div class="fill" style="--w:49%"></div></div></div>
-  <div class="bar me"><div class="lbl"><span>V4 45W · 2025.12 <small>59×72×38mm</small></span><b>약 160cm³</b></div><div class="trk"><div class="fill" style="--w:41%"></div></div></div>
- </div>
-</section>
-
-<section class="ch">
- <div class="no rv">01 · Power Bank V1 · 2023.08</div>
- <h2 class="rv">목표가 많아 크고 불편해진 첫 버전</h2>
- <div class="shot rv" style="background:#e6e6e9"><img src="a/pb_glass.webp" srcset="a/pb_glass-800.webp 800w, a/pb_glass.webp 1400w" sizes="(max-width: 820px) 100vw, 1100px" alt="윗면을 투명판으로 덮은 Power Bank V1 렌더" loading="lazy" width="1400" height="1050"></div>
- <p class="cap rv">Power Bank V1 설계</p>
+ <div class="no rv">01 · 구조</div>
+ <h2 class="rv">안쪽 프레임 하나가<br>셀과 기판을 잡습니다</h2>
  <div class="body rv">
-  <p class="step"><b>만든 것</b>속이 들여다보이는 투명 보조배터리를 만들고 싶었습니다.<span class="gap"></span>셀 팩과 100W 충방전 모듈을 가로로 나란히 놓고, 윗면을 2mm 투명 PC 판으로 덮었습니다.<span class="gap"></span>셀 보호는 전동 드릴 배터리용 BMS가 맡았습니다.</p>
-  <p class="step"><b>문제</b>크고 무겁고 하우징도 약했습니다.<span class="gap"></span>방열 구멍으로 이물질이 들어왔고, 주머니에도 들어가지 않았습니다.<span class="gap"></span>투명 판 가공비도 고등학생에게는 부담이라, 쓰지 못한 프로토타입으로 끝났습니다.</p>
+  <p>셀과 기판을 잡는 구조를 최대한 단순하게 만들었습니다. 망가질 곳이 줄고, 충격을 받는 부분은 두껍게 만들 수 있었습니다.</p>
+  <p>충방전 모듈은 버튼이 있어 쓰기 편한 45W를 골랐습니다. USB-C 단자는 바닥면에 있습니다.</p>
  </div>
-</section>
-
-<section class="ch">
- <div class="no rv">02 · Power Bank V2 · 2023.10</div>
- <h2 class="rv">작아졌지만 열이 빠지지 않았습니다</h2>
+ <div class="shot rv" style="background:#e6e6e9"><img src="a/pb_45in.webp" srcset="a/pb_45in-800.webp 800w, a/pb_45in.webp 1400w" sizes="(max-width: 820px) 100vw, 1100px" alt="위쪽 덮개를 뺀 45W 보조배터리 설계. 안쪽 프레임이 셀 4개를 잡고 있는 모습" loading="lazy" width="1400" height="1050"></div>
+ <p class="cap rv">위쪽 덮개를 뺀 내부 설계. 안쪽 프레임이 셀을 잡습니다</p>
  <div class="duo bare">
-  <figure class="rv"><img class="ct" style="--bg:#e6e6e9" src="a/pb_v2-800.webp" alt="Power Bank V2 외형 렌더" loading="lazy" width="800" height="600"><figcaption>외형</figcaption></figure>
-  <figure class="rv"><img class="ct" style="--bg:#e6e6e9" src="a/pb_3in-800.webp" alt="본체를 뺀 Power Bank V2 설계. 바닥판 위에 셀 4개와 양옆의 BMS, PCB" loading="lazy" width="800" height="600"><figcaption>본체를 뺀 내부 설계</figcaption></figure>
- </div>
- <div class="duo bare">
-  <figure class="rv"><img src="a/pb_v1p1.webp" alt="Power Bank V2 완성품. 흰색 출력 하우징에 케이블을 꽂은 모습" loading="lazy" width="750" height="1000"><figcaption>완성품</figcaption></figure>
-  <figure class="rv"><img src="a/pb_v2in.webp" alt="하우징을 벗긴 Power Bank V2. 셀 4개 양옆에 초록 BMS와 보라색 100W 충방전 기판" loading="lazy" width="750" height="1000"><figcaption>벗긴 내부. 초록이 BMS, 보라색이 충방전 기판</figcaption></figure>
- </div>
- <div class="body rv">
-  <p class="step"><b>만든 것</b>셀 4개를 벌집 모양으로 모아 세우고, 양옆에 BMS와 충방전 기판을 붙인 뒤 위에서 하우징을 씌웠습니다.<span class="gap"></span>빈 공간을 줄여 부피가 첫 버전의 약 62%가 됐습니다.</p>
-  <p class="step"><b>문제</b>셀과 기판이 하우징 벽에 닿지 않아, 열이 빠질 길이 안쪽 공기뿐이었습니다.<span class="gap"></span>PLA는 60℃ 안팎부터 물러지는 소재라 안쪽 하우징이 녹았고, 뜨거워지면 충전 속도도 제한됐습니다.</p>
+  <figure class="rv"><img class="ct" src="a/pb_45bot-800.webp" alt="아래에서 본 45W 보조배터리. 바닥면의 USB-C 단자와 옆면 핀" loading="lazy" width="800" height="600"><figcaption>아래쪽. 바닥면에 USB-C 단자</figcaption></figure>
+  <figure class="rv"><img class="ct" src="a/pb_45back-800.webp" alt="뒤에서 본 45W 보조배터리" loading="lazy" width="800" height="600"><figcaption>뒤쪽</figcaption></figure>
  </div>
 </section>
 
 <div class="light">
  <section class="ch">
-  <div class="no rv">03 · Power Bank V3 · 2025.10</div>
-  <h2 class="rv">처음으로 실제로 쓸 수 있게 된 버전</h2>
-  <div class="duo bare r34">
-   <figure class="rv"><img src="a/pb_photo.webp" alt="조립 중인 Power Bank V3. 셀 옆에 밸런싱 보드, 충전 기판에 파란 써멀 패드" loading="lazy" width="900" height="1200"><figcaption>조립 중. 파란 사각형이 써멀 패드</figcaption></figure>
-   <figure class="rv"><img class="ct" style="--bg:#dfe1e3" src="a/pb_100w.webp" srcset="a/pb_100w-800.webp 800w, a/pb_100w.webp 1400w" sizes="(max-width: 820px) 50vw, 550px" alt="Power Bank V3 렌더" loading="lazy" width="1400" height="1050"><figcaption>Power Bank V3 설계</figcaption></figure>
-  </div>
-  <div class="shot rv" style="background:#e6e6e9"><img src="a/pb_v3up.webp" srcset="a/pb_v3up-800.webp 800w, a/pb_v3up.webp 1400w" sizes="(max-width: 820px) 100vw, 1100px" alt="덮개를 뺀 Power Bank V3 설계를 세운 모습. 셀 4개가 두 줄로 들어 있음" loading="lazy" width="1400" height="1050"></div>
-  <p class="cap rv">덮개를 뺀 내부 설계. 셀 4개를 눕혀 두 줄로 넣었습니다</p>
+  <div class="no rv">02 · 열</div>
+  <h2 class="rv">열은 하우징 벽으로<br>빼야 했습니다</h2>
   <div class="body rv">
-   <p>앞의 두 버전에서 겪은 문제를 하나씩 고쳤습니다.</p>
-   <p class="step"><b>열</b>기판에 붙인 써멀 패드가 하우징 벽에 닿아 열을 넘깁니다.<span class="gap"></span>안쪽에 넓게 붙인 구리 테이프가 그 열을 하우징 전체로 퍼뜨립니다.</p>
-   <p class="step"><b>내구성</b>떠 있던 충방전 기판과 셀을 단단히 고정했습니다.<span class="gap"></span>하우징은 뚜껑처럼 덮고 옆면을 볼트로 고정해, 볼트에 힘이 실리지 않아 충격에 강합니다.</p>
-   <p class="step"><b>크기</b>셀을 눕혀 두 줄로 넣고, BMS 대신 셀 전압만 맞춰 주는 작은 밸런싱 보드를 넣었습니다.<span class="gap"></span>보호 기능이 줄어드는 대신 셀 전압을 주기적으로 확인합니다. 판매용이 아니라서 택한 방식입니다.</p>
+   <p>시제품을 만들며 가장 크게 배운 건 열이었습니다. 셀과 기판이 벽에서 떨어져 있으면 열이 빠질 길이 안쪽 공기뿐입니다. PLA는 60℃ 안팎부터 물러지는 소재라, 그렇게 만든 시제품은 안쪽 하우징이 녹았고 뜨거워지면 충전 속도도 제한됐습니다.</p>
+   <p>그래서 열이 벽으로 나가게 만들었습니다. 기판에 붙인 써멀 패드가 하우징 벽에 닿아 열을 넘기고, 안쪽에 넓게 붙인 구리 테이프가 그 열을 하우징 전체로 퍼뜨립니다. 하우징은 기판에 밀착시키고, 열이 닿는 부분은 얇게 만들었습니다.</p>
+   <p>옆면 핀은 방열 효과가 크지 않아 디자인 요소에 가깝습니다.</p>
   </div>
+  <div class="shot rv"><img src="a/pb_photo.webp" alt="조립 중인 보조배터리. 충전 기판에 파란 써멀 패드" loading="lazy" width="900" height="1200" style="max-width:560px;margin:0 auto"></div>
+  <p class="cap rv">조립 중. 파란 사각형이 써멀 패드입니다</p>
  </section>
 </div>
-
-<section class="ch after">
- <div class="no rv">04 · Power Bank V4 45W · 2025.12</div>
- <h2 class="rv">구조를 단순하게, 더 작고 튼튼하게</h2>
- <div class="shot rv" style="background:#e6e6e9"><img src="a/pb_45in.webp" srcset="a/pb_45in-800.webp 800w, a/pb_45in.webp 1400w" sizes="(max-width: 820px) 100vw, 1100px" alt="위쪽 덮개를 뺀 Power Bank V4 45W 설계. 안쪽 프레임이 셀 4개를 잡고 있는 모습" loading="lazy" width="1400" height="1050"></div>
- <p class="cap rv">위쪽 덮개를 뺀 내부 설계. 안쪽 프레임이 셀을 잡습니다</p>
- <div class="duo bare">
-  <figure class="rv"><img class="ct" src="a/pb_45bot-800.webp" alt="아래에서 본 Power Bank V4 45W. 바닥면의 USB-C 단자와 옆면 핀" loading="lazy" width="800" height="600"><figcaption>아래쪽. 바닥면에 USB-C 단자</figcaption></figure>
-  <figure class="rv"><img class="ct" src="a/pb_45back-800.webp" alt="뒤에서 본 Power Bank V4 45W" loading="lazy" width="800" height="600"><figcaption>뒤쪽</figcaption></figure>
- </div>
- <div class="body rv">
-  <p class="step"><b>바꾼 것</b>셀과 기판을 잡는 구조를 단순하게 바꿨습니다.<span class="gap"></span>충방전 모듈은 필요 이상이던 100W 대신, 버튼이 있어 쓰기 편한 45W로 바꿨습니다.</p>
-  <p class="step"><b>결과</b>길이가 75mm에서 59mm로 짧아지고, 부피는 약 160cm³가 됐습니다.<span class="gap"></span>망가질 곳은 줄고 충격 받는 부분은 두꺼워져 훨씬 튼튼해졌습니다.<span class="gap"></span>하우징을 기판에 밀착시키고 열이 닿는 부분은 얇게 만들었습니다.<span class="gap"></span>옆면 핀은 방열 효과가 크지 않아 디자인 요소에 가깝습니다.</p>
- </div>
-</section>
-
-<section class="ch">
- <div class="no rv">다른 보조배터리 · 1S 2P 15W · 2023.04</div>
- <h2 class="rv">단자만 이어서는 충전되지 않았습니다</h2>
- <div class="shot rv"><img src="a/pb_1s.webp" alt="회색 출력 케이스에 흰색 IN·OUT 단자 덮개를 나사로 고정한 1S 2P 15W 보조배터리" loading="lazy" width="1200" height="900"></div>
- <div class="body rv">
-  <p class="step"><b>만든 것</b>셀 2개를 병렬로 묶고, 5V 3A 충방전 모듈의 출력에 USB-C 단자를 바로 이었습니다.</p>
-  <p class="step"><b>문제</b>기기를 꽂아도 충전이 시작되지 않았습니다.<span class="gap"></span>USB-C는 전기를 주는 쪽이 "전기를 줄 수 있다"고 알리는 작은 저항을 달아야 상대 기기가 전기를 받습니다. 이 저항을 빠뜨린 것으로 보입니다.</p>
- </div>
-</section>
-
-<section class="ch">
- <div class="no rv">다른 보조배터리 · 18W · 2026.08</div>
- <h2 class="rv">보드 사양을 잘못 읽었습니다</h2>
- <div class="duo bare">
-  <figure class="rv"><img src="a/pb_18w1.webp" alt="검정 출력 하우징 위에 기판을 얹은 18W 보조배터리" loading="lazy" width="750" height="1000"><figcaption>18W 하우징</figcaption></figure>
-  <figure class="rv"><img src="a/pb_18w2.webp" alt="18W 하우징 뚜껑 안쪽에 붙인 구리 테이프" loading="lazy" width="750" height="1000"><figcaption>뚜껑 안쪽의 구리 테이프</figcaption></figure>
- </div>
- <div class="body rv">
-  <p class="step"><b>문제</b>충전과 출력이 모두 되는 보드인 줄 알고 하우징까지 만들었습니다.<span class="gap"></span>실제로는 충전 입력만 되는 보드라 보조배터리로 쓸 수 없었습니다.</p>
- </div>
-</section>
 
 <section class="next">
  <div class="eyebrow rv">계속</div>
