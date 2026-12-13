@@ -22,7 +22,7 @@
 <section class="intro">
  <div class="eyebrow rv">로봇 강화학습</div>
  <h1 class="rv">울퉁불퉁한 땅에서도<br>넘어지지 않게</h1>
- <p class="rv">Microduck은 오리처럼 생긴 작은 두 발 로봇입니다. 이 로봇이 계단과 언덕에서도 넘어지지 않도록 컴퓨터 속 가상 세계에서 다시 걷는 법을 가르치고 있습니다.<span class="gap"></span>로봇을 만든 Pollen Robotics가 걷기 프로그램을 공개해 두었는데 평평한 바닥에서는 잘 걷지만 언덕과 계단에서는 자주 넘어졌습니다. 이 프로그램에서 출발했습니다.<span class="gap"></span>그래픽카드 없이 집 컴퓨터로만 돌리고 있습니다.</p>
+ <p class="rv">Microduck은 오리처럼 생긴 작은 두 발 로봇입니다. 이 로봇이 계단과 언덕에서도 넘어지지 않도록 컴퓨터 속 가상 세계에서 걷는 법을 다시 학습시키고 있습니다.<span class="gap"></span>로봇을 만든 Pollen Robotics가 걷기 프로그램을 공개해 두었는데 평평한 바닥에서는 잘 걷지만 언덕과 계단에서는 자주 넘어졌습니다. 이 프로그램에서 출발했습니다.<span class="gap"></span>그래픽카드 없이 집 컴퓨터로만 돌리고 있습니다.</p>
  <span class="badge rv">Claude Code로 개발 · 진행 중</span>
  <div class="shot dk rv"><video src="a/rl_walk.mp4" poster="a/rl_walk_poster.webp" muted loop playsinline autoplay preload="metadata" style="width:100%;display:block"></video></div>
  <p class="cap rv">지금의 로봇이 계단(앞 6초)과 언덕(뒤 10초)을 걷는 모습. 왼쪽 아래는 조종 키입니다</p>
@@ -36,7 +36,7 @@
 </div>
 
 <section class="ch">
- <div class="no rv">01 · 가르치는 방법</div>
+ <div class="no rv">01 · 학습 방법</div>
  <h2 class="rv">넘어지면 감점,<br>잘 걸으면 점수</h2>
  <div class="body rv">
   <p>강화학습은 정답을 알려 주지 않습니다. 대신 수없이 해 보게 하고 잘하면 점수를 줍니다. 시킨 방향으로 걸으면 점수를 얻고 넘어지면 크게 잃습니다. 로봇은 점수가 오르는 걸음을 스스로 찾아갑니다.</p>
@@ -44,8 +44,8 @@
   <p>실제 로봇의 모터는 명령을 받고 아주 조금 늦게 움직입니다. 원래 프로젝트에 이 늦음까지 흉내 낸 모터 모델이 있어서 그대로 썼습니다. 그래야 컴퓨터 안에서만 되는 걸음이 나오지 않습니다.</p>
  </div>
  <div class="shot dk rv"><video src="a/rl_compare.mp4" poster="a/rl_compare_poster.webp" muted loop playsinline preload="none" style="width:100%;display:block"></video></div>
- <p class="cap rv">같은 언덕, 같은 출발 위치에서 "앞으로 걸어"라고 시킨 모습. 넘어지면 1초 뒤 제자리에서 다시 출발합니다. 20초 동안 왼쪽(처음 프로그램)은 11번 넘어지며 3.4m, 오른쪽(다시 가르친 뒤)은 한 번도 넘어지지 않고 6.5m를 갔습니다.</p>
- <p class="cap rv">다만 이 언덕은 가장 어려운 지형입니다. 출발 위치 27곳에서 20초씩 걸어 보면 처음 프로그램은 27곳 모두, 다시 가르친 뒤에도 15곳에서 넘어졌습니다. 영상은 버틴 곳 중 하나입니다. 넘어지지 않더라도 가파른 오르막 앞에서 제자리걸음을 하는 일이 많아, 다음에 고칠 점으로 삼고 있습니다.</p>
+ <p class="cap rv">같은 언덕, 같은 출발 위치에서 "앞으로 걸어"라고 시킨 모습. 넘어지면 1초 뒤 제자리에서 다시 출발합니다. 20초 동안 왼쪽(처음 프로그램)은 11번 넘어지며 3.4m, 오른쪽(다시 학습한 뒤)은 한 번도 넘어지지 않고 6.5m를 갔습니다.</p>
+ <p class="cap rv">다만 이 언덕은 가장 어려운 지형입니다. 출발 위치 27곳에서 20초씩 걸어 보면 처음 프로그램은 27곳 모두, 다시 학습한 뒤에도 15곳에서 넘어졌습니다. 영상은 버틴 곳 중 하나입니다. 넘어지지 않더라도 가파른 오르막 앞에서 제자리걸음을 하는 일이 많아, 다음에 고칠 점으로 삼고 있습니다.</p>
 </section>
 
 <div class="light">
@@ -58,9 +58,9 @@
   </div>
   <div class="bars rv num">
    <div class="bar"><div class="lbl"><span>처음 프로그램 <small>20번 중 7번 넘어짐</small></span><span>0.27 m/s</span></div><div class="trk"><div class="fill" style="--w:67.5%"></div></div></div>
-   <div class="bar me"><div class="lbl"><span>다시 가르친 뒤 <small>22번 중 1번 넘어짐</small></span><b>0.35 m/s</b></div><div class="trk"><div class="fill" style="--w:87.5%"></div></div></div>
+   <div class="bar me"><div class="lbl"><span>다시 학습한 뒤 <small>22번 중 1번 넘어짐</small></span><b>0.35 m/s</b></div><div class="trk"><div class="fill" style="--w:87.5%"></div></div></div>
   </div>
-  <p class="cap rv">막대 끝이 목표 속도 0.4m/s입니다. 처음 프로그램은 지형이 10종일 때 잰 값이라 조건이 조금 다릅니다. 다시 가르친 뒤의 값은 지형을 20% 더 험하게 바꾸고 발바닥 감지를 넣은 상태에서 쟀습니다. 8초는 짧은 시험이라 더 오래 걸리면 어려운 지형에서는 지금도 넘어질 수 있습니다.</p>
+  <p class="cap rv">막대 끝이 목표 속도 0.4m/s입니다. 처음 프로그램은 지형이 10종일 때 잰 값이라 조건이 조금 다릅니다. 다시 학습한 뒤의 값은 지형을 20% 더 험하게 바꾸고 발바닥 감지를 넣은 상태에서 쟀습니다. 8초는 짧은 시험이라 더 오래 걸리면 어려운 지형에서는 지금도 넘어질 수 있습니다.</p>
   <div class="body rv mt">
    <p>점수를 너무 후하게 주면 로봇은 엉뚱한 쪽으로 배웁니다. 목표보다 빨리 걸을 때 가점을 줬더니 로봇이 초속 1.2m로 내달리다 넘어졌습니다. 가점에 상한을 두고 나서야 빠르면서도 넘어지지 않는 걸음이 나왔습니다.</p>
   </div>
