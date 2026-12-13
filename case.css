@@ -1,5 +1,5 @@
 /* case.css — one design system for every project page.
-   Type: 4 sizes  --t-s 13/14 · --t-b 17/19 · --t-h 30/44 · --t-d 40/72.  Weight 400 / 600.  Corners 0.  8px grid.
+   Type: 4 sizes  --t-s 13/14 · --t-b 17/19 · --t-h 30/44 · --t-d 40/72.  Weight 400 / 600.  Corners: media/surfaces 16px, nested 8px, pills (buttons, badges, chips) 999px, lists and rules square.  8px grid.
    Page: dark hero (video) only, light body everywhere else. Accent only for numbers that matter. */
 :root{
  --bk:#f4f4f4;--lt:#111;--ink:#111;--mut:#5c5c5c;--line:#d6d6d6;--acc:#c2410c;--dk:#0a0a0a;--img:#e6e6e6;--body:#333;--card:#fff;--trk:#e2e2e2;--bar:#a3a3a3;
@@ -9,7 +9,7 @@
 @media(min-width:900px){:root{--t-s:14px;--t-b:19px;--t-h:44px;--t-d:72px;--g:48px;--sec:160px}}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-body{margin:0;font-family:"Pretendard Variable",Pretendard,system-ui,-apple-system,sans-serif;font-weight:400;font-size:var(--t-b);line-height:1.7;background:var(--bk);color:var(--ink);-webkit-font-smoothing:antialiased;word-break:keep-all;overflow-x:hidden}
+body{margin:0;font-family:"IBM Plex Sans KR",system-ui,-apple-system,sans-serif;font-weight:400;font-size:var(--t-b);line-height:1.7;background:var(--bk);color:var(--ink);-webkit-font-smoothing:antialiased;word-break:keep-all;overflow-x:hidden}
 a{color:inherit;text-decoration:none}
 img,video{display:block;max-width:100%;height:auto}
 figure{margin:0}
@@ -170,6 +170,12 @@ footer a{display:inline-block;padding:12px 0;text-decoration:underline;text-unde
 .narrow{max-width:560px;margin-left:auto;margin-right:auto}
 .body.mt{margin-top:48px}
 .acc{color:var(--acc)}
+
+/* corners: decisive, by role */
+:root{--r:16px}
+.shot,.spin,.xpl .xin,.duo img,.duo video,.shot.wh{border-radius:var(--r)}
+.btn,.badge,.spin-chip{border-radius:999px}
+@media(min-width:900px){.hero .v{border-radius:var(--r);overflow:hidden}}
 
 /* device dark mode: same system, inverted surfaces. Renders keep their own light frames. */
 @media(prefers-color-scheme:dark){
