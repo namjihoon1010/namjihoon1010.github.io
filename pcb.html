@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>1셀 보조배터리 PCB — 남지훈</title>
-<meta name="description" content="21700 셀 1개로 USB-C PD 20W를 내는 보조배터리 기판입니다. 공군 특기학교에서 폰을 받는 날마다 Claude Code에 지시해 설계했고, 검증은 직접 했습니다. 하우징도 직접 설계했습니다.">
+<meta name="description" content="21700 셀 1개로 USB-C PD 20W를 내는 보조배터리 기판입니다. 4층 v1, 시제품으로 주문한 2층 v2, 시제품을 보고 배치부터 다시 한 v3까지 세 번 새로 설계했습니다.">
 <meta name="theme-color" content="#141311">
 <meta property="og:title" content="1셀 보조배터리 PCB — 남지훈">
 <meta property="og:description" content="AI가 틀리기 쉬운 곳은 피하고, 결과는 직접 검증했습니다.">
@@ -21,58 +21,58 @@
 
 <section class="intro">
  <div class="eyebrow rv">보조배터리 PCB</div>
- <h1 class="rv">설계 3일 만에 시제품 주문</h1>
- <p class="rv">전에는 보조배터리를 만들 때 시판 충전 모듈을 사서 썼습니다. 이번에는 기판부터 직접 설계했습니다.<span class="gap"></span>21700 배터리 셀 하나로 USB-C 20W 고속 충전을 하는 기판입니다.<span class="gap"></span>공군 특기학교에 있을 때 만들었습니다. 폰은 평일 저녁에 가끔, 주말에만 하루 종일 받았습니다. 그래서 집 컴퓨터를 켜 두고, 폰을 받을 때마다 Claude Code에 일을 맡겼습니다.<span class="gap"></span>계산과 배치, 배선은 AI가 했습니다. 저는 원하는 모양을 정하고, 결과를 따져 물었습니다.</p>
+ <h1 class="rv">셀 하나로 20W,<br>기판을 세 번 새로 설계했습니다</h1>
+ <p class="rv">21700 배터리 셀 하나로 USB-C 20W 고속 충전을 하는 보조배터리 기판입니다. 전에는 시판 충전 모듈을 사서 썼는데, 이번에는 기판부터 직접 설계했습니다.<span class="gap"></span>처음 두 판은 공군 특기학교에 있을 때 만들었습니다. 폰은 평일 저녁에 가끔, 주말에만 하루 종일 받았습니다. 그래서 집 컴퓨터를 켜 두고, 폰을 받을 때마다 Claude Code에 일을 맡겼습니다. 사흘 만에 시제품을 주문했습니다.<span class="gap"></span>시제품을 받아 보니 고칠 곳이 보였습니다. 그래서 부품 배치부터 다시 한 새 버전 v3를 설계했습니다. v3는 ChatGPT(Codex)로 만들었습니다.<span class="gap"></span>어느 판이든 계산과 배치, 배선은 AI가 했습니다. 저는 원하는 모양과 조건을 정하고, 결과를 따져 물었습니다.</p>
  <span class="badge rv">Claude Code 활용</span>
- <div class="shot dk rv zoom"><img src="a/pcb_layers.webp" srcset="a/pcb_layers-800.webp 800w, a/pcb_layers.webp 1800w" sizes="(max-width: 820px) 100vw, 1100px" alt="2층 최종 기판 배선. 빨강: 윗면, 파랑: 아랫면" width="1800" height="727"></div>
- <p class="cap rv">최종 2층 기판의 배선. 빨강이 윗면, 파랑이 아랫면입니다</p>
+ <div class="shot dk rv zoom"><img src="a/pcb_layers.webp" srcset="a/pcb_layers-800.webp 800w, a/pcb_layers.webp 1800w" sizes="(max-width: 820px) 100vw, 1100px" alt="v2 2층 기판 배선. 빨강: 윗면, 파랑: 아랫면" width="1800" height="727"></div>
+ <p class="cap rv">시제품으로 주문한 v2 기판의 배선. 빨강이 윗면, 파랑이 아랫면입니다</p>
 </section>
 
 <div class="keys rv num">
  <div><b>3<small>일</small></b><span>설계 시작부터 시제품 주문</span></div>
- <div><b>58.4×13</b><span>mm · 2층 기판</span></div>
- <div><b>40→4.9</b><span>mm · 전류가 돌아오는 길</span></div>
- <div><b>약 $1.95</b><span>4,800개 양산 시 개당 (추정)</span></div>
+ <div><b>40→4.9</b><span>mm · 전류가 돌아오는 길 (v2)</span></div>
+ <div><b>68×13</b><span>mm · 새 버전 v3 기판</span></div>
+ <div><b>약 $1.95</b><span>4,800개 양산 시 개당 (v2 추정)</span></div>
 </div>
 
 <section class="ch">
  <div class="no rv">01 · 설계 방향</div>
  <h2 class="rv">AI가 틀리기 쉬운 곳은<br>맡기지 않았습니다</h2>
  <div class="body rv">
-  <p>전압을 바꾸는 회로는 AI가 틀리기 쉽습니다. 리튬 배터리 기판은 실수 하나가 불로 이어질 수 있습니다.</p><p>그래서 회로는 새로 그리지 않았습니다. 보조배터리 전용 칩(IP5365) 제조사가 내놓은 예시 회로를 그대로 따랐고, AI에게는 그 회로를 기판에 옮기는 일만 맡겼습니다.</p><p>AI가 만든 결과는 그대로 믿지 않았습니다. 어떻게 확인할지부터 정해 두었습니다.</p>
+  <p>목표는 셀 위에 얹었을 때 최대한 얇고 짧게, 많이 만들 때 싸게, 그리고 안전하게 만드는 것이었습니다.</p><p>리튬 배터리 기판은 실수 하나가 불로 이어질 수 있습니다. 그런데 전압을 바꾸는 회로는 AI가 틀리기 쉽습니다. 그래서 회로는 새로 그리지 않았습니다. 보조배터리 전용 칩(IP5365) 제조사가 내놓은 예시 회로를 그대로 따랐고, AI에게는 그 회로를 기판에 옮기는 일만 맡겼습니다.</p><p>AI가 만든 결과는 그대로 믿지 않았습니다. 어떻게 확인할지부터 정해 두었습니다.</p>
  </div>
 </section>
 
 <section class="ch">
- <div class="no rv">02 · 3일</div>
- <h2 class="rv">폰을 받은 사흘 동안</h2>
+ <div class="no rv">02 · 버전</div>
+ <h2 class="rv">4층에서 2층으로,<br>그리고 v3</h2>
  <div class="tl">
-  <div class="ver rv"><div class="tag"><b>1일차</b><span>금 저녁 · 30분</span></div><h3>칩과 셀, 목표 정하기</h3><p>칩은 재고가 많고 저항만 바꿔 설정할 수 있는 IP5365, 셀은 삼성 50S로 정했습니다. 목표는 얇게 만드는 것이었습니다. "이제 물어보지 말고 진행해"라고 맡기고 폰을 냈는데, 그사이 회로도부터 4층 기판까지 나와 있었습니다.</p></div>
-  <div class="ver rv"><div class="tag"><b>2일차</b><span>토 · 하루 종일</span></div><h3>69mm를 58.4mm로</h3><p>폭은 USB-C 단자 고정 다리 때문에 13mm보다 줄일 수 없어서, 길이를 줄였습니다. 렌더를 보며 빙 돌아가는 배선과 부품 위치를 짚어 고쳤습니다. 4mm로 솟아 있던 코일(인덕터)은 높이 3mm짜리(MS1030)로 바꿨습니다.</p></div>
-  <div class="ver rv"><div class="tag"><b>3일차</b><span>일 · 하루 종일</span></div><h3>2층으로 다시 설계</h3><p>4층 기판은 100개를 만들어도 개당 약 5,200원이었습니다. 그 자리에서 2층으로 처음부터 다시 설계했고, 검토를 마친 뒤 JLCPCB에 시제품을 주문했습니다.</p></div>
-  <div class="ver now rv"><div class="tag"><b>이후</b><span>11.30 도착</span></div><h3>시제품 5장 도착</h3><p>부품까지 붙은 기판 5장이 빠진 것 없이 왔습니다. 휴가 때 셀을 붙여 시험합니다.</p><div class="x">시험 예정</div></div>
+  <div class="ver rv"><div class="tag"><b>v1</b><span>1~2일차</span></div><h3>4층 기판</h3><p>칩은 재고가 많고 저항만 바꿔 설정할 수 있는 IP5365, 셀은 삼성 50S로 정하고 맡겼습니다. 렌더를 보며 배선과 부품 위치를 짚어 고쳐, 길이를 69mm에서 58.4mm로 줄였습니다. 그런데 4층 기판은 100개를 만들어도 개당 약 5,200원이었습니다.</p><div class="x">버림</div></div>
+  <div class="ver rv"><div class="tag"><b>v2</b><span>3일차</span></div><h3>2층으로 다시 설계</h3><p>그 자리에서 2층으로 처음부터 다시 설계했습니다. 검토를 마친 뒤 JLCPCB에 시제품을 주문했고, 부품까지 붙은 기판 5장이 11월 30일에 도착했습니다.</p><div class="x">시제품 · 시험 예정</div></div>
+  <div class="ver rv"><div class="tag"><b>v2.1</b><span>주문 뒤</span></div><h3>보호 칩만 교체</h3><p>설명서를 다시 대조하다 찾은 문제 때문에, 핀 배치는 같고 전기를 끊는 전압이 한 단계 높은 보호 칩으로 바꿨습니다.</p><div class="x">주문 전</div></div>
+  <div class="ver now rv"><div class="tag"><b>v3</b><span>12월</span></div><h3>배치부터 새로 한 새 버전</h3><p>시제품을 보고 찾은 문제를 고치려고, 기존 배치를 가져오지 않고 처음부터 다시 설계했습니다. 길이는 68mm입니다.</p><div class="x">주문 전</div></div>
  </div>
- <div class="shot lav rv zoom"><img src="a/pcb_4l.webp" srcset="a/pcb_4l-800.webp 800w, a/pcb_4l.webp 1600w" sizes="(max-width: 820px) 100vw, 1100px" alt="1~2일차 4층 기판 렌더" loading="lazy" width="1600" height="996"></div>
- <p class="cap rv">1~2일차에 만든 4층 기판</p>
+ <div class="shot lav rv zoom"><img src="a/pcb_4l.webp" srcset="a/pcb_4l-800.webp 800w, a/pcb_4l.webp 1600w" sizes="(max-width: 820px) 100vw, 1100px" alt="v1 4층 기판 렌더" loading="lazy" width="1600" height="996"></div>
+ <p class="cap rv">v1, 처음 만든 4층 기판</p>
 </section>
 
 <div class="light">
  <section class="ch">
-  <div class="no rv">03 · 검증</div>
+  <div class="no rv">03 · v2 검증</div>
   <h2 class="rv">자동 검사를 통과해도<br>끝이 아니었습니다</h2>
   <div class="body rv">
    <p>2층 첫 안은 AI가 4층 배치를 거의 그대로 가져와 층 수만 줄인 것이었습니다. 설계 규칙 자동 검사(DRC)는 오류 0, 끊긴 연결 0으로 통과했습니다.</p><p>그런데 전류가 흐르는 길을 직접 따라가 보니, 부품에서 칩으로 돌아가는 전류가 약 40mm를 빙 돌고 있었습니다. 이 길이 길수록 잡음이 커집니다.</p><p>검사는 통과했지만 첫 안을 버렸습니다. "배치부터 새로, 예전 배치 재활용 금지"라고 조건을 걸고, 큰 전류가 도는 길부터 정한 다음 부품을 놓게 했습니다.</p>
   </div>
   <div class="bars rv num">
    <div class="bar"><div class="lbl"><span>첫 안 (4층 배치 재활용)</span><span>약 40mm</span></div><div class="trk"><div class="fill" style="--w:100%"></div></div></div>
-   <div class="bar me"><div class="lbl"><span>최종 (배치부터 새로)</span><b>최대 4.9mm</b></div><div class="trk"><div class="fill" style="--w:12.25%"></div></div></div>
+   <div class="bar me"><div class="lbl"><span>v2 (배치부터 새로)</span><b>최대 4.9mm</b></div><div class="trk"><div class="fill" style="--w:12.25%"></div></div></div>
   </div>
-  <div class="shot wh rv"><img src="a/pcb_layout.webp" srcset="a/pcb_layout-800.webp 800w, a/pcb_layout.webp 1600w" sizes="(max-width: 820px) 100vw, 1100px" alt="2층 최종 배치도, 윗면과 아랫면" loading="lazy" width="1600" height="821"></div>
-  <p class="cap rv">최종 2층 배치. 위가 윗면, 아래가 아랫면입니다</p>
+  <div class="shot wh rv"><img src="a/pcb_layout.webp" srcset="a/pcb_layout-800.webp 800w, a/pcb_layout.webp 1600w" sizes="(max-width: 820px) 100vw, 1100px" alt="v2 배치도, 윗면과 아랫면" loading="lazy" width="1600" height="821"></div>
+  <p class="cap rv">v2 배치. 위가 윗면, 아래가 아랫면입니다</p>
 
   <div class="rules">
    <div class="rule rv"><i>1</i><h3>핀 하나하나 대조</h3><p>어디가 어디와 이어져야 하는지 목록을 먼저 만들고, 완성된 기판과 핀 하나하나 비교했습니다. 전부 일치했습니다.</p></div>
-   <div class="rule rv"><i>2</i><h3>데이터시트와 대조</h3><p>IP5365의 핀 48개를 제조사 설명서와 하나씩 맞춰 봤습니다. 그러다 충전이 끝나는 전압과, 배터리 보호 칩이 전기를 끊는 전압이 겹친다는 걸 찾았습니다. 그대로 두면 멀쩡히 충전하다가도 보호가 걸릴 수 있습니다.</p><p>AI는 시제품에서 확인하면 된다고 했습니다. 하지만 이건 부품마다 조금씩 다른 오차 문제라, 시제품이 멀쩡해도 많이 만들면 일부는 문제가 생길 수 있습니다. 그래서 핀 배치는 같고 끊는 전압이 한 단계 높은 칩(XB8089AF)으로 바꾼 개선판을 따로 만들었습니다. 이미 주문한 시제품은 시험에는 지장이 없어서 그대로 받았습니다.</p></div>
+   <div class="rule rv"><i>2</i><h3>설명서와 대조</h3><p>IP5365의 핀 48개를 제조사 설명서와 하나씩 맞춰 봤습니다. 그러다 충전이 끝나는 전압과, 배터리 보호 칩이 전기를 끊는 전압이 겹친다는 걸 찾았습니다. 그대로 두면 멀쩡히 충전하다가도 보호가 걸릴 수 있습니다.</p><p>AI는 시제품에서 확인하면 된다고 했습니다. 하지만 이건 부품마다 조금씩 다른 오차 문제라, 시제품이 멀쩡해도 많이 만들면 일부는 문제가 생길 수 있습니다. 그래서 끊는 전압이 한 단계 높은 칩(XB8089AF)으로 바꾼 v2.1을 따로 만들었습니다. 이미 주문한 시제품은 시험에는 지장이 없어서 그대로 받았습니다.</p></div>
    <div class="rule rv"><i>3</i><h3>커넥터 위치부터 고정</h3><p>USB-C 단자, 버튼, 셀을 잇는 자리는 하우징과 맞아야 해서 먼저 위치를 못 박았습니다. 나머지 부품은 남은 자리에 놓았습니다.</p></div>
    <div class="rule rv"><i>4</i><h3>자동 배선은 쓰지 않음</h3><p>자동 배선 프로그램을 돌려 보니 바닥에 깔린 전기판을 끊어 놓고, USB 신호선도 잇지 못했습니다. 그래서 배선 길을 하나씩 정해 다시 그었습니다.</p></div>
   </div>
@@ -80,80 +80,81 @@
 </div>
 
 <section class="ch after">
- <div class="no rv">04 · 양산</div>
+ <div class="no rv">04 · 양산 견적</div>
  <h2 class="rv">4,800개 만들면<br>개당 약 $1.95 (추정)</h2>
  <div class="body rv">
-  <p>2층으로 바꾼 첫 견적은 $76.72로, 4층보다 오히려 비쌌습니다. 이유를 캐물어 보니 기판 표면 마감을 기본값으로 두면 싼 조립 방식을 고를 수 없었습니다. 마감을 바꾸자 $38.58, 딱 절반이 됐습니다.</p><p>100개와 500개는 JLCPCB에서 실제로 받은 견적입니다. 4,800개는 기판 16개를 한 판(2×8)에 묶어서 견적을 냈습니다.</p><p>처음에는 $44,999가 나왔습니다. 따져 보니 한 판에 든 16개가 한 번 더 곱해진 값이었고, 바로잡으니 개당 약 $1.95였습니다.</p>
+  <p>v2 기준 견적입니다. 2층으로 바꾼 첫 견적은 $76.72로, 4층보다 오히려 비쌌습니다. 이유를 캐물어 보니 기판 표면 마감을 기본값으로 두면 싼 조립 방식을 고를 수 없었습니다. 마감을 바꾸자 $38.58, 딱 절반이 됐습니다.</p><p>100개와 500개는 JLCPCB에서 실제로 받은 견적입니다. 4,800개는 기판 16개를 한 판(2×8)에 묶어서 견적을 냈습니다.</p><p>처음에는 $44,999가 나왔습니다. 따져 보니 한 판에 든 16개가 한 번 더 곱해진 값이었고, 바로잡으니 개당 약 $1.95였습니다.</p>
  </div>
  <table class="tbl num rv">
   <thead><tr><th scope="col">수량</th><th scope="col">방식</th><th scope="col">개당</th></tr></thead><tbody><tr><td>100개</td><td>단품, 실견적</td><td><b>$3.52</b></td></tr><tr><td>500개</td><td>단품, 실견적</td><td><b>$2.84</b></td></tr><tr><td>4,800개</td><td>2×8 패널, 실견적 + 보정</td><td><b>약 $1.95</b></td></tr></tbody></table>
- <p class="cap rv">2026년 11월 JLCPCB 견적 기준. 조립 포함. 배송·관세 별도. 4,800개는 부품 납땜 비용만 추정(개당 $0.17~0.26)이라 개당 $1.90~2.00 범위의 중간값입니다. 원가의 36%는 IP5365 칩 하나입니다.</p>
- <div class="shot lav rv zoom"><img src="a/pcb_close.webp" srcset="a/pcb_close-800.webp 800w, a/pcb_close.webp 1600w" sizes="(max-width: 820px) 100vw, 1100px" alt="2층 기판 인덕터 주변 확대" loading="lazy" width="1600" height="700"></div>
+ <p class="cap rv">2026년 11월 JLCPCB 견적, v2 기준. 조립 포함. 배송·관세 별도. 4,800개는 부품 납땜 비용만 추정(개당 $0.17~0.26)이라 개당 $1.90~2.00 범위의 중간값입니다. 원가의 36%는 IP5365 칩 하나입니다.</p>
+ <div class="shot lav rv zoom"><img src="a/pcb_close.webp" srcset="a/pcb_close-800.webp 800w, a/pcb_close.webp 1600w" sizes="(max-width: 820px) 100vw, 1100px" alt="v2 기판 인덕터 주변 확대" loading="lazy" width="1600" height="700"></div>
 </section>
 
+<div class="light">
+ <section class="ch">
+  <div class="no rv">05 · v3</div>
+  <h2 class="rv">시제품을 보고,<br>배치부터 다시 그렸습니다</h2>
+  <div class="body rv">
+   <p>시제품에 셀을 붙일 준비를 하다가 합선이 날 수 있는 곳을 찾았습니다. 셀에서 올라온 니켈 판이 기판 아랫면 가운데까지 지나가야 했는데, 그 길목에 온도 센서 패드가 있었습니다.</p>
+   <p>배터리 패드를 옮기면 주변 부품 자리도 다 바뀝니다. 그래서 v2를 고치지 않고, 처음부터 다시 배치한 새 버전으로 만들었습니다. 무엇을 바꿀지와 기판 크기는 제가 정했고, 설계는 ChatGPT(Codex)로 했습니다.</p>
+  </div>
+  <div class="rules">
+   <div class="rule rv"><i>1</i><h3>배터리 패드를 양 끝으로</h3><p>셀의 +쪽과 −쪽 니켈이 기판 아래를 지나지 않고, 각자 가까운 끝에 바로 붙습니다. 온도 센서 패드는 윗면으로 올렸습니다.</p></div>
+   <div class="rule rv"><i>2</i><h3>USB-C를 위에 올려 달기</h3><p>기판을 파고드는 단자 대신 기판 위에 올리는 단자로 바꿨습니다. 고정 다리는 구멍에 끼워 납땜해서 더 단단히 잡힙니다.</p></div>
+   <div class="rule rv"><i>3</i><h3>꽂는 순간 튀는 전압 막기</h3><p>USB-C에 순간 과전압을 흡수하는 부품(TVS)을 넣었습니다. 다만 이것만으로 칩의 한계 전압(16V)을 다 막아 주지는 못해서, 실물에서 전압을 재 볼 예정입니다.</p></div>
+   <div class="rule rv"><i>4</i><h3>손으로 바꾸기 쉽게</h3><p>셀 용량에 맞춰 바꿔 다는 잔량 저항을 1206 크기로 키우고, 공장에서는 달지 않게 했습니다. 잔량 LED 간격은 1.6mm에서 3mm로 넓혔습니다.</p></div>
+  </div>
+  <div class="shot rv zoom"><img src="a/pcb_v3_top.webp" srcset="a/pcb_v3_top-800.webp 800w, a/pcb_v3_top.webp 1600w" sizes="(max-width: 820px) 100vw, 1100px" alt="v3 기판 윗면 렌더" loading="lazy" decoding="async"></div>
+  <p class="cap rv">v3 윗면 (렌더). 왼쪽 끝이 USB-C, 오른쪽 끝이 버튼입니다</p>
+  <div class="shot rv zoom"><img src="a/pcb_v3_back.webp" srcset="a/pcb_v3_back-800.webp 800w, a/pcb_v3_back.webp 1600w" sizes="(max-width: 820px) 100vw, 1100px" alt="v3 기판 아랫면 렌더" loading="lazy" decoding="async"></div>
+  <p class="cap rv">v3 아랫면 (렌더). 니켈을 붙이는 BT+, BT− 패드가 양 끝에 있습니다</p>
+  <div class="body rv mt">
+   <p>패드와 보호 칩을 옮기고 부품을 키우느라 길이는 58.4mm에서 68mm로 늘었습니다. 부품까지 합친 높이는 4.86mm로, v2보다 0.26mm 높아졌습니다. 하우징은 제가 직접 설계하므로, USB-C 입구와 버튼, LED 위치를 좌표로 받고 하우징용 3D 파일도 함께 받았습니다.</p>
+   <p>보호 칩이 USB-C 쪽으로 오면서 배터리 쪽 배선은 짧아졌고, 대신 USB-C와 메인 칩 사이는 멀어졌습니다. 기판 구리에서 생기는 전압 손실을 계산해 보면 이렇습니다.</p>
+  </div>
+  <div class="bars rv num">
+   <div class="bar"><div class="lbl"><span>배터리 쪽 · v2</span><span>42.1 mV</span></div><div class="trk"><div class="fill" style="--w:89.6%"></div></div></div>
+   <div class="bar me"><div class="lbl"><span>배터리 쪽 · v3</span><b>26.3 mV</b></div><div class="trk"><div class="fill" style="--w:56%"></div></div></div>
+   <div class="bar"><div class="lbl"><span>USB-C 쪽 · v2</span><span>19.6 mV</span></div><div class="trk"><div class="fill" style="--w:41.7%"></div></div></div>
+   <div class="bar"><div class="lbl"><span>USB-C 쪽 · v3</span><span>47.0 mV</span></div><div class="trk"><div class="fill" style="--w:100%"></div></div></div>
+  </div>
+  <p class="cap rv">배터리 쪽은 7.5A, USB-C 쪽은 3A로 계산한 값입니다(계산값). 칩, 니켈, 케이블에서 생기는 손실은 빠져 있습니다.</p>
+  <div class="body rv mt"><p>아직 주문 전이고, 견적도 내 보지 않았습니다. 부품이 하나 늘고 기판이 커져서, 비용은 v2와 비슷하거나 조금 오를 것으로 보고 있습니다.</p></div>
+ </section>
+</div>
+
 <section class="ch">
- <div class="no rv">05 · 하우징</div>
+ <div class="no rv">06 · 하우징</div>
  <h2 class="rv">한 번에 출력하고,<br>접어서 셀을 감쌉니다</h2>
  <div class="body rv">
-  <p>처음 시제품 기판에 맞춘 하우징도 직접 설계했습니다. 펼친 채로 한 번에 출력한 뒤, 아래쪽 0.4mm 얇은 경첩(힌지)을 45° 접어서 셀을 감쌉니다. 열풍기로 살짝 데우거나 그냥 휘어서 접습니다.</p><p>바깥 크기는 약 74.2×24.3×28.4mm입니다. 벽 두께는 1.2mm, 셀과의 틈은 0.2mm로 잡았습니다. 덮개는 윗모서리 걸쇠에 걸어 닫습니다.</p><p>코일(인덕터)이 하우징 안쪽보다 높아서, 윗면에 구멍을 내 밖으로 드러나게 했습니다. 겉에는 구리 테이프를 한 바퀴 감을 생각입니다. 칩이 80℃대까지 올라갈 수 있어서, 시험용은 PLA로 뽑고 최종 하우징은 불에 잘 타지 않는 난연 PC로 뽑습니다. 버튼은 따로 만든 막대가 기판 끝 스위치를 누르고, 잔량을 보여 주는 LED 창 4개를 냈습니다.</p>
+  <p>v2 기판에 맞춘 하우징을 직접 설계했습니다. 펼친 채로 한 번에 출력한 뒤, 아래쪽 0.4mm 얇은 경첩을 45° 접어서 셀을 감쌉니다. 열풍기로 살짝 데우거나 그냥 휘어서 접습니다.</p><p>바깥 크기는 약 74.2×24.3×28.4mm입니다. 벽 두께는 1.2mm, 셀과의 틈은 0.2mm로 잡았습니다. 덮개는 윗모서리 걸쇠에 걸어 닫습니다.</p><p>코일(인덕터)이 하우징 안쪽보다 높아서, 윗면에 구멍을 내 밖으로 드러나게 했습니다. 겉에는 구리 테이프를 한 바퀴 감을 생각입니다. 칩이 80℃대까지 올라갈 수 있어서, 시험용은 PLA로 뽑고 최종 하우징은 불에 잘 타지 않는 난연 PC로 뽑습니다. 버튼은 따로 만든 막대가 기판 끝 스위치를 누르고, 잔량을 보여 주는 LED 창 4개를 냈습니다.</p><p>v3는 기판이 길어지고 LED 간격이 바뀌어서, 하우징도 v3에 맞게 고쳐야 합니다. 아직 고치기 전입니다.</p>
  </div>
  <span class="badge rv">출력 예정 · 아래는 모두 렌더</span>
  <div class="shot rv zoom" style="background:#d7d8dc"><img src="a/pbl_iso.webp" srcset="a/pbl_iso-800.webp 800w, a/pbl_iso.webp 1600w" sizes="(max-width: 820px) 100vw, 1100px" alt="하우징 조립 렌더. USB-C 쪽에서 본 모습" loading="lazy" width="1600" height="1000"></div>
  <p class="cap rv">조립을 마친 모습 (렌더)</p>
  <div class="duo bare">
   <figure class="rv"><img src="a/pbl_print.webp" alt="출력할 때의 하우징 끝면. 덮개가 펼쳐져 있다" loading="lazy" width="1000" height="1000"><figcaption><b>출력할 때</b>덮개를 펼친 상태로 한 번에 출력합니다</figcaption></figure>
-  <figure class="rv"><img src="a/pbl_end.webp" alt="덮개를 접은 하우징의 USB-C 쪽 끝면" loading="lazy" width="1000" height="1000"><figcaption><b>접은 뒤</b>아래쪽 힌지를 45° 접어 닫습니다</figcaption></figure>
-  <figure class="rv"><img src="a/pbl_in.webp" alt="하우징을 숨긴 내부. 21700 셀 위에 기판이 얹혀 있다" loading="lazy" width="1000" height="1000"><figcaption><b>안쪽</b>21700 셀 위에 58.4mm 기판이 얹힙니다</figcaption></figure>
+  <figure class="rv"><img src="a/pbl_end.webp" alt="덮개를 접은 하우징의 USB-C 쪽 끝면" loading="lazy" width="1000" height="1000"><figcaption><b>접은 뒤</b>아래쪽 경첩을 45° 접어 닫습니다</figcaption></figure>
+  <figure class="rv"><img src="a/pbl_in.webp" alt="하우징을 숨긴 내부. 21700 셀 위에 기판이 얹혀 있다" loading="lazy" width="1000" height="1000"><figcaption><b>안쪽</b>21700 셀 위에 58.4mm v2 기판이 얹힙니다</figcaption></figure>
   <figure class="rv"><img src="a/pbl_cut.webp" alt="인덕터 위치의 단면. 셀을 감싼 벽과 윗면으로 드러난 인덕터" loading="lazy" width="1000" height="1000"><figcaption><b>단면</b>코일은 윗면 구멍으로 드러납니다</figcaption></figure>
  </div>
- <div class="shot wh rv zoom"><img src="a/pbl_latch.webp" srcset="a/pbl_latch-800.webp 800w, a/pbl_latch.webp 1141w" sizes="(max-width: 820px) 100vw, 1100px" alt="덮개를 접은 하우징 단면. 아래 0.4mm 힌지에서 덮개를 45° 접으면 윗모서리 걸쇠(래치)에 걸려 고정된다. 점선은 출력할 때 덮개 위치" loading="lazy" width="1141" height="967"></div>
+ <div class="shot wh rv zoom"><img src="a/pbl_latch.webp" srcset="a/pbl_latch-800.webp 800w, a/pbl_latch.webp 1141w" sizes="(max-width: 820px) 100vw, 1100px" alt="덮개를 접은 하우징 단면. 아래 0.4mm 경첩에서 덮개를 45° 접으면 윗모서리 걸쇠에 걸려 고정된다. 점선은 출력할 때 덮개 위치" loading="lazy" width="1141" height="967"></div>
  <p class="cap rv">덮개를 접은 단면. 진한 회색이 덮개이고, 점선은 출력할 때 덮개 위치입니다. 접으면 아래 0.4mm 경첩이 휘고, 윗모서리 걸쇠에 걸려 고정됩니다. 경첩이 휜 모양은 대략 그린 것입니다.</p>
 </section>
-
-<div class="light">
- <section class="ch">
-  <div class="no rv">06 · 개선판</div>
-  <h2 class="rv">시제품에서 찾은 문제를<br>고친 v3</h2>
-  <div class="body rv">
-   <p>시제품을 살펴보다가 합선이 날 수 있는 곳을 찾았습니다. 셀에서 올라온 니켈 판이 기판 아랫면 가운데까지 지나가야 했는데, 그 길목에 온도 센서 패드가 있었습니다.</p>
-   <p>그래서 개선판 v3를 만들었습니다. 무엇을 바꿀지는 제가 정했고, 설계는 ChatGPT(Codex)로 했습니다.</p>
-  </div>
-  <div class="rules">
-   <div class="rule rv"><i>1</i><h3>배터리 패드를 양 끝으로</h3><p>셀의 +쪽과 −쪽 니켈이 기판 아래를 지나지 않고, 각자 가까운 끝에 바로 붙습니다. 온도 센서 패드는 윗면으로 올렸습니다.</p></div>
-   <div class="rule rv"><i>2</i><h3>USB-C를 위에 올려 달기</h3><p>기판을 파고드는 단자 대신 기판 위에 올리는 단자로 바꿨습니다. 고정 다리는 구멍에 끼워 납땜해서 더 단단히 잡힙니다.</p></div>
-   <div class="rule rv"><i>3</i><h3>꽂는 순간 튀는 전압 막기</h3><p>USB-C에 순간 과전압을 흡수하는 부품(TVS)을 넣었습니다. 다만 이것만으로 칩의 한계 전압(16V)을 다 막아 주지는 못해서, 실물에서 전압을 재 볼 예정입니다.</p></div>
-   <div class="rule rv"><i>4</i><h3>손으로 바꾸기 쉽게</h3><p>셀에 맞춰 바꿔 다는 잔량 저항을 1206 크기로 키우고, 공장에서는 달지 않게 했습니다. 잔량 LED 간격은 1.6mm에서 3mm로 넓혔습니다.</p></div>
-  </div>
-  <div class="shot rv zoom"><img src="a/pcb_v3_top.webp" srcset="a/pcb_v3_top-800.webp 800w, a/pcb_v3_top.webp 1600w" sizes="(max-width: 820px) 100vw, 1100px" alt="개선판 v3 기판 윗면 렌더" loading="lazy" decoding="async"></div>
-  <p class="cap rv">v3 윗면 (렌더). 왼쪽 끝이 USB-C, 오른쪽 끝이 버튼입니다</p>
-  <div class="shot rv zoom"><img src="a/pcb_v3_back.webp" srcset="a/pcb_v3_back-800.webp 800w, a/pcb_v3_back.webp 1600w" sizes="(max-width: 820px) 100vw, 1100px" alt="개선판 v3 기판 아랫면 렌더" loading="lazy" decoding="async"></div>
-  <p class="cap rv">v3 아랫면 (렌더). 니켈을 붙이는 BT+, BT− 패드가 양 끝에 있습니다</p>
-  <div class="body rv mt">
-   <p>패드와 보호 칩을 옮기고 부품을 키우느라 길이는 58.4mm에서 68mm로 늘었습니다.</p>
-   <p>보호 칩이 USB-C 쪽으로 오면서 배터리 쪽 배선은 짧아졌고, 대신 USB-C와 메인 칩 사이는 멀어졌습니다. 기판 구리에서 생기는 전압 손실을 계산해 보면 이렇습니다.</p>
-  </div>
-  <div class="bars rv num">
-   <div class="bar"><div class="lbl"><span>배터리 쪽 · 처음 시제품</span><span>42.1 mV</span></div><div class="trk"><div class="fill" style="--w:89.6%"></div></div></div>
-   <div class="bar me"><div class="lbl"><span>배터리 쪽 · v3</span><b>26.3 mV</b></div><div class="trk"><div class="fill" style="--w:56%"></div></div></div>
-   <div class="bar"><div class="lbl"><span>USB-C 쪽 · 처음 시제품</span><span>19.6 mV</span></div><div class="trk"><div class="fill" style="--w:41.7%"></div></div></div>
-   <div class="bar"><div class="lbl"><span>USB-C 쪽 · v3</span><span>47.0 mV</span></div><div class="trk"><div class="fill" style="--w:100%"></div></div></div>
-  </div>
-  <p class="cap rv">배터리 쪽은 7.5A, USB-C 쪽은 3A로 계산한 값입니다(계산값). 칩, 니켈, 케이블에서 생기는 손실은 빠져 있습니다.</p>
-  <div class="body rv mt"><p>아직 주문 전이고, 견적도 내 보지 않았습니다. 부품이 하나 늘고 기판이 커져서, 비용은 비슷하거나 조금 오를 것으로 보고 있습니다.</p></div>
- </section>
-</div>
 
 <section class="next">
  <div class="eyebrow rv">07 · 다음</div>
  <h2 class="rv">다음은 실물 시험</h2>
- <p class="rv">휴가 때 셀을 붙여서 확인합니다. 20W로 쓸 때 얼마나 뜨거워지는지, 출력이 떨어지지 않는지, 끝까지 충전되는지 봅니다. 셀 용량에 맞춰 잔량 표시용 저항도 골라 두었습니다.<span class="gap"></span>개선판 v3는 아직 주문 전입니다. 그다음 기판은 3S 45W 보조배터리입니다.</p>
+ <p class="rv">휴가 때 v2 시제품에 셀을 붙여서 확인합니다. 20W로 쓸 때 얼마나 뜨거워지는지, 출력이 떨어지지 않는지, 끝까지 충전되는지 봅니다. 셀 용량에 맞춰 잔량 표시용 저항도 골라 두었습니다.<span class="gap"></span>v3는 아직 주문 전입니다. 그다음 기판은 3S 45W 보조배터리입니다.</p>
  <div class="duo bare">
-  <figure class="rv"><img src="a/pcb_photo1.webp" alt="도착한 보조배터리 PCB 시제품 5장의 윗면. IP5365 칩과 2R2 인덕터, USB-C 단자" loading="lazy" width="710" height="760"><figcaption>도착한 시제품 5장, 윗면</figcaption></figure>
-  <figure class="rv"><img src="a/pcb_photo2.webp" alt="같은 시제품 5장의 아랫면. BT+, BT- 셀 연결 패드" loading="lazy" width="850" height="910"><figcaption>아랫면. BT+와 BT-에 셀을 잇습니다</figcaption></figure>
+  <figure class="rv"><img src="a/pcb_photo1.webp" alt="도착한 v2 시제품 5장의 윗면. IP5365 칩과 2R2 인덕터, USB-C 단자" loading="lazy" width="710" height="760"><figcaption>도착한 v2 시제품 5장, 윗면</figcaption></figure>
+  <figure class="rv"><img src="a/pcb_photo2.webp" alt="같은 시제품 5장의 아랫면. BT+, BT- 셀 연결 패드" loading="lazy" width="850" height="910"><figcaption>아랫면. 가운데 BT+와 BT-에 셀을 잇습니다</figcaption></figure>
  </div>
- <dl class="cred rv"><div><dt>역할</dt><dd>남지훈 (기판 설계·검증, 하우징 설계)</dd></div><div><dt>도구</dt><dd>Claude Code (설계 자동화), ChatGPT Codex (v3), KiCad 10, Fusion (하우징)</dd></div><div><dt>제작</dt><dd>JLCPCB (PCB·조립·양산 견적)</dd></div><div><dt>시기</dt><dd>2026년 11~12월</dd></div></dl>
+ <dl class="cred rv"><div><dt>역할</dt><dd>남지훈 (기판 설계·검증, 하우징 설계)</dd></div><div><dt>도구</dt><dd>Claude Code (v1·v2), ChatGPT Codex (v3), KiCad 10, Fusion (하우징)</dd></div><div><dt>제작</dt><dd>JLCPCB (v2 시제품·조립·양산 견적)</dd></div><div><dt>시기</dt><dd>2026년 11~12월</dd></div></dl>
  <div class="links rv"><a class="btn p" href="./#work">다른 작업 보기</a><a class="btn o" href="./" data-back>← 돌아가기</a></div>
 </section>
+
 <footer>© 2026 남지훈 · 인스타그램 <a href="https://instagram.com/ji_h0on">@ji_h0on</a></footer>
 
 <script src="case.js?v=02d4d2e6"></script>
