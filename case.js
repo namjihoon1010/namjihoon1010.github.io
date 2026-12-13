@@ -4,11 +4,11 @@ document.querySelectorAll('.rv').forEach(el=>rv.observe(el));
 // videos play only while visible
 const vo=new IntersectionObserver(es=>es.forEach(({target:v,isIntersecting:on})=>on?v.play().catch(()=>{}):v.pause()));
 document.querySelectorAll('video').forEach(v=>{v.muted=true;vo.observe(v)});
-// nav: solid bar as soon as the page scrolls, light over .light blocks
-const nav=document.getElementById('nav'),lights=[...document.querySelectorAll('.light')];
+// nav: solid bar once the page scrolls; white text while over the dark hero
+const nav=document.getElementById('nav'),hero=document.querySelector('.hero');
 const navUpd=()=>{
  nav.classList.toggle('s',scrollY>20);
- nav.classList.toggle('l',lights.some(l=>{const r=l.getBoundingClientRect();return r.top<52&&r.bottom>52}));
+ nav.classList.toggle('d',!!hero&&hero.getBoundingClientRect().bottom>56);
 };
 addEventListener('scroll',navUpd,{passive:true});navUpd();
 // months since a date, kept current: <data data-since="2026-02">9</data> (the text is the fallback)

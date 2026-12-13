@@ -4,7 +4,7 @@
 # Run before every push:  python tools/bust.py
 import glob, hashlib, re
 
-assets = ['case.css', 'site.css', 'case.js', 'spin.js']
+assets = ['case.css', 'case.js', 'spin.js']
 ver = {a: hashlib.md5(open(a, 'rb').read()).hexdigest()[:8] for a in assets}
 pat = re.compile(r'(href|src)="(' + '|'.join(map(re.escape, assets)) + r')(\?v=\w+)?"')
 for f in glob.glob('*.html'):
