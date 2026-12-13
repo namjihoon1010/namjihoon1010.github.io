@@ -22,7 +22,7 @@
 <section class="intro">
  <div class="eyebrow rv">보조배터리 PCB</div>
  <h1 class="rv">설계 3일 만에<br>시제품 주문</h1>
- <p class="rv">21700 배터리 셀 하나로 USB-C 20W 고속 충전을 하는 보조배터리 기판입니다. 전에는 시판 충전 모듈을 사서 썼는데, 이번에는 기판부터 직접 설계했습니다.<span class="gap"></span>시제품 기판은 공군 특기학교에 있을 때 만들었습니다. 폰은 평일 저녁에 가끔, 주말에만 하루 종일 받았습니다. 그래서 집 컴퓨터를 켜 두고, 폰을 받을 때마다 Claude Code에 일을 맡겼습니다. 사흘 만에 시제품을 주문했습니다.<span class="gap"></span>시제품에서 합선 위험을 찾아, 부품 배치부터 다시 한 새 버전 v3도 설계했습니다. v3는 ChatGPT(Codex)로 만들었습니다.<span class="gap"></span>계산과 배치, 배선은 AI가 했습니다. 저는 원하는 모양과 조건을 정하고, 결과를 따져 물었습니다.</p>
+ <p class="rv">21700 배터리 셀 하나로 USB-C 20W 고속 충전을 하는 보조배터리 기판입니다. 전에는 시판 충전 모듈을 사서 썼는데, 이번에는 기판부터 직접 설계했습니다.<span class="gap"></span>시제품 기판은 공군 특기학교에 있을 때 만들었습니다. 폰은 평일 저녁에 가끔, 주말에만 하루 종일 받았습니다. 그래서 집 컴퓨터를 켜 두고, 폰을 받을 때마다 Claude Code에 일을 맡겼습니다. 사흘 만에 시제품을 주문했습니다.<span class="gap"></span>셀을 잇는 방식과 조립을 다시 생각해, 부품 배치부터 새로 한 v3도 설계했습니다. v3는 ChatGPT(Codex)로 만들었습니다.<span class="gap"></span>계산과 배치, 배선은 AI가 했습니다. 저는 원하는 모양과 조건을 정하고, 결과를 따져 물었습니다.</p>
  <span class="badge rv">Claude Code 활용</span>
  <div class="shot dk rv zoom"><img src="a/pcb_layers.webp" srcset="a/pcb_layers-800.webp 800w, a/pcb_layers.webp 1800w" sizes="(max-width: 820px) 100vw, 1100px" alt="2층 기판 배선. 빨강: 윗면, 파랑: 아랫면" width="1800" height="727"></div>
  <p class="cap rv">시제품 기판의 배선. 빨강이 윗면, 파랑이 아랫면입니다</p>
@@ -30,7 +30,7 @@
 
 <div class="keys rv num">
  <div><b>3<small>일</small></b><span>설계 시작부터 시제품 주문</span></div>
- <div><b>40→4.9</b><span>mm · 전류가 돌아오는 길</span></div>
+ <div><b>20<small>W</small></b><span>USB-C PD 충전·출력</span></div>
  <div><b>68×13</b><span>mm · 2층 기판 (v3)</span></div>
  <div><b>약 $1.95</b><span>4,800개 양산 시 개당 (추정)</span></div>
 </div>
@@ -48,7 +48,7 @@
  <h2 class="rv">폰을 받은 사흘 동안<br>시제품 주문까지</h2>
  <div class="body rv">
   <p>첫날 저녁 30분 동안 칩과 셀을 정했습니다. 칩은 재고가 많고 저항만 바꿔 설정할 수 있는 IP5365, 셀은 삼성 50S입니다. "이제 물어보지 말고 진행해"라고 맡기고 폰을 냈는데, 그사이 회로도부터 4층 기판까지 나와 있었습니다.</p>
-  <p>둘째 날에는 렌더를 보며 빙 돌아가는 배선과 부품 위치를 짚어 고쳤습니다. 길이는 69mm에서 58.4mm로 줄었습니다.</p>
+  <p>둘째 날에는 렌더를 보며 배선과 부품 위치를 다듬어 길이를 58.4mm까지 줄였습니다.</p>
   <p>셋째 날 견적을 보니 4층 기판은 100개를 만들어도 개당 약 5,200원이었습니다. 그 자리에서 2층으로 처음부터 다시 설계했고, 검토를 마친 뒤 JLCPCB에 시제품을 주문했습니다. 부품까지 붙은 기판 5장이 11월 30일에 도착했습니다.</p>
  </div>
 </section>
@@ -56,13 +56,9 @@
 <div class="light">
  <section class="ch">
   <div class="no rv">03 · 검증</div>
-  <h2 class="rv">자동 검사를 통과해도<br>끝이 아니었습니다</h2>
+  <h2 class="rv">AI가 만든 결과는<br>하나하나 대조했습니다</h2>
   <div class="body rv">
-   <p>2층 첫 안은 AI가 4층 배치를 거의 그대로 가져와 층 수만 줄인 것이었습니다. 설계 규칙 자동 검사(DRC)는 오류 0, 끊긴 연결 0으로 통과했습니다.</p><p>그런데 전류가 흐르는 길을 직접 따라가 보니, 부품에서 칩으로 돌아가는 전류가 약 40mm를 빙 돌고 있었습니다. 이 길이 길수록 잡음이 커집니다.</p><p>검사는 통과했지만 첫 안을 버렸습니다. "배치부터 새로, 예전 배치 재활용 금지"라고 조건을 걸고, 큰 전류가 도는 길부터 정한 다음 부품을 놓게 했습니다.</p>
-  </div>
-  <div class="bars rv num">
-   <div class="bar"><div class="lbl"><span>첫 안 (4층 배치 재활용)</span><span>약 40mm</span></div><div class="trk"><div class="fill" style="--w:100%"></div></div></div>
-   <div class="bar me"><div class="lbl"><span>최종 (배치부터 새로)</span><b>최대 4.9mm</b></div><div class="trk"><div class="fill" style="--w:12.25%"></div></div></div>
+   <p>설계 규칙 자동 검사(DRC)는 오류 0, 끊긴 연결 0으로 통과했습니다. 그래도 검사 결과만 믿지 않고, 연결과 부품 값을 직접 대조했습니다.</p>
   </div>
   <div class="shot wh rv"><img src="a/pcb_layout.webp" srcset="a/pcb_layout-800.webp 800w, a/pcb_layout.webp 1600w" sizes="(max-width: 820px) 100vw, 1100px" alt="배치도, 윗면과 아랫면" loading="lazy" width="1600" height="821"></div>
   <p class="cap rv">시제품 기판의 배치. 위가 윗면, 아래가 아랫면입니다</p>
@@ -80,7 +76,7 @@
  <div class="no rv">04 · 양산 견적</div>
  <h2 class="rv">4,800개 만들면<br>개당 약 $1.95 (추정)</h2>
  <div class="body rv">
-  <p>시제품 기판 기준 견적입니다. 2층으로 바꾼 첫 견적은 $76.72로, 4층보다 오히려 비쌌습니다. 이유를 캐물어 보니 기판 표면 마감을 기본값으로 두면 싼 조립 방식을 고를 수 없었습니다. 마감을 바꾸자 $38.58, 딱 절반이 됐습니다.</p><p>100개와 500개는 JLCPCB에서 실제로 받은 견적입니다. 4,800개는 기판 16개를 한 판(2×8)에 묶어서 견적을 냈습니다.</p><p>처음에는 $44,999가 나왔습니다. 따져 보니 한 판에 든 16개가 한 번 더 곱해진 값이었고, 바로잡으니 개당 약 $1.95였습니다.</p>
+  <p>시제품 기판 기준 견적입니다. 2층으로 바꾼 첫 견적은 $76.72로, 4층보다 오히려 비쌌습니다. 이유를 캐물어 보니 기판 표면 마감을 기본값으로 두면 싼 조립 방식을 고를 수 없었습니다. 마감을 바꾸자 $38.58, 딱 절반이 됐습니다.</p><p>100개와 500개는 JLCPCB에서 실제로 받은 견적입니다. 4,800개는 기판 16개를 한 판(2×8)에 묶어서 견적을 냈습니다.</p>
  </div>
  <table class="tbl num rv">
   <thead><tr><th scope="col">수량</th><th scope="col">방식</th><th scope="col">개당</th></tr></thead><tbody><tr><td>100개</td><td>단품, 실견적</td><td><b>$3.52</b></td></tr><tr><td>500개</td><td>단품, 실견적</td><td><b>$2.84</b></td></tr><tr><td>4,800개</td><td>2×8 패널, 실견적 + 보정</td><td><b>약 $1.95</b></td></tr></tbody></table>
@@ -91,10 +87,10 @@
 <div class="light">
  <section class="ch">
   <div class="no rv">05 · v3</div>
-  <h2 class="rv">시제품을 보고,<br>배치부터 다시 그렸습니다</h2>
+  <h2 class="rv">셀을 잇는 방식부터<br>다시 생각한 v3</h2>
   <div class="body rv">
-   <p>시제품에 셀을 붙일 준비를 하다가 합선이 날 수 있는 곳을 찾았습니다. 셀에서 올라온 니켈 판이 기판 아랫면 가운데까지 지나가야 했는데, 그 길목에 온도 센서 패드가 있었습니다.</p>
-   <p>배터리 패드를 옮기면 주변 부품 자리도 다 바뀝니다. 그래서 처음부터 다시 배치한 새 버전 v3를 만들었습니다. 무엇을 바꿀지와 기판 크기는 제가 정했고, 설계는 ChatGPT(Codex)로 했습니다.</p>
+   <p>v3는 셀과 기판을 잇는 니켈 판이 기판 아래를 가로지르지 않게, 배터리 패드를 기판 양 끝에 두는 것에서 출발했습니다. 니켈은 기판에 납땜하고 셀에는 스폿 용접으로 붙입니다.</p>
+   <p>패드 자리가 바뀌면 주변 부품 자리도 다 바뀌어서, 배치는 처음부터 새로 했습니다. 무엇을 바꿀지와 기판 크기는 제가 정했고, 설계는 ChatGPT(Codex)로 했습니다.</p>
   </div>
   <div class="rules">
    <div class="rule rv"><i>1</i><h3>배터리 패드를 양 끝으로</h3><p>셀의 +쪽과 −쪽 니켈이 기판 아래를 지나지 않고, 각자 가까운 끝에 바로 붙습니다. 온도 센서 패드는 윗면으로 올렸습니다.</p></div>
