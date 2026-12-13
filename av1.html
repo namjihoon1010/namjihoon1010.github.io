@@ -138,7 +138,7 @@
  <div class="no rv">01 · 문제</div>
  <h2 class="rv">메신저로 보내기엔<br>영상이 너무 큽니다</h2>
  <div class="body rv">
-  <p>메신저로 영상을 보내다 보면 용량 제한에 자주 걸립니다.</p><p>영상을 줄이려면 변환 프로그램을 열고, 영상 길이에 맞춰 1초에 쓸 데이터 양(비트레이트)을 직접 계산해야 합니다.</p><p>그래서 원하는 용량만 적으면 나머지는 앱이 하게 만들었습니다. 계산은 앱이 하고, 압축은 같은 화질을 더 작게 담는 AV1 방식으로 합니다.</p><p>화질을 기준으로 줄이는 모드, 비트레이트를 직접 정하는 모드, 자동 모드도 넣었습니다.</p>
+  <p>메신저로 영상을 보내다 보면 용량 제한에 자주 걸립니다.</p><p>영상을 줄이려면 변환 프로그램을 열고 영상 길이에 맞춰 1초에 쓸 데이터 양(비트레이트)을 직접 계산해야 합니다.</p><p>그래서 원하는 용량만 적으면 나머지는 앱이 하게 만들었습니다. 계산은 앱이 하고 압축은 같은 화질을 더 작게 담는 AV1 방식으로 합니다.</p><p>화질을 기준으로 줄이는 모드, 비트레이트를 직접 정하는 모드, 자동 모드도 넣었습니다.</p>
  </div>
 </section>
 
@@ -148,7 +148,7 @@
  <div class="body rv"><p>친구들과 나눠 쓰는 앱이라, 받는 사람이 아무것도 설치하지 않아도 되는 게 가장 중요했습니다.</p></div>
  <div class="rules dk">
   <div class="rule rv"><i>1</i><h3>실행 파일 하나, 10MB 이하</h3><p>메신저로 바로 보낼 수 있게, 실행 파일 하나를 10MB 아래로 맞췄습니다.</p></div>
-  <div class="rule rv"><i>2</i><h3>ffmpeg 자동 설치</h3><p>영상을 변환하는 프로그램(ffmpeg)이 없으면, 설치할지 묻고 알아서 내려받습니다. 관리자 권한은 필요 없습니다.</p></div>
+  <div class="rule rv"><i>2</i><h3>ffmpeg 자동 설치</h3><p>영상을 변환하는 프로그램(ffmpeg)이 없으면 설치할지 묻고 알아서 내려받습니다. 관리자 권한은 필요 없습니다.</p></div>
  </div>
  <div class="bars rv num">
   <div class="bar"><div class="lbl"><span>화면 개선 후 (이미지 처리 라이브러리 추가)</span><span>13.9MB</span></div><div class="trk"><div class="fill" style="--w:100%"></div></div></div>
@@ -165,8 +165,8 @@
   <h2 class="rv">작은 데까지 손봤습니다</h2>
   <div class="rules">
    <div class="rule rv"><i>1</i><h3>부드러운 곡선</h3><p>앱 화면을 그리는 도구(Tkinter)는 둥근 모서리를 계단처럼 거칠게 그립니다. 4배 크게 그린 다음 줄여서 붙이는 방식으로 바꿔 부드럽게 만들었습니다.</p></div>
-   <div class="rule rv"><i>2</i><h3>AMD 그래픽카드 지원</h3><p>그래픽카드로 변환하는 GPU 모드에 AMD를 더하고, RX 9060 XT로 확인했습니다. GPU 모드는 AV1을 지원하는 RTX 40번대, RX 7000번대 이상에서만 되고, 그 밖에는 CPU로 변환합니다.</p></div>
-   <div class="rule rv"><i>3</i><h3>원인을 찾아 고친 버그</h3><p>작업 표시줄 아이콘이 바뀌지 않았는데, 아이콘을 엉뚱한 창에 달고 있었습니다. 맨 바깥 창을 찾아 달도록 고쳤습니다.</p></div>
+   <div class="rule rv"><i>2</i><h3>AMD 그래픽카드 지원</h3><p>그래픽카드로 변환하는 GPU 모드에 AMD를 더하고 RX 9060 XT로 확인했습니다. GPU 모드는 AV1을 지원하는 RTX 40번대, RX 7000번대 이상에서만 되고 그 밖에는 CPU로 변환합니다.</p></div>
+   <div class="rule rv"><i>3</i><h3>원인을 찾아 고친 버그</h3><p>작업 표시줄 아이콘이 바뀌지 않았는데 아이콘을 엉뚱한 창에 달고 있었습니다. 맨 바깥 창을 찾아 달도록 고쳤습니다.</p></div>
    <div class="rule rv"><i>4</i><h3>여러 파일 한 번에</h3><p>영상 여러 개를 한 번에 끌어다 놓으면 차례로 처리합니다. 중단을 누르면 하던 것과 남은 것을 모두 멈춥니다.</p></div>
   </div>
  </section>
@@ -175,7 +175,7 @@
 <section class="next">
  <div class="eyebrow rv">04 · 만든 방식</div>
  <h2 class="rv">코드는 AI가,<br>결정은 제가</h2>
- <p class="rv">코드는 Claude Code가 썼습니다.<span class="gap"></span>무슨 기능을 넣고 뺄지 정하고, 제대로 되는지 확인하는 건 제가 했습니다.</p>
+ <p class="rv">코드는 Claude Code가 썼습니다.<span class="gap"></span>무슨 기능을 넣고 뺄지 정하고 제대로 되는지 확인하는 건 제가 했습니다.</p>
  <dl class="cred rv"><div><dt>역할</dt><dd>남지훈 (기획·검증)</dd></div><div><dt>도구</dt><dd>Claude Code (Python, Tkinter), ffmpeg</dd></div><div><dt>시기</dt><dd>2026년 6~9월</dd></div></dl>
  <div class="links rv"><a class="btn p" href="./#work">다른 작업 보기</a><a class="btn o" href="./" data-back>← 돌아가기</a></div>
 </section>
