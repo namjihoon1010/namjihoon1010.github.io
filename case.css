@@ -22,7 +22,7 @@ h1,h2,h3{text-wrap:balance;font-weight:600;letter-spacing:-.03em;line-height:1.2
 .nav.s{background:var(--bk);border-bottom:1px solid var(--line)}
 .nav.d{color:#fff;background:transparent;border-color:transparent}
 .nav.d.s{background:var(--dk);border-bottom:1px solid #222}
-.nav b{font-weight:600;letter-spacing:.08em}
+.nav .logo{display:block;height:16px;width:auto}
 .nav>a,.nav nav a{display:inline-flex;align-items:center;min-height:44px}
 .nav nav a{padding:0 8px}
 .nav nav{display:flex;gap:8px}
