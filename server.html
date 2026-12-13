@@ -5,13 +5,15 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>무인 게임 서버 — 남지훈</title>
 <meta name="description" content="입대를 앞두고, 제가 없어도 혼자 돌아가게 만든 마인크래프트 서버입니다. 디스코드 봇으로 켜고 끄고 백업하고 복구하며, 매일 새벽 자동 점검 결과를 받습니다.">
-<meta name="theme-color" content="#f4f4f4">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f4f4f4" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f0f0f" media="(prefers-color-scheme: dark)">
 <meta property="og:title" content="무인 게임 서버 — 남지훈">
 <meta property="og:description" content="제가 없어도 디스코드 봇으로 켜고 끄고 복구할 수 있는 게임 서버입니다.">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css"></noscript>
 <link rel="icon" href="favicon.svg?v=2" type="image/svg+xml">
-<link rel="stylesheet" href="case.css?v=b4b0e0aa">
+<link rel="stylesheet" href="case.css?v=73598b6a">
 <style>
 /* system diagram */
 .sys{margin-top:48px;display:grid;gap:16px;max-width:760px}
@@ -21,7 +23,7 @@
 .arrow{justify-self:center;font-size:var(--t-b);line-height:1;color:var(--mut)}
 .host{border:1px solid var(--ink);border-radius:0;padding:16px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
 .host>small{grid-column:1/-1;font-size:var(--t-s);font-weight:400;letter-spacing:.08em;color:var(--mut);padding:2px 4px 0}
-.host .node{background:#fff}
+.host .node{background:var(--card)}
 .host .node.me{border-color:var(--acc)}
 /* commands */
 .cmd{margin-top:48px;max-width:760px;border-top:1px solid var(--line)}
@@ -36,13 +38,14 @@
  .cmd span{grid-column:1/-1}
  .cmd em{grid-row:1;grid-column:2;justify-self:end}
 }
-.chat{margin-top:40px;border:1px solid var(--line);border-radius:0;padding:16px 24px;font-size:var(--t-b);line-height:1.6;max-width:640px}.chat p{margin:0 0 8px;display:grid;grid-template-columns:4.2em 1fr;gap:8px}.chat p:last-child{margin:0}.chat b{color:var(--mut);font-weight:400}.chat b.s{color:#0f766e}
+.chat{margin-top:40px;border:1px solid var(--line);border-radius:0;padding:16px 24px;font-size:var(--t-b);line-height:1.6;max-width:640px}.chat p{margin:0 0 8px;display:grid;grid-template-columns:4.2em 1fr;gap:8px}.chat p:last-child{margin:0}.chat b{color:var(--mut);font-weight:400}.chat b.s{color:#0f766e}@media(prefers-color-scheme:dark){.chat b.s{color:#5fd4d0}}
 </style>
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
 
 <header class="nav" id="nav"><a href="./"><b>NJH</b></a><nav><a href="./#work">작업</a><a href="portfolio.html">포트폴리오</a><a href="./#contact">연락</a></nav></header>
+<main>
 
 <section class="intro">
  <div class="eyebrow rv">무인 게임 서버</div>
@@ -177,8 +180,9 @@
  <dl class="cred rv"><div><dt>역할</dt><dd>남지훈 (기획·운영·검증)</dd></div><div><dt>도구</dt><dd>Claude Code (Python, discord.py), Paper, playit.gg, Ollama(로컬 AI), Claude API, Gemini API</dd></div><div><dt>규모</dt><dd>Python 약 3,800줄, 버전 기록 160개 (2026년 12월 기준)</dd></div><div><dt>시기</dt><dd>2026년 6월 ~ 운영 중</dd></div></dl>
  <div class="links rv"><a class="btn p" href="./#work">다른 작업 보기</a><a class="btn o" href="./" data-back>← 돌아가기</a></div>
 </section>
+</main>
 <footer>© 2026 남지훈 · 인스타그램 <a href="https://instagram.com/ji_h0on">@ji_h0on</a></footer>
 
-<script src="case.js?v=cceb7b5b"></script>
+<script src="case.js?v=0ce504ba"></script>
 </body>
 </html>

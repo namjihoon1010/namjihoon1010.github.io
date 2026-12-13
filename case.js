@@ -2,8 +2,11 @@
 const rv=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');rv.unobserve(e.target)}}),{threshold:.12,rootMargin:'0px 0px -6% 0px'});
 document.querySelectorAll('.rv').forEach(el=>rv.observe(el));
 // videos play only while visible
-const vo=new IntersectionObserver(es=>es.forEach(({target:v,isIntersecting:on})=>on?v.play().catch(()=>{}):v.pause()));
-document.querySelectorAll('video').forEach(v=>{v.muted=true;vo.observe(v)});
+// tap a video to pause/resume; reduced-motion users start paused
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const vo=new IntersectionObserver(es=>es.forEach(({target:v,isIntersecting:on})=>on&&!v.dataset.held?v.play().catch(()=>{}):v.pause()));
+document.querySelectorAll('video').forEach(v=>{v.muted=true;if(still&&!v.controls){v.dataset.held=1;v.removeAttribute('autoplay')}
+ if(!v.controls)v.addEventListener('click',()=>{if(v.paused){delete v.dataset.held;v.play()}else{v.dataset.held=1;v.pause()}});vo.observe(v)});
 // nav: solid bar once the page scrolls; white text while over the dark hero
 const nav=document.getElementById('nav'),hero=document.querySelector('.hero');
 const navUpd=()=>{

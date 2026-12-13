@@ -2,7 +2,7 @@
    Type: 4 sizes  --t-s 13/14 · --t-b 17/19 · --t-h 30/44 · --t-d 40/72.  Weight 400 / 600.  Corners 0.  8px grid.
    Page: dark hero (video) only, light body everywhere else. Accent only for numbers that matter. */
 :root{
- --bk:#f4f4f4;--lt:#111;--ink:#111;--mut:#5c5c5c;--line:#d6d6d6;--acc:#c2410c;--dk:#0a0a0a;--img:#e6e6e6;--body:#333;
+ --bk:#f4f4f4;--lt:#111;--ink:#111;--mut:#5c5c5c;--line:#d6d6d6;--acc:#c2410c;--dk:#0a0a0a;--img:#e6e6e6;--body:#333;--card:#fff;--trk:#e2e2e2;--bar:#a3a3a3;
  --t-s:13px;--t-b:17px;--t-h:30px;--t-d:40px;
  --g:20px;--sec:96px;--w:1040px;--ease:cubic-bezier(.2,.7,.2,1)
 }
@@ -24,7 +24,8 @@ h1,h2,h3{text-wrap:balance;font-weight:600;letter-spacing:-.03em;line-height:1.2
 .nav.d.s{background:var(--dk);border-bottom:1px solid #222}
 .nav b{font-weight:600;letter-spacing:.08em}
 .nav>a,.nav nav a{display:inline-flex;align-items:center;min-height:44px}
-.nav nav{display:flex;gap:24px}
+.nav nav a{padding:0 8px}
+.nav nav{display:flex;gap:8px}
 
 /* hero (video) */
 .hero{position:relative;background:var(--dk);color:#fff;height:100svh;min-height:600px;overflow:hidden}
@@ -74,7 +75,7 @@ span.gap{display:block;height:.7em}
 .shot img{width:100%;height:auto}
 .shot.dk,.bg-black{background:#000}.bg-ink{background:var(--dk)}.bg-card{background:#1a1a1a}
 .shot.lav,.bg-lav{background:#d4d4d4}.bg-eee{background:#eee}
-.shot.wh{background:#fff;padding:16px}
+.shot.wh{background:var(--card);padding:16px}
 .contain img{object-fit:contain}
 .duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:48px}
 .duo figure{margin:0;overflow:hidden}
@@ -118,8 +119,8 @@ span.gap{display:block;height:.7em}
 .bar .lbl b{font-size:var(--t-b);font-weight:600;color:var(--ink);white-space:nowrap}
 .bar .lbl small{opacity:.7;margin-left:4px}
 .bar.me .lbl b{color:var(--acc)}
-.bar .trk{height:8px;background:#e2e2e2;overflow:hidden}
-.bar .fill{height:100%;width:0;background:#a3a3a3;transition:width 1.2s var(--ease)}
+.bar .trk{height:8px;background:var(--trk);overflow:hidden}
+.bar .fill{height:100%;width:0;background:var(--bar);transition:width 1.2s var(--ease)}
 .bar.me .fill{background:var(--acc)}
 .bars.on .fill{width:var(--w)}
 .cells{display:flex;flex-wrap:wrap;gap:16px 40px;margin-top:32px;font-size:var(--t-s);color:var(--mut)}
@@ -154,7 +155,7 @@ footer a{display:inline-block;padding:12px 0;text-decoration:underline;text-unde
 .spin{position:relative;background:#d7d8dc;aspect-ratio:3/2;cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;outline:none}
 .spin.drag{cursor:grabbing}
 .spin canvas{display:block;width:100%;height:100%}
-.spin-chip{position:absolute;right:12px;bottom:12px;z-index:1;font-size:var(--t-s);font-weight:600;color:var(--ink);background:#fff;padding:4px 8px;transition:opacity .4s}
+.spin-chip{position:absolute;right:12px;bottom:12px;z-index:1;font-size:var(--t-s);font-weight:600;color:var(--ink);background:var(--card);padding:4px 8px;transition:opacity .4s}
 .spin.used .spin-chip{opacity:0}
 .spin:focus-visible{box-shadow:0 0 0 3px var(--acc)}
 
@@ -169,5 +170,11 @@ footer a{display:inline-block;padding:12px 0;text-decoration:underline;text-unde
 .narrow{max-width:560px;margin-left:auto;margin-right:auto}
 .body.mt{margin-top:48px}
 .acc{color:var(--acc)}
+
+/* device dark mode: same system, inverted surfaces. Renders keep their own light frames. */
+@media(prefers-color-scheme:dark){
+ :root{--bk:#0f0f0f;--lt:#ededed;--ink:#ededed;--mut:#a3a3a3;--line:#2e2e2e;--acc:#ff6b1a;--body:#c8c8c8;--card:#1a1a1a;--trk:#262626;--bar:#5c5c5c}
+ .nav.s{border-color:var(--line)}
+}
 
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.bar .fill{transition:none}}

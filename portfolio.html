@@ -5,14 +5,16 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>포트폴리오 — 남지훈</title>
 <meta name="description" content="하드웨어 메이커 남지훈의 작업을 한 페이지로 정리했습니다. 기구 설계부터 회로, 펌웨어, 제작까지 직접 합니다.">
-<meta name="theme-color" content="#f4f4f4">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f4f4f4" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f0f0f" media="(prefers-color-scheme: dark)">
 <meta property="og:title" content="포트폴리오 — 남지훈">
 <meta property="og:description" content="기구 설계부터 회로, 펌웨어, 배터리까지 직접 만들고, 실제로 동작하는지 확인합니다.">
 <meta property="og:image" content="a/kart_iso.jpg">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css"></noscript>
 <link rel="icon" href="favicon.svg?v=2" type="image/svg+xml">
-<link rel="stylesheet" href="case.css?v=b4b0e0aa">
+<link rel="stylesheet" href="case.css?v=73598b6a">
 <style>
 .light{padding-bottom:var(--sec)}
 .list{max-width:1100px;margin:0 auto;padding:var(--sec) var(--g) 0}
@@ -39,19 +41,22 @@
 .rows dl{margin:0}
 .end{max-width:1100px;margin:0 auto;padding:var(--sec) var(--g) var(--sec)}
 .end h2{margin:0;font-size:var(--t-h);font-weight:600;letter-spacing:-.03em;line-height:1.15}
-.end .ct{margin-top:24px;color:var(--mut);font-size:var(--t-b)}.end .ct a{color:var(--lt);border-bottom:1px solid var(--acc)}
+.end .ct{margin-top:24px;color:var(--mut);font-size:var(--t-b)}.end .ct a{display:inline-block;padding:12px 0;color:var(--lt);border-bottom:1px solid var(--acc)}
 @media(max-width:820px){
  .pj{grid-template-columns:1fr;gap:24px}
  .mini{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:16px}
  .grid2{grid-template-columns:1fr}
  .rows div{grid-template-columns:6.5em 1fr}
 }
+.cmdart .acc{color:#ff6b1a}
+.go{min-height:44px;display:inline-flex;align-items:center}
 </style>
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
 
 <header class="nav" id="nav"><a href="./"><b>NJH</b></a><nav><a href="./#work">작업</a><a href="portfolio.html">포트폴리오</a><a href="#contact">연락</a></nav></header>
+<main>
 
 <section class="intro">
  <div class="eyebrow rv">포트폴리오</div>
@@ -220,8 +225,9 @@
  <div class="ct rv">인스타그램 <a href="https://instagram.com/ji_h0on">@ji_h0on</a></div>
  <div class="links rv"><a class="btn p" href="./#work">모든 작업 보기</a><a class="btn o" href="./" data-back>← 돌아가기</a></div>
 </section>
+</main>
 <footer>© 2026 남지훈</footer>
 
-<script src="case.js?v=cceb7b5b"></script>
+<script src="case.js?v=0ce504ba"></script>
 </body>
 </html>
