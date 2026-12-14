@@ -33,7 +33,7 @@
 
 <div class="keys rv num">
  <div><b>11<small>종</small></b><span>연습한 험한 지형</span></div>
- <div><b>0.27→0.35</b><span>m/s 걷는 속도 (목표 0.4)</span></div>
+ <div><b>0.27→0.37</b><span>m/s 걷는 속도 (목표 0.4)</span></div>
  <div><b>7→1</b><span>넘어진 횟수 (20번 중 → 22번 중)</span></div>
  <div><b>CPU<small>만</small></b><span>그래픽카드 없이</span></div>
 </div>
@@ -44,7 +44,7 @@
  <div class="body rv">
   <p>강화학습은 정답을 알려 주지 않습니다. 대신 수없이 해 보게 하고 잘하면 점수를 줍니다. 시킨 방향으로 걸으면 점수를 얻고 넘어지면 크게 잃습니다. 로봇은 점수가 오르는 걸음을 스스로 찾아갑니다.</p>
   <p>언덕, 계단, 돌밭, 빨래판 같은 길, 옆으로 기운 둑까지 11종의 지형을 구현했습니다. 같은 길만 걸으면 길을 외워 버려서 중간중간 지형 배치를 새로 바꿨습니다.</p>
-  <p>실제 로봇의 모터는 명령을 받고 아주 조금 늦게 움직입니다. 원래 프로젝트에 이 늦음까지 흉내 낸 모터 모델이 있어서 그대로 썼습니다. 그래야 컴퓨터 안에서만 되는 걸음이 나오지 않습니다.</p>
+  <p>실제 로봇의 모터는 명령을 받고 아주 조금 늦게 움직입니다. 원래 프로젝트에 이 늦음까지 흉내 낸 모터 모델이 있어서 그대로 썼습니다. 그래야 컴퓨터 안에서만 되는 걸음이 덜 나옵니다.</p>
  </div>
  <div class="shot dk rv"><video src="a/rl_compare.mp4" poster="a/rl_compare_poster.webp" muted loop playsinline preload="none" style="width:100%;display:block"></video></div>
  <p class="cap rv">같은 언덕, 같은 출발 위치에서 "앞으로 걸어"라고 시킨 모습. 넘어지면 1초 뒤 제자리에서 다시 출발합니다. 20초 동안 왼쪽(처음 프로그램)은 11번 넘어지며 3.4m, 오른쪽(다시 학습한 뒤)은 한 번도 넘어지지 않고 6.5m를 갔습니다.</p>
@@ -56,19 +56,19 @@
   <div class="no rv">결과</div>
   <h2 class="rv">더 빨리 걷고<br>덜 넘어집니다</h2>
   <div class="body rv">
-   <p>모든 지형에서 "초속 0.4m로 앞으로 걸어"라고 시켰습니다. 그리고 실제 속도와 넘어진 횟수를 쟀습니다. 지형마다 8초씩 두 번입니다.</p>
+   <p>모든 지형에서 "초속 0.4m로 앞으로 걸어"라고 시켰습니다. 그리고 실제 속도와 넘어진 횟수를 쟀습니다. 지형마다 16초씩 두 번입니다.</p>
    <p>처음 프로그램은 이 가상 세계에서 시킨 속도의 절반밖에 걷지 않았습니다. 그래서 공정하게 비교하려고 명령을 두 배로 넣어 줬습니다.</p>
   </div>
   <div class="bars rv num">
    <div class="bar"><div class="lbl"><span>처음 프로그램 <small>20번 중 7번 넘어짐</small></span><span>0.27 m/s</span></div><div class="trk"><div class="fill" style="--w:67.5%"></div></div></div>
-   <div class="bar me"><div class="lbl"><span>다시 학습한 뒤 <small>22번 중 1번 넘어짐</small></span><b>0.35 m/s</b></div><div class="trk"><div class="fill" style="--w:87.5%"></div></div></div>
+   <div class="bar me"><div class="lbl"><span>다시 학습한 뒤 <small>22번 중 1번 넘어짐</small></span><b>0.37 m/s</b></div><div class="trk"><div class="fill" style="--w:92.5%"></div></div></div>
   </div>
-  <p class="cap rv">막대 끝이 목표 속도 0.4m/s입니다. 처음 프로그램은 지형이 10종일 때 잰 값이라 조건이 조금 다릅니다. 다시 학습한 뒤의 값은 지형을 20% 더 험하게 바꾸고 발바닥 감지를 넣은 상태에서 쟀습니다. 8초는 짧은 시험이라 더 오래 걸리면 어려운 지형에서는 지금도 넘어질 수 있습니다.</p>
+  <p class="cap rv">막대 끝이 목표 속도 0.4m/s입니다. 처음 프로그램은 지형이 10종일 때 잰 값이라 조건이 조금 다릅니다. 다시 학습한 뒤의 값은 지형을 20% 더 험하게 바꾸고 발바닥 감지를 넣은 상태에서 쟀습니다. 처음엔 8초씩 쟀는데 짧아서 약점이 가려져 16초로 늘려 다시 쟀습니다. 지형 배치를 새로 만들 때마다 넘어진 횟수는 1~4번 사이로 달라집니다.</p>
   <div class="body rv mt">
-   <p>점수를 너무 후하게 주면 로봇은 엉뚱한 쪽으로 배웁니다. 목표보다 빨리 걸을 때 가점을 줬더니 로봇이 초속 1.2m로 내달리다 넘어졌습니다. 가점에 상한을 두고 나서야 빠르면서도 넘어지지 않는 걸음이 나왔습니다.</p>
+   <p>점수를 너무 후하게 주면 로봇은 엉뚱한 쪽으로 배웁니다. 목표보다 빨리 걸을 때 가점을 줬더니 로봇이 초속 1.2m로 내달리다 넘어졌습니다. 가점에 상한을 두자 다시 기록이 좋아졌습니다.</p>
   </div>
   <div class="shot dk rv"><video src="a/rl_worst.mp4" poster="a/rl_worst_poster.webp" muted loop playsinline preload="none" controls style="width:100%;display:block"></video></div>
-  <p class="cap rv">지금 기록에서 가장 약한 지형 두 곳을 34초씩 걸린 모습. 옆으로 기운 둑에서는 한 번도 넘어지지 않았고 울퉁불퉁한 언덕에서는 한 번 넘어졌습니다.</p>
+  <p class="cap rv">이전 기록(2억8015만 스텝 학습) 때 가장 약했던 지형 두 곳을 34초씩 걸린 모습. 옆으로 기운 둑에서는 한 번도 넘어지지 않았고 울퉁불퉁한 언덕에서는 한 번 넘어졌습니다.</p>
  </section>
 </div>
 
@@ -77,7 +77,7 @@
  <h2 class="rv">방향은 제가,<br>코드는 AI가</h2>
  <div class="body rv">
   <p>지형, 점수 규칙, 연습 환경, 영상 도구까지 코드는 Claude Code가 썼습니다. 일정량 연습할 때마다 시험을 보고 영상을 찍는 것도 자동으로 돌게 했습니다.</p>
-  <p>저는 영상과 숫자를 보고 방향을 정했습니다. 넘어질 때 깎는 점수를 10점에서 90점까지 여러 번 올렸고 지형을 5종에서 11종으로 늘렸고 발바닥 감지를 넣게 했습니다.</p>
+  <p>저는 영상과 숫자를 보고 방향을 정했습니다. 넘어질 때 깎는 점수를 10점에서 90점까지 여러 번 올렸고 지형을 5종에서 11종으로 늘렸고 발바닥 감지를 넣게 했습니다. 시험 시간을 두 배로 늘리고 밀쳐도 버티는 연습도 넣게 했습니다.</p>
   <p>게임도 하는 컴퓨터라 다른 프로그램이 컴퓨터를 많이 쓰면 연습이 잠깐 멈추게 했습니다. 키보드로 로봇을 직접 움직여 보는 화면과, 연습하는 모습을 실시간으로 보는 화면도 만들었습니다.</p>
  </div>
 </section>
@@ -85,7 +85,7 @@
 <section class="next">
  <div class="eyebrow rv">다음</div>
  <h2 class="rv">지금도 연습 중</h2>
- <p class="rv">더 험한 지형에서 연습을 이어 가고 있습니다. 로봇 설계와 처음 걷기 프로그램은 Pollen Robotics가 공개한 것이고 험한 지형 연습과 도구는 이 프로젝트에서 만들었습니다.</p>
+ <p class="rv">지금은 옆에서 밀쳐도 발을 크게 내디뎌 버티는 연습을 하고 있습니다. 시작 전에는 세게 밀면 44번 중 37번 넘어졌습니다. 로봇 설계와 처음 걷기 프로그램은 Pollen Robotics가 공개한 것이고 험한 지형 연습과 도구는 이 프로젝트에서 만들었습니다.</p>
  <dl class="cred rv"><div><dt>역할</dt><dd>남지훈 (목표와 점수 규칙 방향, 결과 검토)</dd></div><div><dt>도구</dt><dd>Claude Code, MuJoCo, Stable-Baselines3(PPO), PyTorch</dd></div><div><dt>환경</dt><dd>CPU만 사용, Ryzen 5 5600XT, RAM 24GB</dd></div><div><dt>시기</dt><dd>2026년 12월~, 진행 중</dd></div></dl>
  <div class="links rv"><a class="btn p" href="./#work">다른 작업 보기</a><a class="btn o" href="./" data-back>← 돌아가기</a></div>
 </section>

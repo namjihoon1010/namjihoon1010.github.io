@@ -9,7 +9,7 @@
 <meta name="theme-color" content="#f4f4f4" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0f0f0f" media="(prefers-color-scheme: dark)">
 <meta property="og:title" content="AV1 Drop Encoder — 남지훈">
-<meta property="og:description" content="원하는 용량을 적고 영상을 끌어다 놓으면 그 용량에 가깝게 줄여 주는 압축 앱입니다. 실행 파일 하나가 10MB 이하입니다.">
+<meta property="og:description" content="용량 모드에서 원하는 용량을 적고 영상을 끌어다 놓으면 그 용량에 가깝게 줄여 주는 압축 앱입니다. 실행 파일 하나가 10MB 이하입니다.">
 <meta property="og:image" content="a/av1.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;600&amp;display=swap">
@@ -43,7 +43,7 @@
 .val{width:64px;background:#2c2c2e;border:1px solid #3a3a3c;border-radius:8px;color:#fff;font:inherit;padding:6px 8px}
 .val:disabled{opacity:.4}
 .hint{font-size:11.5px;color:#8e8e93}
-.sub{display:none;gap:6px}.sub.show{display:flex}
+.pill.on[data-v=copy]~.kbps{display:none}.sub{display:none;gap:6px}.sub.show{display:flex}
 .prog{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center}
 .track{height:8px;border-radius:99px;background:#2c2c2e;overflow:hidden}
 .fill2{height:100%;width:0;background:var(--acc);border-radius:99px;transition:width .15s linear}
@@ -100,7 +100,7 @@
  <section class="intro">
   <div class="eyebrow rv">AV1 Drop Encoder</div>
   <h1 class="rv">보내기 전에 원하는 용량으로</h1>
-  <p class="rv">메신저로 보내기 전에, 용량 제한에 맞게 영상을 줄여 주는 Windows 앱입니다.<span class="gap"></span>원하는 용량을 적고 영상을 창에 끌어다 놓으면 끝납니다. 영상 길이를 보고 화질을 정하기 때문에, 결과는 목표와 조금 다를 수 있습니다.</p>
+  <p class="rv">메신저로 보내기 전에, 용량 제한에 맞게 영상을 줄여 주는 Windows 앱입니다.<span class="gap"></span>용량 모드에서 원하는 용량을 적고 영상을 창에 끌어다 놓으면 끝납니다. 영상 길이로 1초에 쓸 데이터 양을 계산해 맞추기 때문에 결과는 목표와 조금 다를 수 있습니다.</p>
   <div class="steps rv"><span>용량 입력</span><i>→</i><span>영상 드롭</span><i>→</i><span>완성</span></div>
   <span class="badge rv">Claude Code로 개발</span>
  </section>
@@ -113,8 +113,8 @@
    <div class="card" id="cfg">
     <div class="row"><span>모드</span><div class="grp" data-g="mode"><button type="button" class="pill on" data-v="auto">Auto</button><button type="button" class="pill" data-v="size">용량(MB)</button><button type="button" class="pill" data-v="br">비트레이트</button><button type="button" class="pill" data-v="crf">품질(CRF)</button></div></div>
     <div class="row"><span>값</span><div class="grp"><input type="text" class="val" id="val" disabled inputmode="decimal" aria-label="값"><span class="hint" id="hint">(불필요 — 자동 산정)</span></div></div>
-    <div class="row"><span>인코더</span><div class="grp"><div class="grp" data-g="enc"><button type="button" class="pill on" data-v="cpu">CPU</button><button type="button" class="pill" data-v="gpu">GPU</button></div><div class="sub" id="gsub" data-g="gpu"><button type="button" class="pill on" data-v="nv">NVIDIA</button><button type="button" class="pill" data-v="amd">AMD</button></div></div></div>
-    <div class="row"><span>오디오</span><div class="grp" data-g="aud"><button type="button" class="pill" data-v="copy">원본 복사</button><button type="button" class="pill on" data-v="opus">Opus 재인코딩</button></div></div>
+    <div class="row"><span>인코더</span><div class="grp"><div class="grp" data-g="enc"><button type="button" class="pill on" data-v="cpu">CPU</button><button type="button" class="pill" data-v="gpu">GPU</button></div><div class="sub" id="gsub" data-g="gpu"><button type="button" class="pill on" data-v="nv">NVIDIA</button><button type="button" class="pill" data-v="amd">AMD</button><span class="hint">⚠ RTX 40번대 / RX 7000번대 이상만 지원</span></div></div></div>
+    <div class="row"><span>오디오</span><div class="grp" data-g="aud"><button type="button" class="pill" data-v="copy">원본 복사</button><button type="button" class="pill on" data-v="opus">Opus 재인코딩</button><select class="val kbps" aria-label="오디오 비트레이트(kbps)"><option>96</option><option selected>128</option><option>160</option><option>192</option><option>256</option></select></div></div>
     <div class="row"><span>컨테이너</span><div class="grp" data-g="ct"><button type="button" class="pill on" data-v="mp4">mp4</button><button type="button" class="pill" data-v="mkv">mkv</button><button type="button" class="pill" data-v="webm">webm</button></div></div>
    </div>
    <div class="lbl">진행 상황</div>
@@ -169,7 +169,7 @@
   <h2 class="rv">작은 데까지 다듬었습니다</h2>
   <div class="rules">
    <div class="rule rv"><i>1</i><h3>부드러운 곡선</h3><p>앱 화면을 그리는 도구(Tkinter)는 둥근 테두리를 계단처럼 거칠게 그립니다. 4배 크게 그린 다음 줄여서 붙이는 방식으로 바꿔 부드럽게 만들었습니다.</p></div>
-   <div class="rule rv"><i>2</i><h3>AMD 그래픽카드 지원</h3><p>그래픽카드로 변환하는 GPU 모드에 AMD를 더하고 RX 9060 XT로 확인했습니다. GPU 모드는 AV1을 지원하는 RTX 40번대, RX 7000번대 이상에서만 되고 그 밖에는 CPU로 변환합니다.</p></div>
+   <div class="rule rv"><i>2</i><h3>AMD 그래픽카드 지원</h3><p>그래픽카드로 변환하는 GPU 모드에 AMD를 더하고 RX 9060 XT로 확인했습니다. GPU 모드는 AV1을 지원하는 RTX 40번대, RX 7000번대 이상에서만 됩니다. 그 밖의 그래픽카드에서는 CPU 모드를 고르면 됩니다.</p></div>
    <div class="rule rv"><i>3</i><h3>원인을 찾아 고친 버그</h3><p>작업 표시줄 아이콘이 바뀌지 않았는데 아이콘을 엉뚱한 창에 달고 있었습니다. 맨 바깥 창을 찾아 달도록 고쳤습니다.</p></div>
    <div class="rule rv"><i>4</i><h3>여러 파일 한 번에</h3><p>영상 여러 개를 한 번에 끌어다 놓으면 차례로 처리합니다. 중단을 누르면 하던 것과 남은 것을 모두 멈춥니다.</p></div>
   </div>
