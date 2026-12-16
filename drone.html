@@ -25,12 +25,18 @@
 .hero .eyebrow,.hero p{color:inherit}
 .hero p{max-width:25em}
 .hero video{object-position:center}
-@media(max-width:640px){.hero video.poster{object-position:74% center}}
 video,button{cursor:pointer}
 button{display:grid;place-items:center;background:transparent;color:inherit;border:0;padding:0;font:inherit;font-size:var(--t-s);min-width:48px;min-height:48px;border-radius:999px}
 button svg{width:20px;height:20px;fill:currentColor}
 .hero button{position:absolute;right:var(--g);bottom:calc(48px + env(safe-area-inset-bottom));z-index:3;background:rgba(10,10,10,.64);border:1px solid currentColor}
-@media(max-width:640px){.hero button{top:calc(80px + env(safe-area-inset-top));bottom:auto}}
+/* Keep both sides of the gap visible on portrait screens. */
+@media(max-aspect-ratio:1/1),(max-width:640px){
+ .hero{height:auto;min-height:0;padding:calc(56px + env(safe-area-inset-top)) 0 48px}
+ .hero .v{position:relative;aspect-ratio:4/3}
+ .hero .v::after{display:none}
+ .hero .in{position:static;margin-top:32px}
+ .hero button{top:calc(72px + env(safe-area-inset-top));bottom:auto}
+}
 .shot video{width:100%;aspect-ratio:16/9}
 .transport{display:flex;align-items:center;gap:8px;margin-top:8px}
 .transport input{margin:0;min-width:0;flex:1;accent-color:var(--acc);height:44px;cursor:pointer}
@@ -45,7 +51,7 @@ button svg{width:20px;height:20px;fill:currentColor}
 <header class="nav" id="nav"><a href="./"><svg class="logo" viewBox="0 0 28 10" role="img" aria-label="NJH" fill="currentColor" shape-rendering="crispEdges"><rect x="0" y="0" width="2" height="10"/><rect x="2" y="3" width="2" height="2"/><rect x="4" y="5" width="2" height="2"/><rect x="6" y="0" width="2" height="10"/><rect x="10" y="6" width="2" height="2"/><rect x="12" y="8" width="4" height="2"/><rect x="16" y="0" width="2" height="8"/><rect x="20" y="0" width="2" height="10"/><rect x="22" y="4" width="4" height="2"/><rect x="26" y="0" width="2" height="10"/></svg></a><nav><a href="./#work">작업</a><a href="portfolio.html">포트폴리오</a><a href="./#contact">연락</a></nav></header>
 <main>
 <section class="hero player">
- <div class="v"><video src="a/drone_flight.mp4" poster="a/drone_flight.webp" muted loop playsinline preload="metadata" class="poster" width="1440" height="810" aria-label="항구 위에서 드론을 뒤집었다가 컨테이너 사이로 내려오는 비행"></video></div>
+ <div class="v"><video src="a/drone_gaps.mp4" poster="a/drone_gaps.webp" muted loop playsinline preload="metadata" width="1440" height="810" aria-label="크레인의 좁은 철골 틈을 통과하고 기체를 돌려 다시 틈으로 들어가는 비행"></video></div>
  <div class="in">
   <div class="eyebrow">Liftoff · 드론 시뮬레이터</div>
   <h1>FPV 드론<br>프리스타일</h1>
@@ -112,7 +118,6 @@ document.querySelectorAll('.player').forEach(player=>{
   toggle.setAttribute('aria-label',v.paused?'재생':'일시정지');
   toggle.querySelector('path').setAttribute('d',v.paused?'M5 2L18 10 5 18Z':'M4 3H8V17H4ZM12 3H16V17H12Z');
  };
- v.addEventListener('playing',()=>v.classList.remove('poster'),{once:true});
  toggle.onclick=()=>v.click();
  v.addEventListener('play',update);
  v.addEventListener('pause',update);
