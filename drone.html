@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>FPV 드론 프리스타일 — 남지훈</title>
+<meta name="description" content="드론 시뮬레이터 Liftoff에서 항구의 창고와 크레인 사이를 날았습니다. 기체에 달린 카메라 시점으로 녹화한 비행 영상입니다.">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#0a0a0b" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f0f0f" media="(prefers-color-scheme: dark)">
+<meta property="og:title" content="FPV 드론 프리스타일 — 남지훈">
+<meta property="og:description" content="드론 시뮬레이터 Liftoff에서 항구의 창고와 크레인 사이를 날았습니다. 기체에 달린 카메라 시점으로 녹화한 비행 영상입니다.">
+<meta property="og:image" content="https://namjihoon1010.github.io/a/drone.webp">
+<meta property="og:url" content="https://namjihoon1010.github.io/drone.html">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;600&amp;display=swap">
+<link rel="icon" href="favicon.svg?v=3" type="image/svg+xml">
+<link rel="stylesheet" href="case.css?v=845ca64b">
+<script>document.documentElement.classList.add('js')</script>
+<style>
+/* The FPV footage is landscape. Keep the horizon visible across the screen. */
+.hero .v{inset:0;aspect-ratio:auto;border-radius:0}
+.hero .v::after{display:block;pointer-events:none;background:linear-gradient(180deg,rgba(10,10,10,.56),transparent 28%,transparent 42%,rgba(10,10,10,.92))}
+.hero .in{top:auto;right:0;bottom:calc(48px + env(safe-area-inset-bottom));transform:none;max-width:none;pointer-events:none}
+.hero .eyebrow,.hero p{color:inherit}
+.hero p{max-width:25em}
+.hero video{object-position:center}
+@media(max-width:640px){.hero video.poster{object-position:74% center}}
+video,button{cursor:pointer}
+button{display:grid;place-items:center;background:transparent;color:inherit;border:0;padding:0;font:inherit;font-size:var(--t-s);min-width:48px;min-height:48px;border-radius:999px}
+button svg{width:20px;height:20px;fill:currentColor}
+.hero button{position:absolute;right:var(--g);bottom:calc(48px + env(safe-area-inset-bottom));z-index:3;background:rgba(10,10,10,.64);border:1px solid currentColor}
+@media(max-width:640px){.hero button{top:calc(80px + env(safe-area-inset-top));bottom:auto}}
+.shot video{width:100%;aspect-ratio:16/9}
+.transport{display:flex;align-items:center;gap:8px;margin-top:8px}
+.transport input{margin:0;min-width:0;flex:1;accent-color:var(--acc);height:44px;cursor:pointer}
+.transport .rate{min-width:64px}
+.transport button:hover,.rate[aria-pressed=true]{background:var(--trk)}
+.transport .expand:disabled{display:none}
+.next .cred{margin-top:0}
+</style>
+</head>
+<body>
+
+<header class="nav" id="nav"><a href="./"><svg class="logo" viewBox="0 0 28 10" role="img" aria-label="NJH" fill="currentColor" shape-rendering="crispEdges"><rect x="0" y="0" width="2" height="10"/><rect x="2" y="3" width="2" height="2"/><rect x="4" y="5" width="2" height="2"/><rect x="6" y="0" width="2" height="10"/><rect x="10" y="6" width="2" height="2"/><rect x="12" y="8" width="4" height="2"/><rect x="16" y="0" width="2" height="8"/><rect x="20" y="0" width="2" height="10"/><rect x="22" y="4" width="4" height="2"/><rect x="26" y="0" width="2" height="10"/></svg></a><nav><a href="./#work">작업</a><a href="portfolio.html">포트폴리오</a><a href="./#contact">연락</a></nav></header>
+<main>
+<section class="hero player">
+ <div class="v"><video src="a/drone_flight.mp4" poster="a/drone_flight.webp" muted loop playsinline preload="metadata" class="poster" width="1440" height="810" aria-label="항구 위에서 드론을 뒤집었다가 컨테이너 사이로 내려오는 비행"></video></div>
+ <div class="in">
+  <div class="eyebrow">Liftoff · 드론 시뮬레이터</div>
+  <h1>FPV 드론<br>프리스타일</h1>
+  <p>드론에 달린 카메라 화면을 보며 조종하는 방식이 FPV입니다. Liftoff에서 항구의 창고와 크레인 사이를 날았습니다.</p>
+ </div>
+ <button type="button" class="toggle" aria-label="재생"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 2L18 10 5 18Z"/></svg></button>
+</section>
+
+<section class="ch">
+ <div class="no rv">저공 비행</div>
+ <h2 class="rv">창고 안을 가로질러<br>컨테이너 위로</h2>
+ <div class="body rv">
+  <p>공중에서 기체를 돌린 뒤 창고 입구를 향해 낮게 내려갔습니다. 양쪽에 쌓인 흰색 탱크 사이를 빠져나오면 바로 앞에 컨테이너가 보입니다. 여기서 기수를 들어 그 위를 넘었습니다.</p>
+ </div>
+ <div class="rv player" role="group" aria-label="창고 안의 탱크 사이를 지나 컨테이너 위로 날아가는 장면">
+  <div class="shot dk"><video src="a/drone_hangar.mp4" poster="a/drone_hangar.webp" muted loop playsinline preload="none" width="1280" height="720" aria-label="창고 안의 탱크 사이를 지나 컨테이너 위로 날아가는 장면"></video></div>
+  <div class="transport">
+   <button type="button" class="toggle" aria-label="재생"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 2L18 10 5 18Z"/></svg></button>
+   <input type="range" aria-label="재생 위치" min="0" max="100" step="0.1" value="0">
+   <button type="button" class="rate" aria-label="절반 속도로 재생" aria-pressed="false">0.5배</button>
+   <button type="button" class="expand" aria-label="전체 화면"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M2 7V2H7M13 2H18V7M18 13V18H13M7 18H2V13" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
+  </div>
+ </div>
+ <p class="cap rv">창고 안을 지날 때 시뮬레이터에 표시된 고도는 3m, 속도는 시속 141km였습니다.</p>
+</section>
+
+<section class="ch">
+ <div class="no rv">회전 비행</div>
+ <h2 class="rv">크레인 다리를<br>감아 도는 비행</h2>
+ <div class="body rv">
+  <p>크레인 아래를 지나자마자 기수를 들어 올렸습니다. 철골 너머로 바다가 보일 때 기체를 돌려 다시 크레인 아래로 내려왔습니다.</p>
+  <p>화면 아래 두 개의 점은 조종기 스틱의 움직임입니다. 0.5배로 재생하면 기체가 뒤집힐 때 스틱을 어떻게 움직였는지 좀 더 잘 보입니다.</p>
+ </div>
+ <div class="rv player" role="group" aria-label="노을을 배경으로 크레인의 철골 사이를 돌며 오르내리는 장면">
+  <div class="shot dk"><video src="a/drone_crane.mp4" poster="a/drone_crane.webp" muted loop playsinline preload="none" width="1280" height="720" aria-label="노을을 배경으로 크레인의 철골 사이를 돌며 오르내리는 장면"></video></div>
+  <div class="transport">
+   <button type="button" class="toggle" aria-label="재생"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 2L18 10 5 18Z"/></svg></button>
+   <input type="range" aria-label="재생 위치" min="0" max="100" step="0.1" value="0">
+   <button type="button" class="rate" aria-label="절반 속도로 재생" aria-pressed="false">0.5배</button>
+   <button type="button" class="expand" aria-label="전체 화면"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M2 7V2H7M13 2H18V7M18 13V18H13M7 18H2V13" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
+  </div>
+ </div>
+</section>
+
+<section class="next" aria-label="비행 정보">
+ <dl class="cred rv">
+  <div><dt>조종</dt><dd>남지훈</dd></div>
+  <div><dt>시뮬레이터</dt><dd>Liftoff</dd></div>
+  <div><dt>비행 모드</dt><dd>ACRO</dd></div>
+  <div><dt>녹화</dt><dd>2026년 12월 11일</dd></div>
+  <div><dt>영상 편집</dt><dd>ChatGPT(Codex)</dd></div>
+ </dl>
+ <div class="links rv"><a class="btn p" href="./#work">다른 작업 보기</a><a class="btn o" href="./" data-back>← 돌아가기</a></div>
+</section>
+</main>
+<footer>© 2026 남지훈 · 인스타그램 <a href="https://instagram.com/ji_h0on">@ji_h0on</a></footer>
+
+<script src="case.js?v=0ce504ba"></script>
+<script>
+// case.js handles visibility, motion preferences and tap-to-pause.
+document.querySelectorAll('.player').forEach(player=>{
+ const v=player.querySelector('video'),toggle=player.querySelector('.toggle');
+ const update=()=>{
+  toggle.setAttribute('aria-label',v.paused?'재생':'일시정지');
+  toggle.querySelector('path').setAttribute('d',v.paused?'M5 2L18 10 5 18Z':'M4 3H8V17H4ZM12 3H16V17H12Z');
+ };
+ v.addEventListener('playing',()=>v.classList.remove('poster'),{once:true});
+ toggle.onclick=()=>v.click();
+ v.addEventListener('play',update);
+ v.addEventListener('pause',update);
+ update();
+ const seek=player.querySelector('input');
+ if(!seek)return;
+ const rate=player.querySelector('.rate'),expand=player.querySelector('.expand');
+ v.addEventListener('timeupdate',()=>{if(v.duration)seek.value=v.currentTime/v.duration*100});
+ seek.oninput=()=>{
+  const fraction=seek.value/100;
+  const jump=()=>{v.currentTime=v.duration*fraction};
+  if(v.readyState)jump();
+  else{v.addEventListener('loadedmetadata',jump,{once:true});v.preload='metadata'}
+ };
+ rate.onclick=()=>{
+  v.playbackRate=v.playbackRate===1 ? .5 : 1;
+  rate.setAttribute('aria-pressed',String(v.playbackRate===.5));
+ };
+ if(document.fullscreenEnabled)expand.onclick=()=>v.requestFullscreen();
+ else if(v.webkitEnterFullscreen)expand.onclick=()=>v.webkitEnterFullscreen();
+ else expand.disabled=true;
+});
+</script>
+</body>
+</html>
