@@ -1,9 +1,9 @@
 import * as THREE from 'three';
 import { toCreasedNormals } from '../vendor/BufferGeometryUtils.js';
 import loadMujoco from '../vendor/mujoco.js';
-import { Sim, DT } from './sim.js?v=5638aabc';
-import { loadPolicy } from './policy.js?v=5638aabc';
-import { makeMap, STYLES, N, HALF } from './maps.js?v=5638aabc';
+import { Sim, DT } from './sim.js?v=f21826cd';
+import { loadPolicy } from './policy.js?v=f21826cd';
+import { makeMap, STYLES, N, HALF } from './maps.js?v=f21826cd';
 
 const $ = id => document.getElementById(id);
 const get = async (p, kind) => { const r = await fetch(p); if (!r.ok) throw Error(`${p} ${r.status}`); return r[kind](); };
@@ -31,7 +31,20 @@ checker.wrapS = checker.wrapT = THREE.RepeatWrapping; checker.repeat.set(20, 20)
 checker.magFilter = THREE.NearestFilter; checker.minFilter = THREE.LinearMipmapLinearFilter; checker.generateMipmaps = true; checker.needsUpdate = true;
 const land = new THREE.Mesh(new THREE.PlaneGeometry(2 * HALF, 2 * HALF, N - 1, N - 1), new THREE.MeshLambertMaterial({ map: checker }));
 land.receiveShadow = true; scene.add(land);
+const signs = new THREE.Group(); scene.add(signs);
+function drawSigns(list) { // 시설 이름표
+  signs.children.forEach(s => { s.material.map.dispose(); s.material.dispose(); }); signs.clear();
+  for (const { name, x, y } of list) {
+    const c = document.createElement('canvas'), g = c.getContext('2d'), font = '600 40px "Malgun Gothic","Apple SD Gothic Neo",sans-serif';
+    g.font = font; c.width = g.measureText(name).width + 40; c.height = 64;
+    g.font = font; g.fillStyle = '#1d2a33'; g.fillRect(0, 0, c.width, 64); g.fillStyle = '#fff'; g.textBaseline = 'middle'; g.fillText(name, 20, 34);
+    const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace;
+    const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: t }));
+    s.scale.set(0.14 * c.width / 64, 0.14, 1); s.position.set(x, y, 0.42); signs.add(s);
+  }
+}
 function drawMap(map) {
+  drawSigns(map.signs ?? []);
   const p = land.geometry.attributes.position; // PlaneGeometry는 y가 큰 줄부터, 지도는 y가 작은 줄부터
   for (let r = 0; r < N; r++) for (let c = 0; c < N; c++) p.setZ((N - 1 - r) * N + c, map.data[r * N + c] * map.top);
   p.needsUpdate = true; land.geometry.computeVertexNormals(); land.geometry.computeBoundingSphere();
@@ -87,7 +100,7 @@ const goal = () => { // 조이스틱은 기울인 만큼, 가운데 조금은 �
 
 // ---- 불러오기
 const BASE = 690153104; // 처음 켤 때의 AI (teacher_best)
-let mj, xml, cfg, meshes, policy, sim, bodies = [], style = 'perlin';
+let mj, xml, cfg, meshes, policy, sim, bodies = [], style = 'yard';
 const cam = { az: 35, at: new THREE.Vector3() };
 
 async function loadDuck() {

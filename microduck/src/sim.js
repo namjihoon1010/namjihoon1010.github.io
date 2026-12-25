@@ -1,5 +1,5 @@
 // SprintEnv + BAM 모터 모델 + 게임 규칙 (microduck_sprint.py, bam/model.py, microduck_play.py). 화면 코드 없음.
-import { N, HALF } from './maps.js?v=5638aabc';
+import { N, HALF } from './maps.js?v=f21826cd';
 const DEFAULT = { left_hip_yaw: 0, left_hip_roll: -0.0873, left_hip_pitch: -0.4579, left_knee: -0.0049, left_ankle: 0.4530,
   neck_pitch: 0.3491, head_pitch: 0.3491, head_yaw: 0, head_roll: 0, right_hip_yaw: 0, right_hip_roll: 0.0873,
   right_hip_pitch: 0.4579, right_knee: 0.0049, right_ankle: -0.4530 };
@@ -21,7 +21,7 @@ export class Sim {
     vfs.delete();
     m.hfield_data.set(map.data);
     this.d = new mj.MjData(m);
-    this.top = m.hfield_size[2]; this.hf = map.data;
+    this.top = m.hfield_size[2]; this.hf = map.data; this.spawn = map.spawn;
     const id = (t, n) => mj.mj_name2id(m, mj.mjtObj[t].value, n);
     this.nu = cfg.joints.length;
     const jid = cfg.joints.map(n => id('mjOBJ_JOINT', n));
@@ -50,7 +50,7 @@ export class Sim {
     const q = d.qpos;
     if (qpos0) q.set(qpos0);
     else {
-      const x = u(-HALF + 1, HALF - 1), y = u(-HALF + 1, HALF - 1), yaw = u(-Math.PI, Math.PI);
+      const [x, y, yaw] = this.spawn ?? [u(-HALF + 1, HALF - 1), u(-HALF + 1, HALF - 1), u(-Math.PI, Math.PI)];
       let z = 0;
       for (const dx of [-0.06, 0, 0.06]) for (const dy of [-0.06, 0, 0.06]) z = Math.max(z, this.ground(x + dx, y + dy));
       q.set([x, y, z + 0.125, Math.cos(yaw / 2), 0, 0, Math.sin(yaw / 2)]);
