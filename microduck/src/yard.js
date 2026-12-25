@@ -2,8 +2,8 @@
 export const YARD = 16, CELL = 0.025;
 const PI = Math.PI, TAU = 2 * PI, tan = a => Math.tan(a * PI / 180);
 const cut = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), ease = x => { x = cut(x); return x * x * (3 - 2 * x); };
-// 칠 번호 -> 색. 0은 초록 바둑판. 6~12는 tools/build_mountain.py가 쓴다
-export const COLORS = [null, '#4a4c50', '#e6e6e0', '#c23a30', '#a9a8a2', '#8d8c87', '#55683a', '#6f7f48', '#7d6547', '#8f7c60', '#5b5a58', '#7c7a75', '#a09c93', '#a87b4c', '#8f6539', '#c9b283', '#a4583f', '#8a4632', '#94949a'];
+// 칠 번호 -> 색. 0은 초록 바둑판. 19는 사진을 입히는 곳
+export const COLORS = [null, '#4a4c50', '#e6e6e0', '#c23a30', '#a9a8a2', '#8d8c87', '#55683a', '#6f7f48', '#7d6547', '#8f7c60', '#5b5a58', '#7c7a75', '#a09c93', '#a87b4c', '#8f6539', '#c9b283', '#a4583f', '#8a4632', '#94949a', '#7d6547'];
 const [, ASPHALT, WHITE, RED, CON1, CON2, , GRASS, SOIL, GRAVEL, ROCK1, ROCK2, ROCK3, WOOD1, WOOD2, SAND, BRICK1, BRICK2, MOON] = COLORS.keys();
 
 // ---- 레이싱 트랙 (가운데 기준 좌표, 폭 1 m, 닫힌 곡선)
@@ -39,17 +39,17 @@ export class Lap {
   }
 }
 
-// ---- 산비탈: tools/build_mountain.py가 만든 12 x 12 m 조각
+// ---- 산길: tools/build_trail.py가 실제 지면 스캔을 이어 만든 조각. 색은 사진(assets/trail.jpg)
 let hill = null;
-export function setMountain(buf) { const k = buf.byteLength / 3; hill = { n: Math.sqrt(k), z: new Uint16Array(buf, 0, k), paint: new Uint8Array(buf, 2 * k, k) }; }
-const MX = -9, MY = 9.5;
-const mountain = (x, y) => { const h = (hill.n - 1) / 2, i = (Math.round(y / CELL) + h) * hill.n + Math.round(x / CELL) + h; return [(hill.z[i] ?? 0) / 5000, hill.paint[i] ?? 0]; };
+export function setMountain(buf) { const [w, h] = new Uint16Array(buf, 0, 2); hill = { w, h, z: new Uint16Array(buf, 4) }; }
+const PHOTO = 19, MX = -9, mw = () => (hill.w - 1) * CELL, mh = () => (hill.h - 1) * CELL, MY = () => 1.8 + mh() / 2;
+const mountain = (x, y) => [(hill.z[Math.round((y + mh() / 2) / CELL) * hill.w + Math.round((x + mw() / 2) / CELL)] ?? 0) / 5000, PHOTO];
 
 const LEN = 12.8, X0 = 2.4;
 export function facilities(rand) {
   const r = (a, b) => a + (b - a) * rand(), many = (n, f) => Array.from({ length: n }, (_, i) => f(i)), list = [];
-  list.push({ name: '산비탈', cx: MX, cy: MY, w: 12, h: 12, f: mountain, spawn: [MX, MY - 6.4, PI / 2], sign: [MX - 1, MY - 6], marks: [],
-    read: (x, y) => { const z = mountain(x - MX, y - MY)[0]; return [z, `높이 ${z.toFixed(1)} m`]; } });
+  list.push({ name: '산길', cx: MX, cy: MY(), w: mw(), h: mh(), f: mountain, photo: true, spawn: [MX, 1.35, PI / 2], sign: [MX - 1.4, 1.7], marks: [],
+    read: (x, y) => { const z = mountain(x - MX, y - MY())[0]; return [z, `높이 ${z.toFixed(1)} m`]; } });
   list.push({ name: '레이싱 트랙', cx: T0[0], cy: T0[1], w: 10.4, h: 9.6, f: trackAt, spawn: [T0[0] - 2.2, T0[1] - 3.68, 0], sign: [T0[0] - 0.9, T0[1] - 4.5], marks: [], path: many(M + 20, i => track[(i + 8) % M]).map(p => [p[0] + T0[0], p[1] + T0[1]]) });
 
   // 가운데 광장에서 서쪽(-1)이나 동쪽(1)으로 뻗은 길. s = 들어온 거리, v = 길 가운데에서 옆으로 벗어난 거리

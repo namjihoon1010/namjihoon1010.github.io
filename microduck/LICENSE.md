@@ -8,4 +8,4 @@
 - Motor model in `src/sim.js`: ported from BAM (Marc Duclusaud & Gregoire Passault), https://github.com/Rhoban/bam, Apache License 2.0.
 - `vendor/mujoco.*`: MuJoCo, Google DeepMind, Apache License 2.0. `vendor/three.*`, `vendor/BufferGeometryUtils.js`: three.js, MIT License.
 - Apache License 2.0: https://www.apache.org/licenses/LICENSE-2.0
-- `assets/mountain.bin`: slope shape derived from Terrain Tiles on AWS (Mapzen/Tilezen, https://registry.opendata.aws/terrain-tiles/). Modified: cropped, scaled 1:45, heights reshaped, small rocks added.
+- `assets/trail.*`: made from ground scans Coast Land Rocks 02, 03 and 04 by Poly Haven (https://polyhaven.com), CC0. Modified: cropped, joined, tilted, stones lowered near the start.

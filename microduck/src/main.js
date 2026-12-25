@@ -1,9 +1,9 @@
 import * as THREE from 'three';
 import { toCreasedNormals } from '../vendor/BufferGeometryUtils.js';
 import loadMujoco from '../vendor/mujoco.js';
-import { Sim, DT } from './sim.js?v=b9a655de';
-import { loadPolicy } from './policy.js?v=b9a655de';
-import { makeMap, setMountain, STYLES, COLORS, Lap } from './maps.js?v=b9a655de';
+import { Sim, DT } from './sim.js?v=3b73b47a';
+import { loadPolicy } from './policy.js?v=3b73b47a';
+import { makeMap, setMountain, STYLES, COLORS, Lap } from './maps.js?v=3b73b47a';
 
 const $ = id => document.getElementById(id);
 const get = async (p, kind) => { const r = await fetch(p); if (!r.ok) throw Error(`${p} ${r.status}`); return r[kind](); };
@@ -56,6 +56,18 @@ function drawSigns(map) { // 시설 이름표와 단계 숫자
     s.scale.set(size * c.width / 64, size, 1); s.position.set(x, y, ground(x, y) + up); signs.add(s);
   }
 }
+const trailMat = new THREE.MeshLambertMaterial({ side: THREE.DoubleSide }), trail = new THREE.Mesh(new THREE.BufferGeometry(), trailMat);
+trail.receiveShadow = true; scene.add(trail);
+function photoGeometry(f, H, cell, half) { // 둘레 한 줄은 땅까지 내려 옆면을 만든다
+  const w = Math.round(f.w / cell) + 1, h = Math.round(f.h / cell) + 1, c0 = Math.round((f.cx - f.w / 2 + half) / cell), r0 = Math.round((f.cy - f.h / 2 + half) / cell), pos = [], uv = [], idx = [];
+  for (let r = -1; r <= h; r++) for (let c = -1; c <= w; c++) {
+    const R = Math.min(h - 1, Math.max(0, r)), C = Math.min(w - 1, Math.max(0, c));
+    pos.push((c0 + C) * cell - half, (r0 + R) * cell - half, R === r && C === c ? H(r0 + r, c0 + c) : 0); uv.push(C / (w - 1), R / (h - 1));
+    if (r < h && c < w) { const i = (r + 1) * (w + 2) + c + 1; idx.push(i, i + 1, i + w + 2, i + 1, i + w + 3, i + w + 2); }
+  }
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); g.setIndex(idx); g.computeVertexNormals();
+  return g;
+}
 function drawMap(map) {
   drawSigns(map);
   land.children.forEach(m => m.geometry.dispose()); land.clear();
@@ -64,7 +76,8 @@ function drawMap(map) {
     const count = w * w + 4 * w, pos = new Float32Array(3 * count), nor = new Float32Array(3 * count), uv = new Float32Array(2 * count), col = new Uint8Array(3 * count);
     const put = (i, r, c, drop) => {
       const dx = (H(r, c - 1) - H(r, c + 1)) / (2 * cell), dy = (H(r - 1, c) - H(r + 1, c)) / (2 * cell), l = Math.hypot(dx, dy, 1), x = c * cell - half, y = r * cell - half;
-      pos.set([x, y, H(r, c) - drop], 3 * i); nor.set([dx / l, dy / l, 1 / l], 3 * i); const code = paint?.[r * n + c] ?? 0;
+      pos.set([x, y, paint?.[r * n + c] === 19 ? -0.05 : H(r, c) - drop], 3 * i); // 사진을 입히는 곳은 아래 trail이 그린다
+      nor.set([dx / l, dy / l, 1 / l], 3 * i); const code = paint?.[r * n + c] ?? 0;
       uv.set(code ? [0.25, 0.25] : [x / 0.5, y / 0.5], 2 * i); col.set(PAINT[code], 3 * i); // 칠한 곳에는 바둑판 무늬가 없다
     };
     for (let r = 0; r < w; r++) for (let c = 0; c < w; c++) put(r * w + c, R + r, C + c, 0);
@@ -75,6 +88,8 @@ function drawMap(map) {
     g.setIndex(FAR); g.computeBoundingSphere();
     const m = new THREE.Mesh(g, landMat); m.receiveShadow = true; m.flat = g.boundingSphere.radius < 1.42; m.userData = [(C + Q / 2) * cell - half, (R + Q / 2) * cell - half]; land.add(m);
   }
+  trail.geometry.dispose(); trail.visible = false;
+  const f = map.facilities?.find(p => p.photo); if (f) { trail.geometry = photoGeometry(f, H, cell, half); trail.visible = true; }
   scene.fog.near = half > 5 ? 9 : 4; scene.fog.far = half > 5 ? 30 : 14;
 }
 function detail(x, y) { for (const m of land.children) { const d = Math.hypot(m.userData[0] - x, m.userData[1] - y); m.geometry.setIndex(m.flat || d > 10 ? FAR : d < 3.2 ? FINE : MID); } }
@@ -260,7 +275,8 @@ function loop(now) {
 try {
   let duck;
   [mj, xml, cfg, duck] = await Promise.all([loadMujoco(), get('assets/robot.xml', 'text'), get('assets/config.json', 'json'), loadDuck()]);
-  setMountain(await get('assets/mountain.bin', 'arrayBuffer'));
+  setMountain(await get('assets/trail.bin', 'arrayBuffer'));
+  trailMat.map = await new THREE.TextureLoader().loadAsync('assets/trail.jpg'); trailMat.map.colorSpace = THREE.SRGBColorSpace; trailMat.map.anisotropy = 8;
   meshes = Object.fromEntries(await Promise.all(cfg.meshes.map(async n => [n, await get('assets/' + n, 'arrayBuffer')])));
   await useSaved({ steps: BASE }, ''); if (!policy) throw Error('no policy');
   bodies = Object.entries(duck).map(([name, obj]) => ({ name, obj }));
