@@ -1,9 +1,9 @@
 import * as THREE from 'three';
 import { toCreasedNormals } from '../vendor/BufferGeometryUtils.js';
 import loadMujoco from '../vendor/mujoco.js';
-import { Sim, DT } from './sim.js?v=ddc8bd99';
-import { loadPolicy } from './policy.js?v=ddc8bd99';
-import { makeMap, STYLES, N, HALF } from './maps.js?v=ddc8bd99';
+import { Sim, DT } from './sim.js?v=5638aabc';
+import { loadPolicy } from './policy.js?v=5638aabc';
+import { makeMap, STYLES, N, HALF } from './maps.js?v=5638aabc';
 
 const $ = id => document.getElementById(id);
 const get = async (p, kind) => { const r = await fetch(p); if (!r.ok) throw Error(`${p} ${r.status}`); return r[kind](); };
@@ -26,35 +26,15 @@ scene.add(sun, sun.target);
 const resize = () => { renderer.setSize(innerWidth, innerHeight, false); camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix(); };
 addEventListener('resize', resize); resize();
 
-const checker = new THREE.DataTexture(new Uint8Array([255, 255, 255, 255, 232, 232, 232, 255, 232, 232, 232, 255, 255, 255, 255, 255]), 2, 2);
+const checker = new THREE.DataTexture(new Uint8Array([122, 138, 104, 255, 106, 122, 90, 255, 106, 122, 90, 255, 122, 138, 104, 255]), 2, 2);
 checker.wrapS = checker.wrapT = THREE.RepeatWrapping; checker.repeat.set(20, 20); checker.colorSpace = THREE.SRGBColorSpace;
 checker.magFilter = THREE.NearestFilter; checker.minFilter = THREE.LinearMipmapLinearFilter; checker.generateMipmaps = true; checker.needsUpdate = true;
-const land = new THREE.Mesh(new THREE.PlaneGeometry(2 * HALF, 2 * HALF, N - 1, N - 1), new THREE.MeshLambertMaterial({ map: checker, vertexColors: true }));
-land.geometry.setAttribute('color', new THREE.BufferAttribute(new Float32Array(3 * N * N), 3));
+const land = new THREE.Mesh(new THREE.PlaneGeometry(2 * HALF, 2 * HALF, N - 1, N - 1), new THREE.MeshLambertMaterial({ map: checker }));
 land.receiveShadow = true; scene.add(land);
-const GROUND = { perlin: 0x74884f, steps: 0xb59a68, hills: 0xa9b84a, bumpy: 0x8d9094, blocks: 0xa8604c, ramps: 0xd9c48c,
-  stairs: 0x7f97ad, rocks: 0x6f5a48, washboard: 0xc49a83, tilted: 0x5f9c8a };
-function blur(h, R) { // 가로, 세로 이동 평균: 주변보다 높은 곳을 찾는 데 쓴다
-  for (const [a, b] of [[1, N], [N, 1]]) {
-    const o = new Float32Array(N * N);
-    for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) {
-      let s = 0; for (let k = -R; k <= R; k++) s += h[j * b + Math.min(N - 1, Math.max(0, i + k)) * a];
-      o[j * b + i * a] = s / (2 * R + 1);
-    }
-    h = o;
-  }
-  return h;
-}
 function drawMap(map) {
-  const base = new THREE.Color(GROUND[style]), soft = blur(map.data, 5), col = land.geometry.attributes.color;
   const p = land.geometry.attributes.position; // PlaneGeometry는 y가 큰 줄부터, 지도는 y가 작은 줄부터
-  for (let r = 0; r < N; r++) for (let c = 0; c < N; c++) {
-    const i = r * N + c, to = (N - 1 - r) * N + c;
-    p.setZ(to, map.data[i] * map.top);
-    const k = Math.min(1.6, Math.max(0.35, 1 + (map.data[i] - soft[i]) * map.top / 0.016)); // 주변보다 1.6 cm 높으면 두 배 밝게
-    col.setXYZ(to, base.r * k, base.g * k, base.b * k);
-  }
-  p.needsUpdate = col.needsUpdate = true; land.geometry.computeVertexNormals(); land.geometry.computeBoundingSphere();
+  for (let r = 0; r < N; r++) for (let c = 0; c < N; c++) p.setZ((N - 1 - r) * N + c, map.data[r * N + c] * map.top);
+  p.needsUpdate = true; land.geometry.computeVertexNormals(); land.geometry.computeBoundingSphere();
 }
 
 // ---- 입력

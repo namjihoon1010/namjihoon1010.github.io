@@ -1,5 +1,5 @@
 // SprintEnv + BAM 모터 모델 + 게임 규칙 (microduck_sprint.py, bam/model.py, microduck_play.py). 화면 코드 없음.
-import { N, HALF } from './maps.js?v=ddc8bd99';
+import { N, HALF } from './maps.js?v=5638aabc';
 const DEFAULT = { left_hip_yaw: 0, left_hip_roll: -0.0873, left_hip_pitch: -0.4579, left_knee: -0.0049, left_ankle: 0.4530,
   neck_pitch: 0.3491, head_pitch: 0.3491, head_yaw: 0, head_roll: 0, right_hip_yaw: 0, right_hip_roll: 0.0873,
   right_hip_pitch: 0.4579, right_knee: 0.0049, right_ankle: -0.4530 };
