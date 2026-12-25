@@ -110,7 +110,7 @@ function newMap() {
   sim?.dispose();
   sim = new Sim(mj, xml, meshes, cfg, map);
   bodies.forEach(b => { b.id = mj.mj_name2id(sim.m, mj.mjtObj.mjOBJ_BODY.value, b.name); });
-  drawMap(map); $('map').textContent = STYLES[style]; restart();
+  drawMap(map); $('map').textContent = `${STYLES[style]} (${Object.keys(STYLES).indexOf(style) + 1}/${Object.keys(STYLES).length})`; restart();
 }
 function restart() { if (!sim) return; sim.reset(); cam.at.set(...sim.d.qpos.subarray(0, 3)); cam.az = 35 + deg(sim.yaw()) + view.az; }
 function nextMap() { if (!sim) return; const k = Object.keys(STYLES); style = k[(k.indexOf(style) + 1) % k.length]; newMap(); }
