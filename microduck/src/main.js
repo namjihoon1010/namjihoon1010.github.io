@@ -1,9 +1,9 @@
 import * as THREE from 'three';
 import { toCreasedNormals } from '../vendor/BufferGeometryUtils.js';
 import loadMujoco from '../vendor/mujoco.js';
-import { Sim, DT } from './sim.js?v=f21826cd';
-import { loadPolicy } from './policy.js?v=f21826cd';
-import { makeMap, STYLES, N, HALF } from './maps.js?v=f21826cd';
+import { Sim, DT } from './sim.js?v=b9a655de';
+import { loadPolicy } from './policy.js?v=b9a655de';
+import { makeMap, setMountain, STYLES, COLORS, Lap } from './maps.js?v=b9a655de';
 
 const $ = id => document.getElementById(id);
 const get = async (p, kind) => { const r = await fetch(p); if (!r.ok) throw Error(`${p} ${r.status}`); return r[kind](); };
@@ -14,7 +14,7 @@ const say = (t, ms) => { $('msg').textContent = t; clearTimeout(msgTimer); if (m
 const renderer = new THREE.WebGLRenderer({ canvas: $('c'), antialias: true });
 renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
 renderer.shadowMap.enabled = true;
-const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(45, 1, 0.02, 40);
+const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(45, 1, 0.02, 60);
 scene.background = new THREE.Color(0xa9c4d6);
 scene.fog = new THREE.Fog(0xa9c4d6, 4, 14);
 camera.up.set(0, 0, 1);
@@ -27,28 +27,57 @@ const resize = () => { renderer.setSize(innerWidth, innerHeight, false); camera.
 addEventListener('resize', resize); resize();
 
 const checker = new THREE.DataTexture(new Uint8Array([122, 138, 104, 255, 106, 122, 90, 255, 106, 122, 90, 255, 122, 138, 104, 255]), 2, 2);
-checker.wrapS = checker.wrapT = THREE.RepeatWrapping; checker.repeat.set(20, 20); checker.colorSpace = THREE.SRGBColorSpace;
+checker.wrapS = checker.wrapT = THREE.RepeatWrapping; checker.colorSpace = THREE.SRGBColorSpace;
 checker.magFilter = THREE.NearestFilter; checker.minFilter = THREE.LinearMipmapLinearFilter; checker.generateMipmaps = true; checker.needsUpdate = true;
-const land = new THREE.Mesh(new THREE.PlaneGeometry(2 * HALF, 2 * HALF, N - 1, N - 1), new THREE.MeshLambertMaterial({ map: checker }));
-land.receiveShadow = true; scene.add(land);
+const land = new THREE.Group(); scene.add(land);
+const landMat = new THREE.MeshLambertMaterial({ map: checker, vertexColors: true, side: THREE.DoubleSide });
+landMat.color.setScalar(255 / 40); // 조각 색은 1.0을 40으로 저장한다
+const PAINT = COLORS.map(c => { const k = c && new THREE.Color(c); return (k ? [k.r / 0.195, k.g / 0.254, k.b / 0.138] : [1, 1, 1]).map(v => Math.min(255, Math.round(v * 40))); }); // 바닥 무늬의 밝은 칸 색에 곱해 원하는 색을 낸다
+// 땅을 2 m 조각으로 나눠 가까운 곳만 촘촘히 그린다. 조각 둘레에는 틈을 가리는 짧은 치마를 단다
+const Q = 80, COARSE = 4, chunkIndex = step => {
+  const w = Q + 1, a = [], quad = (p, q, r, s) => a.push(p, q, r, q, s, r);
+  for (let r = 0; r < Q; r += step) for (let c = 0; c < Q; c += step) quad(r * w + c, r * w + c + step, (r + step) * w + c, (r + step) * w + c + step);
+  const skirt = w * w;
+  for (let k = 0; k < Q; k += step) [k => k, k => Q * w + k, k => k * w, k => k * w + Q].forEach((at, e) => quad(at(k), at(k + step), skirt + e * w + k, skirt + e * w + k + step));
+  return new THREE.BufferAttribute(new Uint16Array(a), 1);
+};
+const FINE = chunkIndex(1), MID = chunkIndex(2), FAR = chunkIndex(COARSE);
 const signs = new THREE.Group(); scene.add(signs);
-function drawSigns(list) { // 시설 이름표
+function drawSigns(map) { // 시설 이름표와 단계 숫자
+  const list = (map.facilities ?? []).flatMap(f => [[f.name, ...f.sign, 0.2, 0.55], ...(f.marks ?? []).map(([x, y, t]) => [t, x, y, 0.09, 0.12])]);
+  const ground = (x, y) => map.data[Math.round((y + map.half) / 0.025) * map.n + Math.round((x + map.half) / 0.025)] * map.top;
   signs.children.forEach(s => { s.material.map.dispose(); s.material.dispose(); }); signs.clear();
-  for (const { name, x, y } of list) {
+  for (const [name, x, y, size, up] of list) {
     const c = document.createElement('canvas'), g = c.getContext('2d'), font = '600 40px "Malgun Gothic","Apple SD Gothic Neo",sans-serif';
     g.font = font; c.width = g.measureText(name).width + 40; c.height = 64;
     g.font = font; g.fillStyle = '#1d2a33'; g.fillRect(0, 0, c.width, 64); g.fillStyle = '#fff'; g.textBaseline = 'middle'; g.fillText(name, 20, 34);
     const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace;
     const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: t }));
-    s.scale.set(0.14 * c.width / 64, 0.14, 1); s.position.set(x, y, 0.42); signs.add(s);
+    s.scale.set(size * c.width / 64, size, 1); s.position.set(x, y, ground(x, y) + up); signs.add(s);
   }
 }
 function drawMap(map) {
-  drawSigns(map.signs ?? []);
-  const p = land.geometry.attributes.position; // PlaneGeometry는 y가 큰 줄부터, 지도는 y가 작은 줄부터
-  for (let r = 0; r < N; r++) for (let c = 0; c < N; c++) p.setZ((N - 1 - r) * N + c, map.data[r * N + c] * map.top);
-  p.needsUpdate = true; land.geometry.computeVertexNormals(); land.geometry.computeBoundingSphere();
+  drawSigns(map);
+  land.children.forEach(m => m.geometry.dispose()); land.clear();
+  const { n, half, data, top, paint } = map, cell = 2 * half / (n - 1), w = Q + 1, H = (r, c) => data[Math.min(n - 1, Math.max(0, r)) * n + Math.min(n - 1, Math.max(0, c))] * top;
+  for (let R = 0; R + 1 < n; R += Q) for (let C = 0; C + 1 < n; C += Q) {
+    const count = w * w + 4 * w, pos = new Float32Array(3 * count), nor = new Float32Array(3 * count), uv = new Float32Array(2 * count), col = new Uint8Array(3 * count);
+    const put = (i, r, c, drop) => {
+      const dx = (H(r, c - 1) - H(r, c + 1)) / (2 * cell), dy = (H(r - 1, c) - H(r + 1, c)) / (2 * cell), l = Math.hypot(dx, dy, 1), x = c * cell - half, y = r * cell - half;
+      pos.set([x, y, H(r, c) - drop], 3 * i); nor.set([dx / l, dy / l, 1 / l], 3 * i); const code = paint?.[r * n + c] ?? 0;
+      uv.set(code ? [0.25, 0.25] : [x / 0.5, y / 0.5], 2 * i); col.set(PAINT[code], 3 * i); // 칠한 곳에는 바둑판 무늬가 없다
+    };
+    for (let r = 0; r < w; r++) for (let c = 0; c < w; c++) put(r * w + c, R + r, C + c, 0);
+    for (let k = 0; k < w; k++) [[0, k], [Q, k], [k, 0], [k, Q]].forEach(([r, c], e) => put(w * w + e * w + k, R + r, C + c, 0.12));
+    const g = new THREE.BufferGeometry();
+    g.setAttribute('position', new THREE.BufferAttribute(pos, 3)); g.setAttribute('normal', new THREE.BufferAttribute(nor, 3));
+    g.setAttribute('uv', new THREE.BufferAttribute(uv, 2)); g.setAttribute('color', new THREE.BufferAttribute(col, 3, true));
+    g.setIndex(FAR); g.computeBoundingSphere();
+    const m = new THREE.Mesh(g, landMat); m.receiveShadow = true; m.flat = g.boundingSphere.radius < 1.42; m.userData = [(C + Q / 2) * cell - half, (R + Q / 2) * cell - half]; land.add(m);
+  }
+  scene.fog.near = half > 5 ? 9 : 4; scene.fog.far = half > 5 ? 30 : 14;
 }
+function detail(x, y) { for (const m of land.children) { const d = Math.hypot(m.userData[0] - x, m.userData[1] - y); m.geometry.setIndex(m.flat || d > 10 ? FAR : d < 3.2 ? FINE : MID); } }
 
 // ---- 입력
 const keys = new Set(), stick = { x: 0, y: 0 }, view = { az: 0, el: 18, dist: 0.9 };
@@ -123,9 +152,9 @@ function newMap() {
   sim?.dispose();
   sim = new Sim(mj, xml, meshes, cfg, map);
   bodies.forEach(b => { b.id = mj.mj_name2id(sim.m, mj.mjtObj.mjOBJ_BODY.value, b.name); });
-  drawMap(map); $('map').textContent = `${STYLES[style]} (${Object.keys(STYLES).indexOf(style) + 1}/${Object.keys(STYLES).length})`; restart();
+  drawMap(map); places = map.facilities ?? []; $('go').hidden = !places.length; $('map').textContent = `${STYLES[style]} (${Object.keys(STYLES).indexOf(style) + 1}/${Object.keys(STYLES).length})`; restart();
 }
-function restart() { if (!sim) return; sim.reset(); cam.at.set(...sim.d.qpos.subarray(0, 3)); cam.az = 35 + deg(sim.yaw()) + view.az; }
+function restart() { if (!sim) return; sim.reset(); lap.stop(); run = null; $('rec').textContent = ''; cam.at.set(...sim.d.qpos.subarray(0, 3)); cam.az = 35 + deg(sim.yaw()) + view.az; }
 function nextMap() { if (!sim || $('dlg').open) return; const k = Object.keys(STYLES); style = k[(k.indexOf(style) + 1) % k.length]; newMap(); say(STYLES[style], 1200); }
 const deg = r => r * 180 / Math.PI;
 
@@ -135,7 +164,23 @@ $('pick').onclick = () => { $('dlg').close(); $('file').click(); };
 $('close').onclick = () => $('dlg').close();
 const eok = n => (n / 1e8).toFixed(2) + '억 걸음';
 const when = t => new Date(t * 1000).toLocaleString('ko-KR', { month: 'long', day: 'numeric', hour: 'numeric', minute: '2-digit' });
-let current = 0;
+let current = 0, places = [];
+function choose(title, rows, own) { // rows: [이름, 작은 글씨, 지금 것인지, 누르면 할 일]
+  $('dlgt').textContent = title; $('pick').hidden = !own;
+  $('list').replaceChildren(...rows.map(([name, note, on, act]) => {
+    const b = document.createElement('button'), s = document.createElement('small');
+    b.textContent = name; s.textContent = note; b.append(s);
+    if (on) b.setAttribute('aria-current', 'true');
+    b.onclick = () => { $('dlg').close(); act(); };
+    return b;
+  }));
+  keys.clear(); $('dlg').showModal(); $('list').scrollTop = 0;
+}
+$('go').onclick = e => {
+  e.target.blur(); if (!sim) return;
+  const to = spawn => () => { sim.spawn = spawn; restart(); }, here = s => String(s) === String(sim.spawn), home = [0, 0, Math.PI / 2];
+  choose('시설로 이동', [['가운데 광장', '', here(home), to(home)], ...places.map(p => [p.name, '', here(p.spawn), to(p.spawn)])], false);
+};
 const getList = async () => { const r = await fetch('ai/list.json', { cache: 'no-cache' }); if (!r.ok) throw Error(r.status); return r.json(); }; // 걸음 수 순서
 async function useSaved(i, text) {
   say('불러오는 중');
@@ -153,14 +198,7 @@ $('now').onclick = async e => {
 $('past').onclick = async e => {
   e.target.blur(); if (!sim) return;
   try {
-    $('list').replaceChildren(...(await getList()).reverse().map(i => {
-      const b = document.createElement('button'), s = document.createElement('small');
-      b.textContent = eok(i.steps); s.textContent = when(i.saved); b.append(s);
-      if (i.steps === current) b.setAttribute('aria-current', 'true');
-      b.onclick = () => { $('dlg').close(); useSaved(i, `${eok(i.steps)} 학습으로 바꿨어요`); };
-      return b;
-    }));
-    keys.clear(); $('dlg').showModal();
+    choose('과거 학습', (await getList()).reverse().map(i => [eok(i.steps), when(i.saved), i.steps === current, () => useSaved(i, `${eok(i.steps)} 학습으로 바꿨어요`)]), true);
   } catch (e) { console.error(e); say('학습 목록을 불러오지 못했어요.', 4000); }
 };
 async function useFile(f) {
@@ -176,13 +214,25 @@ $('file').onchange = e => { useFile(e.target.files[0]); e.target.value = ''; };
 addEventListener('dragover', e => e.preventDefault());
 addEventListener('drop', e => { e.preventDefault(); useFile(e.dataTransfer.files[0]); });
 
+// ---- 기록: 지금 시설에서 가장 멀리 간 단계, 트랙은 한 바퀴 시간
+const lap = new Lap(); let run = null;
+function record() {
+  const [x, y] = sim.d.qpos, f = places.find(p => Math.abs(x - p.cx) < p.w / 2 && Math.abs(y - p.cy) < p.h / 2);
+  if (!f) return;
+  sim.spawn = f.spawn; // 넘어지면 이 시설 앞에서 다시
+  if (!f.read) { $('rec').textContent = lap.update(x, y, DT) ?? '레이싱 트랙 이탈'; return; }
+  const got = f.read(x, y); if (run?.f !== f) run = { f, far: -1 };
+  if (got && got[0] > run.far) { run.far = got[0]; run.text = `${f.name} ${got[1]}`; $('rec').textContent = run.text; }
+}
+
 // ---- 반복
 const stat = window.stat = { ms: 0, steps: 0, falls: 0, pct: 0 };
 let last = 0, acc = 0;
 function step() {
   const t = performance.now(), r = sim.step(policy, goal());
   stat.ms += performance.now() - t; stat.steps++; stat.pct = 100 * stat.ms / (stat.steps * DT * 1000);
-  if (sim.fallenT === 1) { stat.falls++; say('넘어졌어요', 1000); }
+  if (sim.fallenT === 1) { stat.falls++; say(run?.text ? `${run.text}에서 넘어졌어요` : '넘어졌어요', 1500); }
+  if (!sim.fallenT) record();
   if (r.edge || sim.fallenT > 50) restart();
 }
 function draw(dt) {
@@ -197,6 +247,7 @@ function draw(dt) {
   camera.lookAt(cam.at);
   sun.target.position.copy(cam.at); sun.position.copy(cam.at).add(SUN);
   $('speed').textContent = sim.speed().toFixed(2) + ' m/s';
+  detail(cam.at.x, cam.at.y);
   renderer.render(scene, camera);
 }
 function loop(now) {
@@ -209,6 +260,7 @@ function loop(now) {
 try {
   let duck;
   [mj, xml, cfg, duck] = await Promise.all([loadMujoco(), get('assets/robot.xml', 'text'), get('assets/config.json', 'json'), loadDuck()]);
+  setMountain(await get('assets/mountain.bin', 'arrayBuffer'));
   meshes = Object.fromEntries(await Promise.all(cfg.meshes.map(async n => [n, await get('assets/' + n, 'arrayBuffer')])));
   await useSaved({ steps: BASE }, ''); if (!policy) throw Error('no policy');
   bodies = Object.entries(duck).map(([name, obj]) => ({ name, obj }));

@@ -1,5 +1,4 @@
 // SprintEnv + BAM 모터 모델 + 게임 규칙 (microduck_sprint.py, bam/model.py, microduck_play.py). 화면 코드 없음.
-import { N, HALF } from './maps.js?v=f21826cd';
 const DEFAULT = { left_hip_yaw: 0, left_hip_roll: -0.0873, left_hip_pitch: -0.4579, left_knee: -0.0049, left_ankle: 0.4530,
   neck_pitch: 0.3491, head_pitch: 0.3491, head_yaw: 0, head_roll: 0, right_hip_yaw: 0, right_hip_roll: 0.0873,
   right_hip_pitch: 0.4579, right_knee: 0.0049, right_ankle: -0.4530 };
@@ -15,13 +14,14 @@ export function rotInv([w, x, y, z], [vx, vy, vz]) {
 export class Sim {
   constructor(mj, xml, meshes, cfg, map, rand = Math.random) {
     this.mj = mj; this.cfg = cfg; this.rand = rand; this.lagRange = [3, 6]; this.gripRange = [0.7, 1.3];
+    this.n = map.n ?? 401; this.half = map.half ?? 5;
     const vfs = new mj.MjVFS();
     for (const [name, buf] of Object.entries(meshes)) vfs.addBuffer(name, new Uint8Array(buf));
-    const m = this.m = mj.MjModel.from_xml_string(xml.replace('HFZ', map.top.toFixed(4)), vfs);
+    const m = this.m = mj.MjModel.from_xml_string(xml.replace('nrow="401" ncol="401" size="5 5 HFZ', `nrow="${this.n}" ncol="${this.n}" size="${this.half} ${this.half} ${map.top.toFixed(4)}`), vfs);
     vfs.delete();
     m.hfield_data.set(map.data);
     this.d = new mj.MjData(m);
-    this.top = m.hfield_size[2]; this.hf = map.data; this.spawn = map.spawn;
+    this.top = m.hfield_size[2]; this.hf = map.data; this.spawn = map.facilities && [0, 0, Math.PI / 2];
     const id = (t, n) => mj.mj_name2id(m, mj.mjtObj[t].value, n);
     this.nu = cfg.joints.length;
     const jid = cfg.joints.map(n => id('mjOBJ_JOINT', n));
@@ -38,8 +38,8 @@ export class Sim {
   }
 
   ground(x, y) {
-    const at = v => clip(Math.round((v + HALF) / (2 * HALF) * (N - 1)), 0, N - 1);
-    return this.hf[at(y) * N + at(x)] * this.top;
+    const { n, half } = this, at = v => clip(Math.round((v + half) / (2 * half) * (n - 1)), 0, n - 1);
+    return this.hf[at(y) * n + at(x)] * this.top;
   }
 
   full(t) { const f = new Array(this.nu).fill(MOUTH_CLOSED); this.acts.forEach((a, i) => { f[a] = t[i]; }); return f; }
@@ -50,7 +50,7 @@ export class Sim {
     const q = d.qpos;
     if (qpos0) q.set(qpos0);
     else {
-      const [x, y, yaw] = this.spawn ?? [u(-HALF + 1, HALF - 1), u(-HALF + 1, HALF - 1), u(-Math.PI, Math.PI)];
+      const [x, y, yaw] = this.spawn ?? [u(1 - this.half, this.half - 1), u(1 - this.half, this.half - 1), u(-Math.PI, Math.PI)];
       let z = 0;
       for (const dx of [-0.06, 0, 0.06]) for (const dy of [-0.06, 0, 0.06]) z = Math.max(z, this.ground(x + dx, y + dy));
       q.set([x, y, z + 0.125, Math.cos(yaw / 2), 0, 0, Math.sin(yaw / 2)]);
@@ -134,7 +134,7 @@ export class Sim {
     // 원본 게임은 절대 높이 z < 0.07로 본다. 지도 최저점이 0이라 같은 뜻
     const fell = q[2] < 0.07 || up < 0.5;
     if (fell || this.fallenT) this.fallenT++;
-    return { act: a, fell, edge: Math.max(Math.abs(q[0]), Math.abs(q[1])) > HALF - 0.3 };
+    return { act: a, fell, edge: Math.max(Math.abs(q[0]), Math.abs(q[1])) > this.half - 0.3 };
   }
 
   speed() { const v = this.d.qvel; return Math.hypot(v[0], v[1]); }
