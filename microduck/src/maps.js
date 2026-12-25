@@ -1,6 +1,6 @@
 // microduck_terrain.py heights()의 JS판: 10 x 10 m, 2.5 cm 격자
-import { makeYard } from './yard.js?v=3b73b47a';
-export { setMountain, COLORS, Lap } from './yard.js?v=3b73b47a';
+import { makeYard } from './yard.js?v=178137e3';
+export { setMountain, COLORS, Lap } from './yard.js?v=178137e3';
 export const N = 401, HALF = 5, ROUGH = 1.2;
 export const STYLES = { yard: '시험장', perlin: '울퉁불퉁', steps: '계단 언덕', hills: '긴 언덕', bumpy: '자갈밭', blocks: '보도블록', ramps: '경사로',
   stairs: '계단', rocks: '돌밭', washboard: '빨래판', tilted: '옆 비탈' };

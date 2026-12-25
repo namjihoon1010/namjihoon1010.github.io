@@ -1,9 +1,9 @@
 import * as THREE from 'three';
 import { toCreasedNormals } from '../vendor/BufferGeometryUtils.js';
 import loadMujoco from '../vendor/mujoco.js';
-import { Sim, DT } from './sim.js?v=3b73b47a';
-import { loadPolicy } from './policy.js?v=3b73b47a';
-import { makeMap, setMountain, STYLES, COLORS, Lap } from './maps.js?v=3b73b47a';
+import { Sim, DT } from './sim.js?v=178137e3';
+import { loadPolicy, loadModel, Runner } from './policy.js?v=178137e3';
+import { makeMap, setMountain, STYLES, COLORS, Lap } from './maps.js?v=178137e3';
 
 const $ = id => document.getElementById(id);
 const get = async (p, kind) => { const r = await fetch(p); if (!r.ok) throw Error(`${p} ${r.status}`); return r[kind](); };
@@ -143,7 +143,8 @@ const goal = () => { // 조이스틱은 기울인 만큼, 가운데 조금은 �
 };
 
 // ---- 불러오기
-const BASE = 690153104; // 처음 켤 때의 AI (teacher_best)
+const BASE = 690153104; // 목록을 못 받았을 때 쓰는 AI (teacher_best)
+const FIXED = [{ steps: 'base', name: '기본 모델', note: '제조사가 만든 걷기, 추가 학습 전' }, { steps: 'run', name: '달리기 모델', note: '평지용. 앞으로 끝까지 밀면 달려요' }];
 let mj, xml, cfg, meshes, policy, sim, bodies = [], style = 'yard';
 const cam = { az: 35, at: new THREE.Vector3() };
 
@@ -169,7 +170,7 @@ function newMap() {
   bodies.forEach(b => { b.id = mj.mj_name2id(sim.m, mj.mjtObj.mjOBJ_BODY.value, b.name); });
   drawMap(map); places = map.facilities ?? []; $('go').hidden = !places.length; $('map').textContent = `${STYLES[style]} (${Object.keys(STYLES).indexOf(style) + 1}/${Object.keys(STYLES).length})`; restart();
 }
-function restart() { if (!sim) return; sim.reset(); lap.stop(); run = null; $('rec').textContent = ''; cam.at.set(...sim.d.qpos.subarray(0, 3)); cam.az = 35 + deg(sim.yaw()) + view.az; }
+function restart() { if (!sim) return; sim.reset(); policy.reset?.(); lap.stop(); run = null; $('rec').textContent = ''; cam.at.set(...sim.d.qpos.subarray(0, 3)); cam.az = 35 + deg(sim.yaw()) + view.az; }
 function nextMap() { if (!sim || $('dlg').open) return; const k = Object.keys(STYLES); style = k[(k.indexOf(style) + 1) % k.length]; newMap(); say(STYLES[style], 1200); }
 const deg = r => r * 180 / Math.PI;
 
@@ -199,9 +200,12 @@ $('go').onclick = e => {
 const getList = async () => { const r = await fetch('ai/list.json', { cache: 'no-cache' }); if (!r.ok) throw Error(r.status); return r.json(); }; // 걸음 수 순서
 async function useSaved(i, text) {
   say('불러오는 중');
-  try { policy = await loadPolicy(await get(`ai/${i.steps}.zip`, 'arrayBuffer'), cfg); }
+  try {
+    const model = async n => loadModel(await get(`ai/${n}.bin`, 'arrayBuffer'));
+    policy = i.steps === 'run' ? new Runner(...await Promise.all(['base', 'run'].map(model))) : i.name ? await model(i.steps) : await loadPolicy(await get(`ai/${i.steps}.zip`, 'arrayBuffer'), cfg);
+  }
   catch (e) { console.error(e); return say('학습을 불러오지 못했어요. 인터넷 연결을 확인해 주세요.', 4000); }
-  current = i.steps; $('ai').textContent = `AI: ${eok(i.steps)} 학습`;
+  current = i.steps; $('ai').textContent = 'AI: ' + (i.name ?? `${eok(i.steps)} 학습`);
   if (sim) restart();
   say(text, 2500);
 }
@@ -213,7 +217,7 @@ $('now').onclick = async e => {
 $('past').onclick = async e => {
   e.target.blur(); if (!sim) return;
   try {
-    choose('과거 학습', (await getList()).reverse().map(i => [eok(i.steps), when(i.saved), i.steps === current, () => useSaved(i, `${eok(i.steps)} 학습으로 바꿨어요`)]), true);
+    choose('과거 학습', [...FIXED, ...(await getList()).reverse()].map(i => { const name = i.name ?? eok(i.steps); return [name, i.note ?? when(i.saved), i.steps === current, () => useSaved(i, i.name ? `${name}로 바꿨어요` : `${name} 학습으로 바꿨어요`)]; }), true);
   } catch (e) { console.error(e); say('학습 목록을 불러오지 못했어요.', 4000); }
 };
 async function useFile(f) {
@@ -244,7 +248,7 @@ function record() {
 const stat = window.stat = { ms: 0, steps: 0, falls: 0, pct: 0 };
 let last = 0, acc = 0;
 function step() {
-  const t = performance.now(), r = sim.step(policy, goal());
+  const t = performance.now(), r = policy.step ? policy.step(sim, goal()) : sim.step(policy, goal());
   stat.ms += performance.now() - t; stat.steps++; stat.pct = 100 * stat.ms / (stat.steps * DT * 1000);
   if (sim.fallenT === 1) { stat.falls++; say(run?.text ? `${run.text}에서 넘어졌어요` : '넘어졌어요', 1500); }
   if (!sim.fallenT) record();
@@ -278,7 +282,9 @@ try {
   setMountain(await get('assets/trail.bin', 'arrayBuffer'));
   trailMat.map = await new THREE.TextureLoader().loadAsync('assets/trail.jpg'); trailMat.map.colorSpace = THREE.SRGBColorSpace; trailMat.map.anisotropy = 8;
   meshes = Object.fromEntries(await Promise.all(cfg.meshes.map(async n => [n, await get('assets/' + n, 'arrayBuffer')])));
-  await useSaved({ steps: BASE }, ''); if (!policy) throw Error('no policy');
+  await useSaved((await getList().catch(() => [])).at(-1) ?? { steps: BASE }, ''); // 들어올 때마다 가장 새 학습
+  if (!policy) await useSaved({ steps: BASE }, '');
+  if (!policy) throw Error('no policy');
   bodies = Object.entries(duck).map(([name, obj]) => ({ name, obj }));
   newMap(); say('');
   window.game = { scene, land, get bodies() { return bodies; }, get sim() { return sim; }, get policy() { return policy; }, step, useFile };
