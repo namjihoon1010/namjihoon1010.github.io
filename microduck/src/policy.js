@@ -87,19 +87,19 @@ export function loadModel(buf) {
   return { dim: 61, act: (raw, gain = 2) => forward(layers, Float32Array.from(mean, (m, i) => (raw[i] * (i >= 48 && i < 51 ? gain : 1) - m) / div[i])) };
 }
 
-// microduck_play.py의 달리기 규칙: 앞으로 끝까지 밀면 달리기 모델, 멈추면 충분히 느려진 뒤 기본 모델이 1초에 걸쳐 이어받는다
+// 받은 원본 달리기 모델(microduck-running): 서 있기와 달리기를 직접 한다. 돌거나 천천히 걸을 때만 충분히 느려진 뒤 기본 모델이 1초에 걸쳐 이어받는다
 const HEAD = [5, 6, 7, 8], clip = (x, m) => Math.min(m, Math.max(-m, x));
 export class Runner {
   constructor(base, run) { this.base = base; this.fast = run; this.reset(); }
-  reset() { this.running = false; this.k = 50; }
+  reset() { this.running = true; this.k = 50; }
   step(sim, goal) {
     const want = goal[0] > 0.36 && Math.abs(goal[1]) < 0.4, q = sim.d.qpos;
-    if (want && !this.running) { this.running = true; sim.cmd = [Math.max(sim.cmd[0], 0.3), 0, 0]; }
-    if (this.running && !want) {
+    if (want && !this.running) { this.running = true; sim.cmd = [Math.max(sim.cmd[0], 0), 0, 0]; }
+    if (this.running && !want && (goal[0] || goal[1])) {
       const y = sim.yaw(), v = sim.d.qvel;
       if (sim.cmd[0] <= 0.35 && v[0] * Math.cos(y) + v[1] * Math.sin(y) < 0.15) { this.running = false; this.k = 0; this.head = HEAD.map(h => q[sim.jq[sim.acts[h]]] - sim.def[h]); }
     }
-    if (this.running) return sim.step({ act: raw => { const a = this.fast.act(raw, 1); HEAD.forEach(h => { a[h] = clip(a[h], 3); }); return a; } }, [want ? 1.5 : 0.15, 0]);
+    if (this.running) return sim.step({ act: raw => this.fast.act(raw, 1) }, [want ? 1.5 : 0, 0]);
     return sim.step({ act: raw => {
       const a = this.base.act(raw, 1);
       if (this.k < 50) { const t = ++this.k / 50; HEAD.forEach((h, i) => { a[h] = (1 - t) * this.head[i] + t * clip(a[h], 20); }); }

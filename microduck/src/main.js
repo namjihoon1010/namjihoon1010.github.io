@@ -1,9 +1,9 @@
 import * as THREE from 'three';
 import { toCreasedNormals } from '../vendor/BufferGeometryUtils.js';
 import loadMujoco from '../vendor/mujoco.js';
-import { Sim, DT } from './sim.js?v=178137e3';
-import { loadPolicy, loadModel, Runner } from './policy.js?v=178137e3';
-import { makeMap, setMountain, STYLES, COLORS, Lap } from './maps.js?v=178137e3';
+import { Sim, DT } from './sim.js?v=579c7693';
+import { loadPolicy, loadModel, Runner } from './policy.js?v=579c7693';
+import { makeMap, setMountain, STYLES, COLORS, Lap } from './maps.js?v=579c7693';
 
 const $ = id => document.getElementById(id);
 const get = async (p, kind) => { const r = await fetch(p); if (!r.ok) throw Error(`${p} ${r.status}`); return r[kind](); };
@@ -144,7 +144,7 @@ const goal = () => { // 조이스틱은 기울인 만큼, 가운데 조금은 �
 
 // ---- 불러오기
 const BASE = 690153104; // 목록을 못 받았을 때 쓰는 AI (teacher_best)
-const FIXED = [{ steps: 'base', name: '기본 모델', note: '제조사가 만든 걷기, 추가 학습 전' }, { steps: 'run', name: '달리기 모델', note: '평지용. 앞으로 끝까지 밀면 달려요' }];
+const FIXED = [{ steps: 'base', name: '기본 모델', note: '제조사가 만든 걷기, 추가 학습 전' }, { steps: 'run', name: '달리기 모델', note: '받은 원본. 평지용, 앞으로 끝까지 밀면 달려요' }];
 let mj, xml, cfg, meshes, policy, sim, bodies = [], style = 'yard';
 const cam = { az: 35, at: new THREE.Vector3() };
 
@@ -202,7 +202,7 @@ async function useSaved(i, text) {
   say('불러오는 중');
   try {
     const model = async n => loadModel(await get(`ai/${n}.bin`, 'arrayBuffer'));
-    policy = i.steps === 'run' ? new Runner(...await Promise.all(['base', 'run'].map(model))) : i.name ? await model(i.steps) : await loadPolicy(await get(`ai/${i.steps}.zip`, 'arrayBuffer'), cfg);
+    policy = i.steps === 'run' ? new Runner(...await Promise.all(['base', 'run_original'].map(model))) : i.name ? await model(i.steps) : await loadPolicy(await get(`ai/${i.steps}.zip`, 'arrayBuffer'), cfg);
   }
   catch (e) { console.error(e); return say('학습을 불러오지 못했어요. 인터넷 연결을 확인해 주세요.', 4000); }
   current = i.steps; $('ai').textContent = 'AI: ' + (i.name ?? `${eok(i.steps)} 학습`);
